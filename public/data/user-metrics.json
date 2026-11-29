@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T03:06:44Z",
+  "generatedAt": "2026-11-29T03:07:43Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1224,
-  "periodUsers": 711,
-  "periodSessions": 781,
-  "periodPageViews": 947,
+  "totalUsers": 1248,
+  "periodUsers": 740,
+  "periodSessions": 811,
+  "periodPageViews": 976,
   "months": [
     {
       "month": "2025-04",
@@ -79,20 +79,20 @@
     },
     {
       "month": "2026-11",
-      "newUsers": 734,
-      "cumulativeUsers": 1226
+      "newUsers": 758,
+      "cumulativeUsers": 1250
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 576
+      "users": 597
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 283
+      "users": 284
     },
     {
       "code": "AU",
@@ -132,7 +132,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "users": 9
+      "users": 10
     },
     {
       "code": "CA",
@@ -210,6 +210,11 @@
       "users": 2
     },
     {
+      "code": "HK",
+      "name": "Hong Kong",
+      "users": 2
+    },
+    {
       "code": "PA",
       "name": "Panama",
       "users": 2
@@ -250,13 +255,13 @@
       "users": 1
     },
     {
-      "code": "DK",
-      "name": "Denmark",
+      "code": "CO",
+      "name": "Colombia",
       "users": 1
     },
     {
-      "code": "HK",
-      "name": "Hong Kong",
+      "code": "DK",
+      "name": "Denmark",
       "users": 1
     },
     {
@@ -314,17 +319,17 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 502
+      "users": 525
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 97
+      "users": 99
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 33
+      "users": 34
     },
     {
       "code": "SG",
@@ -344,12 +349,17 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 6
+      "users": 7
     },
     {
       "code": "IT",
       "name": "Italy",
       "users": 4
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "users": 3
     },
     {
       "code": "AL",
@@ -369,11 +379,6 @@
     {
       "code": "GR",
       "name": "Greece",
-      "users": 2
-    },
-    {
-      "code": "JP",
-      "name": "Japan",
       "users": 2
     },
     {
@@ -422,8 +427,18 @@
       "users": 1
     },
     {
+      "code": "CO",
+      "name": "Colombia",
+      "users": 1
+    },
+    {
       "code": "DK",
       "name": "Denmark",
+      "users": 1
+    },
+    {
+      "code": "HK",
+      "name": "Hong Kong",
       "users": 1
     },
     {
@@ -549,22 +564,22 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 609,
-      "periodUsers": 590,
-      "periodSessions": 636,
-      "periodPageViews": 698,
+      "totalUsers": 630,
+      "periodUsers": 616,
+      "periodSessions": 662,
+      "periodPageViews": 724,
       "months": [
         {
           "month": "2026-11",
-          "newUsers": 611,
-          "cumulativeUsers": 611
+          "newUsers": 632,
+          "cumulativeUsers": 632
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 510
+          "users": 531
         },
         {
           "code": "US",
@@ -634,6 +649,11 @@
         {
           "code": "CH",
           "name": "Switzerland",
+          "users": 1
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
           "users": 1
         },
         {
@@ -841,21 +861,26 @@
         }
       },
       "trackingStartDate": "2026-11-18",
-      "totalUsers": 1,
+      "totalUsers": 2,
       "periodUsers": 1,
       "periodSessions": 1,
       "periodPageViews": 1,
       "months": [
         {
           "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
+          "newUsers": 2,
+          "cumulativeUsers": 2
         }
       ],
       "countries": [
         {
           "code": "CA",
           "name": "Canada",
+          "users": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "users": 1
         }
       ]
@@ -2864,9 +2889,9 @@
       },
       "trackingStartDate": "2026-11-25",
       "totalUsers": 6,
-      "periodUsers": 5,
-      "periodSessions": 5,
-      "periodPageViews": 5,
+      "periodUsers": 6,
+      "periodSessions": 6,
+      "periodPageViews": 6,
       "months": [
         {
           "month": "2026-11",
