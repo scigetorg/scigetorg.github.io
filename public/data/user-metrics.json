@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-29T03:07:43Z",
+  "generatedAt": "2026-11-30T03:08:13Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1248,
-  "periodUsers": 740,
-  "periodSessions": 811,
-  "periodPageViews": 976,
+  "totalUsers": 1276,
+  "periodUsers": 768,
+  "periodSessions": 841,
+  "periodPageViews": 1006,
   "months": [
     {
       "month": "2025-04",
@@ -79,20 +79,20 @@
     },
     {
       "month": "2026-11",
-      "newUsers": 758,
-      "cumulativeUsers": 1250
+      "newUsers": 785,
+      "cumulativeUsers": 1277
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 597
+      "users": 618
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 284
+      "users": 285
     },
     {
       "code": "AU",
@@ -102,12 +102,12 @@
     {
       "code": "DE",
       "name": "Germany",
-      "users": 34
+      "users": 35
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 30
+      "users": 31
     },
     {
       "code": "NL",
@@ -117,7 +117,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 14
+      "users": 16
     },
     {
       "code": "IE",
@@ -135,13 +135,13 @@
       "users": 10
     },
     {
-      "code": "CA",
-      "name": "Canada",
-      "users": 7
-    },
-    {
       "code": "IN",
       "name": "India",
+      "users": 8
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
       "users": 7
     },
     {
@@ -225,6 +225,11 @@
       "users": 2
     },
     {
+      "code": "QA",
+      "name": "Qatar",
+      "users": 2
+    },
+    {
       "code": "SE",
       "name": "Sweden",
       "users": 2
@@ -285,11 +290,6 @@
       "users": 1
     },
     {
-      "code": "QA",
-      "name": "Qatar",
-      "users": 1
-    },
-    {
       "code": "RU",
       "name": "Russia",
       "users": 1
@@ -319,12 +319,12 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 525
+      "users": 549
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 99
+      "users": 101
     },
     {
       "code": "AU",
@@ -334,7 +334,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 15
+      "users": 16
     },
     {
       "code": "NL",
@@ -359,7 +359,7 @@
     {
       "code": "JP",
       "name": "Japan",
-      "users": 3
+      "users": 4
     },
     {
       "code": "AL",
@@ -389,6 +389,11 @@
     {
       "code": "PT",
       "name": "Portugal",
+      "users": 2
+    },
+    {
+      "code": "QA",
+      "name": "Qatar",
       "users": 2
     },
     {
@@ -454,11 +459,6 @@
     {
       "code": "MX",
       "name": "Mexico",
-      "users": 1
-    },
-    {
-      "code": "QA",
-      "name": "Qatar",
       "users": 1
     },
     {
@@ -564,22 +564,22 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 630,
-      "periodUsers": 616,
-      "periodSessions": 662,
-      "periodPageViews": 724,
+      "totalUsers": 652,
+      "periodUsers": 640,
+      "periodSessions": 687,
+      "periodPageViews": 749,
       "months": [
         {
           "month": "2026-11",
-          "newUsers": 632,
-          "cumulativeUsers": 632
+          "newUsers": 653,
+          "cumulativeUsers": 653
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 531
+          "users": 552
         },
         {
           "code": "US",
@@ -642,6 +642,11 @@
           "users": 2
         },
         {
+          "code": "QA",
+          "name": "Qatar",
+          "users": 2
+        },
+        {
           "code": "BR",
           "name": "Brazil",
           "users": 1
@@ -669,11 +674,6 @@
         {
           "code": "PA",
           "name": "Panama",
-          "users": 1
-        },
-        {
-          "code": "QA",
-          "name": "Qatar",
           "users": 1
         },
         {
@@ -862,9 +862,9 @@
       },
       "trackingStartDate": "2026-11-18",
       "totalUsers": 2,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
       "months": [
         {
           "month": "2026-11",
