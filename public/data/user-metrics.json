@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-02T03:09:18Z",
+  "generatedAt": "2026-12-03T03:09:21Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1345,
-  "periodUsers": 836,
-  "periodSessions": 922,
-  "periodPageViews": 1099,
+  "totalUsers": 1378,
+  "periodUsers": 869,
+  "periodSessions": 961,
+  "periodPageViews": 1155,
   "months": [
     {
       "month": "2025-04",
@@ -84,25 +84,25 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 57,
-      "cumulativeUsers": 1346
+      "newUsers": 90,
+      "cumulativeUsers": 1379
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 668
+      "users": 692
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 291
+      "users": 293
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 167
+      "users": 171
     },
     {
       "code": "DE",
@@ -112,12 +112,12 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 31
+      "users": 32
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 21
+      "users": 23
     },
     {
       "code": "GB",
@@ -329,22 +329,22 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 596
+      "users": 622
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 105
+      "users": 108
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 39
+      "users": 42
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 16
+      "users": 17
     },
     {
       "code": "NL",
@@ -409,6 +409,11 @@
     {
       "code": "QA",
       "name": "Qatar",
+      "users": 2
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
       "users": 2
     },
     {
@@ -507,11 +512,6 @@
       "users": 1
     },
     {
-      "code": "VN",
-      "name": "Vietnam",
-      "users": 1
-    },
-    {
       "code": "ZA",
       "name": "South Africa",
       "users": 1
@@ -584,10 +584,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 705,
-      "periodUsers": 690,
-      "periodSessions": 745,
-      "periodPageViews": 813,
+      "totalUsers": 730,
+      "periodUsers": 717,
+      "periodSessions": 774,
+      "periodPageViews": 845,
       "months": [
         {
           "month": "2026-11",
@@ -596,15 +596,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 44,
-          "cumulativeUsers": 706
+          "newUsers": 68,
+          "cumulativeUsers": 730
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 596
+          "users": 619
         },
         {
           "code": "US",
@@ -619,12 +619,12 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 7
+          "users": 8
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "users": 7
+          "users": 8
         },
         {
           "code": "GB",
@@ -891,10 +891,10 @@
         }
       },
       "trackingStartDate": "2026-11-18",
-      "totalUsers": 3,
-      "periodUsers": 3,
-      "periodSessions": 3,
-      "periodPageViews": 3,
+      "totalUsers": 4,
+      "periodUsers": 4,
+      "periodSessions": 4,
+      "periodPageViews": 4,
       "months": [
         {
           "month": "2026-11",
@@ -903,15 +903,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 3
+          "newUsers": 2,
+          "cumulativeUsers": 4
         }
       ],
       "countries": [
         {
           "code": "AU",
           "name": "Australia",
-          "users": 1
+          "users": 2
         },
         {
           "code": "CA",
@@ -1091,6 +1091,61 @@
       "countries": []
     },
     {
+      "id": "webapp-msk-niimath",
+      "name": "NiiMath",
+      "url": "https://mskapps.sciget.org/niimath/",
+      "description": "NiiMath hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/niimath",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/niimath/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-msk-carotid-flow",
       "name": "Carotid Flow",
       "url": "https://mskapps.sciget.org/carotid-flow/",
@@ -1223,61 +1278,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-msk-niimath",
-      "name": "NiiMath",
-      "url": "https://mskapps.sciget.org/niimath/",
-      "description": "NiiMath hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/niimath",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/niimath/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-msk-medsam2",
@@ -1451,6 +1451,88 @@
       ]
     },
     {
+      "id": "webapp-microscopy-zarro",
+      "name": "ZARRo",
+      "url": "https://microscopyapps.sciget.org/zarro/",
+      "description": "ZARRo hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/zarro",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/zarro/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-10",
+      "totalUsers": 6,
+      "periodUsers": 6,
+      "periodSessions": 10,
+      "periodPageViews": 24,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 3,
+          "cumulativeUsers": 3
+        },
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 4
+        }
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 4
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 2
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-histo2mri",
       "name": "Histology to MRI",
       "url": "https://microscopyapps.sciget.org/histo2mri/",
@@ -1523,78 +1605,6 @@
       ]
     },
     {
-      "id": "webapp-microscopy-zarro",
-      "name": "ZARRo",
-      "url": "https://microscopyapps.sciget.org/zarro/",
-      "description": "ZARRo hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/zarro",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/zarro/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-10",
-      "totalUsers": 4,
-      "periodUsers": 4,
-      "periodSessions": 7,
-      "periodPageViews": 12,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 3,
-          "cumulativeUsers": 3
-        }
-      ],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 4
-        },
-        {
-          "code": "FR",
-          "name": "France",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-microscopy-elastix",
       "name": "elastix",
       "url": "https://microscopyapps.sciget.org/elastix/",
@@ -1654,6 +1664,61 @@
           "users": 1
         }
       ]
+    },
+    {
+      "id": "webapp-microscopy-niimath",
+      "name": "NiiMath",
+      "url": "https://microscopyapps.sciget.org/niimath/",
+      "description": "NiiMath hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/niimath",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/niimath/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
     },
     {
       "id": "webapp-microscopy-microsam",
@@ -1725,61 +1790,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-microscopy-niimath",
-      "name": "NiiMath",
-      "url": "https://microscopyapps.sciget.org/niimath/",
-      "description": "NiiMath hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/niimath",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/niimath/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-microscopy-stardist",
@@ -1960,6 +1970,67 @@
       "periodUsers": 1,
       "periodSessions": 1,
       "periodPageViews": 2,
+      "months": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-microscopy-instanseg",
+      "name": "InstanSeg",
+      "url": "https://microscopyapps.sciget.org/instanseg/",
+      "description": "InstanSeg hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/instanseg",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/instanseg/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-02",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [],
       "countries": [
         {
@@ -2299,61 +2370,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/denoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-microscopy-instanseg",
-      "name": "InstanSeg",
-      "url": "https://microscopyapps.sciget.org/instanseg/",
-      "description": "InstanSeg hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/instanseg",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/instanseg/",
                         "caseSensitive": false
                       }
                     }
@@ -2886,83 +2902,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-brainchomp",
-      "name": "Brainchomp",
-      "url": "https://preclinicalapps.sciget.org/brainchomp/",
-      "description": "Brainchomp hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/brainchomp",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/brainchomp/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 7,
-      "periodUsers": 7,
-      "periodSessions": 7,
-      "periodPageViews": 8,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 7,
-          "cumulativeUsers": 7
-        }
-      ],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 4
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "users": 1
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-preclinical-zarro",
       "name": "ZARRo",
       "url": "https://preclinicalapps.sciget.org/zarro/",
@@ -3016,6 +2955,83 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-preclinical-brainchomp",
+      "name": "Brainchomp",
+      "url": "https://preclinicalapps.sciget.org/brainchomp/",
+      "description": "Brainchomp hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/brainchomp",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/brainchomp/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 7,
+      "periodUsers": 7,
+      "periodSessions": 8,
+      "periodPageViews": 9,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 7,
+          "cumulativeUsers": 7
+        }
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 4
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "users": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-preclinical-elastix",
@@ -3134,6 +3150,61 @@
       ]
     },
     {
+      "id": "webapp-preclinical-niimath",
+      "name": "NiiMath",
+      "url": "https://preclinicalapps.sciget.org/niimath/",
+      "description": "NiiMath hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/niimath",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/niimath/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-preclinical-ants-denoise",
       "name": "ANTs DenoiseImage",
       "url": "https://preclinicalapps.sciget.org/ants-denoise/",
@@ -3225,61 +3296,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/degibbs/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-niimath",
-      "name": "NiiMath",
-      "url": "https://preclinicalapps.sciget.org/niimath/",
-      "description": "NiiMath hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/niimath",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/niimath/",
                         "caseSensitive": false
                       }
                     }
