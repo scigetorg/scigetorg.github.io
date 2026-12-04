@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T03:09:21Z",
+  "generatedAt": "2026-12-04T03:08:03Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1378,
-  "periodUsers": 869,
-  "periodSessions": 961,
-  "periodPageViews": 1155,
+  "totalUsers": 1409,
+  "periodUsers": 900,
+  "periodSessions": 997,
+  "periodPageViews": 1190,
   "months": [
     {
       "month": "2025-04",
@@ -84,20 +84,20 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 90,
-      "cumulativeUsers": 1379
+      "newUsers": 121,
+      "cumulativeUsers": 1410
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 692
+      "users": 715
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 293
+      "users": 294
     },
     {
       "code": "AU",
@@ -112,7 +112,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 32
+      "users": 35
     },
     {
       "code": "NL",
@@ -150,6 +150,11 @@
       "users": 7
     },
     {
+      "code": "IT",
+      "name": "Italy",
+      "users": 5
+    },
+    {
       "code": "SA",
       "name": "Saudi Arabia",
       "users": 5
@@ -157,11 +162,6 @@
     {
       "code": "BR",
       "name": "Brazil",
-      "users": 4
-    },
-    {
-      "code": "IT",
-      "name": "Italy",
       "users": 4
     },
     {
@@ -187,6 +187,11 @@
     {
       "code": "PT",
       "name": "Portugal",
+      "users": 3
+    },
+    {
+      "code": "TR",
+      "name": "T\u00fcrkiye",
       "users": 3
     },
     {
@@ -245,11 +250,6 @@
       "users": 2
     },
     {
-      "code": "TR",
-      "name": "T\u00fcrkiye",
-      "users": 2
-    },
-    {
       "code": "TW",
       "name": "Taiwan",
       "users": 2
@@ -275,6 +275,11 @@
       "users": 1
     },
     {
+      "code": "CL",
+      "name": "Chile",
+      "users": 1
+    },
+    {
       "code": "CO",
       "name": "Colombia",
       "users": 1
@@ -282,6 +287,11 @@
     {
       "code": "DK",
       "name": "Denmark",
+      "users": 1
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
       "users": 1
     },
     {
@@ -329,17 +339,17 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 622
+      "users": 646
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 108
+      "users": 109
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 42
+      "users": 43
     },
     {
       "code": "SG",
@@ -349,7 +359,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 14
+      "users": 16
     },
     {
       "code": "GB",
@@ -369,7 +379,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "users": 4
+      "users": 5
     },
     {
       "code": "FR",
@@ -409,6 +419,11 @@
     {
       "code": "QA",
       "name": "Qatar",
+      "users": 2
+    },
+    {
+      "code": "TR",
+      "name": "T\u00fcrkiye",
       "users": 2
     },
     {
@@ -462,6 +477,11 @@
       "users": 1
     },
     {
+      "code": "FI",
+      "name": "Finland",
+      "users": 1
+    },
+    {
       "code": "HK",
       "name": "Hong Kong",
       "users": 1
@@ -504,11 +524,6 @@
     {
       "code": "TN",
       "name": "Tunisia",
-      "users": 1
-    },
-    {
-      "code": "TR",
-      "name": "T\u00fcrkiye",
       "users": 1
     },
     {
@@ -584,10 +599,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 730,
-      "periodUsers": 717,
-      "periodSessions": 774,
-      "periodPageViews": 845,
+      "totalUsers": 755,
+      "periodUsers": 743,
+      "periodSessions": 802,
+      "periodPageViews": 874,
       "months": [
         {
           "month": "2026-11",
@@ -596,15 +611,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 68,
-          "cumulativeUsers": 730
+          "newUsers": 93,
+          "cumulativeUsers": 755
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 619
+          "users": 642
         },
         {
           "code": "US",
@@ -672,6 +687,11 @@
           "users": 2
         },
         {
+          "code": "TR",
+          "name": "T\u00fcrkiye",
+          "users": 2
+        },
+        {
           "code": "BR",
           "name": "Brazil",
           "users": 1
@@ -679,6 +699,11 @@
         {
           "code": "CH",
           "name": "Switzerland",
+          "users": 1
+        },
+        {
+          "code": "FI",
+          "name": "Finland",
           "users": 1
         },
         {
@@ -714,11 +739,6 @@
         {
           "code": "TN",
           "name": "Tunisia",
-          "users": 1
-        },
-        {
-          "code": "TR",
-          "name": "T\u00fcrkiye",
           "users": 1
         },
         {
@@ -1451,6 +1471,78 @@
       ]
     },
     {
+      "id": "webapp-microscopy-histo2mri",
+      "name": "Histology to MRI",
+      "url": "https://microscopyapps.sciget.org/histo2mri/",
+      "description": "Histology to MRI hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/histo2mri",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/histo2mri/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-12",
+      "totalUsers": 4,
+      "periodUsers": 4,
+      "periodSessions": 14,
+      "periodPageViews": 22,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 3
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-zarro",
       "name": "ZARRo",
       "url": "https://microscopyapps.sciget.org/zarro/",
@@ -1528,78 +1620,6 @@
         {
           "code": "FR",
           "name": "France",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-microscopy-histo2mri",
-      "name": "Histology to MRI",
-      "url": "https://microscopyapps.sciget.org/histo2mri/",
-      "description": "Histology to MRI hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/histo2mri",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/histo2mri/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-12",
-      "totalUsers": 4,
-      "periodUsers": 4,
-      "periodSessions": 14,
-      "periodPageViews": 22,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 3
-        },
-        {
-          "code": "AT",
-          "name": "Austria",
           "users": 1
         }
       ]
@@ -2270,13 +2290,19 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
+      "trackingStartDate": "2026-12-04",
+      "totalUsers": 1,
       "periodUsers": 0,
       "periodSessions": 0,
       "periodPageViews": 0,
       "months": [],
-      "countries": []
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-microscopy-cryo-em",
@@ -3034,61 +3060,6 @@
       ]
     },
     {
-      "id": "webapp-preclinical-elastix",
-      "name": "elastix",
-      "url": "https://preclinicalapps.sciget.org/elastix/",
-      "description": "elastix hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/elastix",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/elastix/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-dwidenoise",
       "name": "Dwidenoise",
       "url": "https://preclinicalapps.sciget.org/dwidenoise/",
@@ -3148,6 +3119,61 @@
           "users": 1
         }
       ]
+    },
+    {
+      "id": "webapp-preclinical-elastix",
+      "name": "elastix",
+      "url": "https://preclinicalapps.sciget.org/elastix/",
+      "description": "elastix hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/elastix",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/elastix/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
     },
     {
       "id": "webapp-preclinical-niimath",
