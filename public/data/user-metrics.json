@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T03:07:38Z",
+  "generatedAt": "2026-12-07T03:07:59Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1466,
-  "periodUsers": 963,
-  "periodSessions": 1063,
-  "periodPageViews": 1262,
+  "totalUsers": 1507,
+  "periodUsers": 977,
+  "periodSessions": 1078,
+  "periodPageViews": 1278,
   "months": [
     {
       "month": "2025-04",
@@ -84,20 +84,20 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 178,
-      "cumulativeUsers": 1467
+      "newUsers": 219,
+      "cumulativeUsers": 1508
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 762
+      "users": 792
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 299
+      "users": 302
     },
     {
       "code": "AU",
@@ -107,12 +107,12 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 37
+      "users": 38
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 35
+      "users": 36
     },
     {
       "code": "NL",
@@ -122,7 +122,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 18
+      "users": 19
     },
     {
       "code": "IE",
@@ -152,7 +152,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "users": 6
+      "users": 7
     },
     {
       "code": "SA",
@@ -270,6 +270,11 @@
       "users": 1
     },
     {
+      "code": "BD",
+      "name": "Bangladesh",
+      "users": 1
+    },
+    {
       "code": "BS",
       "name": "Bahamas",
       "users": 1
@@ -290,8 +295,18 @@
       "users": 1
     },
     {
+      "code": "ES",
+      "name": "Spain",
+      "users": 1
+    },
+    {
       "code": "FI",
       "name": "Finland",
+      "users": 1
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
       "users": 1
     },
     {
@@ -307,6 +322,11 @@
     {
       "code": "MX",
       "name": "Mexico",
+      "users": 1
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
       "users": 1
     },
     {
@@ -339,37 +359,37 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 696
+      "users": 713
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 113
+      "users": 108
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 43
+      "users": 42
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 22
+      "users": 23
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 16
+      "users": 13
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 11
+      "users": 12
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 8
+      "users": 9
     },
     {
       "code": "JP",
@@ -452,6 +472,11 @@
       "users": 1
     },
     {
+      "code": "BD",
+      "name": "Bangladesh",
+      "users": 1
+    },
+    {
       "code": "BE",
       "name": "Belgium",
       "users": 1
@@ -482,8 +507,18 @@
       "users": 1
     },
     {
+      "code": "ES",
+      "name": "Spain",
+      "users": 1
+    },
+    {
       "code": "FI",
       "name": "Finland",
+      "users": 1
+    },
+    {
+      "code": "GE",
+      "name": "Georgia",
       "users": 1
     },
     {
@@ -604,10 +639,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 802,
-      "periodUsers": 793,
-      "periodSessions": 856,
-      "periodPageViews": 929,
+      "totalUsers": 831,
+      "periodUsers": 811,
+      "periodSessions": 875,
+      "periodPageViews": 949,
       "months": [
         {
           "month": "2026-11",
@@ -616,20 +651,20 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 140,
-          "cumulativeUsers": 802
+          "newUsers": 169,
+          "cumulativeUsers": 831
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 688
+          "users": 714
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 48
+          "users": 49
         },
         {
           "code": "SG",
@@ -707,8 +742,18 @@
           "users": 1
         },
         {
+          "code": "ES",
+          "name": "Spain",
+          "users": 1
+        },
+        {
           "code": "FI",
           "name": "Finland",
+          "users": 1
+        },
+        {
+          "code": "GE",
+          "name": "Georgia",
           "users": 1
         },
         {
@@ -860,13 +905,25 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
+      "trackingStartDate": "2026-12-06",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "CN",
+          "name": "China",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-msk-dcm2niix",
@@ -970,6 +1027,73 @@
           ]
         }
       },
+      "trackingStartDate": "2026-12-06",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "BD",
+          "name": "Bangladesh",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-msk-niimath",
+      "name": "NiiMath",
+      "url": "https://mskapps.sciget.org/niimath/",
+      "description": "NiiMath hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/niimath",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/niimath/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
       "trackingStartDate": null,
       "totalUsers": 0,
       "periodUsers": 0,
@@ -977,6 +1101,73 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-msk-ants-denoise",
+      "name": "ANTs DenoiseImage",
+      "url": "https://mskapps.sciget.org/ants-denoise/",
+      "description": "ANTs DenoiseImage hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/ants-denoise",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/ants-denoise/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-23",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "BE",
+          "name": "Belgium",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-msk-seedseg",
@@ -1064,128 +1255,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-msk-ants-denoise",
-      "name": "ANTs DenoiseImage",
-      "url": "https://mskapps.sciget.org/ants-denoise/",
-      "description": "ANTs DenoiseImage hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/ants-denoise",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/ants-denoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-23",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "BE",
-          "name": "Belgium",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-msk-niimath",
-      "name": "NiiMath",
-      "url": "https://mskapps.sciget.org/niimath/",
-      "description": "NiiMath hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/niimath",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/niimath/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-msk-elastix",
@@ -1467,15 +1536,26 @@
         }
       },
       "trackingStartDate": "2026-11-16",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
+      "totalUsers": 2,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
       "countries": [
         {
           "code": "AU",
           "name": "Australia",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
           "users": 1
         }
       ]
@@ -1528,7 +1608,7 @@
         }
       },
       "trackingStartDate": "2026-11-12",
-      "totalUsers": 5,
+      "totalUsers": 6,
       "periodUsers": 5,
       "periodSessions": 15,
       "periodPageViews": 23,
@@ -1540,8 +1620,8 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 2
+          "newUsers": 2,
+          "cumulativeUsers": 3
         }
       ],
       "countries": [
@@ -1553,6 +1633,11 @@
         {
           "code": "AT",
           "name": "Austria",
+          "users": 1
+        },
+        {
+          "code": "CN",
+          "name": "China",
           "users": 1
         },
         {
@@ -1610,10 +1695,10 @@
         }
       },
       "trackingStartDate": "2026-11-10",
-      "totalUsers": 6,
-      "periodUsers": 6,
-      "periodSessions": 10,
-      "periodPageViews": 24,
+      "totalUsers": 7,
+      "periodUsers": 7,
+      "periodSessions": 11,
+      "periodPageViews": 25,
       "months": [
         {
           "month": "2026-11",
@@ -1622,15 +1707,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 4
+          "newUsers": 2,
+          "cumulativeUsers": 5
         }
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "users": 4
+          "users": 5
         },
         {
           "code": "AU",
@@ -1691,13 +1776,25 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
+      "trackingStartDate": "2026-12-06",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-microscopy-elastix",
@@ -1832,67 +1929,6 @@
       ]
     },
     {
-      "id": "webapp-microscopy-stardist",
-      "name": "StarDist",
-      "url": "https://microscopyapps.sciget.org/stardist/",
-      "description": "StarDist hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/stardist",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/stardist/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-11",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-microscopy-stitching",
       "name": "Tile stitching",
       "url": "https://microscopyapps.sciget.org/stitching/",
@@ -1940,11 +1976,17 @@
         }
       },
       "trackingStartDate": "2026-11-16",
-      "totalUsers": 2,
-      "periodUsers": 2,
-      "periodSessions": 2,
-      "periodPageViews": 2,
-      "months": [],
+      "totalUsers": 3,
+      "periodUsers": 3,
+      "periodSessions": 3,
+      "periodPageViews": 3,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
       "countries": [
         {
           "code": "AU",
@@ -1952,8 +1994,85 @@
           "users": 1
         },
         {
+          "code": "GB",
+          "name": "United Kingdom",
+          "users": 1
+        },
+        {
           "code": "US",
           "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-microscopy-neuromorph",
+      "name": "NeuroMorph",
+      "url": "https://microscopyapps.sciget.org/neuromorph/",
+      "description": "NeuroMorph hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/neuromorph",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/neuromorph/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-16",
+      "totalUsers": 2,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
           "users": 1
         }
       ]
@@ -2081,6 +2200,73 @@
       ]
     },
     {
+      "id": "webapp-microscopy-calcium-imaging",
+      "name": "Calcium imaging",
+      "url": "https://microscopyapps.sciget.org/calcium-imaging/",
+      "description": "Calcium imaging hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/calcium-imaging",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/calcium-imaging/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-06",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-instanseg",
       "name": "InstanSeg",
       "url": "https://microscopyapps.sciget.org/instanseg/",
@@ -2142,10 +2328,10 @@
       ]
     },
     {
-      "id": "webapp-microscopy-neuromorph",
-      "name": "NeuroMorph",
-      "url": "https://microscopyapps.sciget.org/neuromorph/",
-      "description": "NeuroMorph hosted SCIGET Microscopy webapp.",
+      "id": "webapp-microscopy-microscope-qc",
+      "name": "Microscope QC",
+      "url": "https://microscopyapps.sciget.org/microscope-qc/",
+      "description": "Microscope QC hosted SCIGET Microscopy webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -2167,7 +2353,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/neuromorph",
+                        "value": "/microscope-qc",
                         "caseSensitive": false
                       }
                     }
@@ -2177,7 +2363,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/neuromorph/",
+                        "value": "/microscope-qc/",
                         "caseSensitive": false
                       }
                     }
@@ -2188,16 +2374,22 @@
           ]
         }
       },
-      "trackingStartDate": "2026-11-16",
+      "trackingStartDate": "2026-12-07",
       "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
       "countries": [
         {
-          "code": "AU",
-          "name": "Australia",
+          "code": "MY",
+          "name": "Malaysia",
           "users": 1
         }
       ]
@@ -2270,10 +2462,10 @@
       ]
     },
     {
-      "id": "webapp-microscopy-calcium-imaging",
-      "name": "Calcium imaging",
-      "url": "https://microscopyapps.sciget.org/calcium-imaging/",
-      "description": "Calcium imaging hosted SCIGET Microscopy webapp.",
+      "id": "webapp-microscopy-stardist",
+      "name": "StarDist",
+      "url": "https://microscopyapps.sciget.org/stardist/",
+      "description": "StarDist hosted SCIGET Microscopy webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -2295,7 +2487,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/calcium-imaging",
+                        "value": "/stardist",
                         "caseSensitive": false
                       }
                     }
@@ -2305,7 +2497,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/calcium-imaging/",
+                        "value": "/stardist/",
                         "caseSensitive": false
                       }
                     }
@@ -2316,13 +2508,19 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "trackingStartDate": "2026-11-11",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [],
-      "countries": []
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-microscopy-cryo-em",
@@ -2471,61 +2669,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/lightsheet-atlas/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-microscopy-microscope-qc",
-      "name": "Microscope QC",
-      "url": "https://microscopyapps.sciget.org/microscope-qc/",
-      "description": "Microscope QC hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/microscope-qc",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/microscope-qc/",
                         "caseSensitive": false
                       }
                     }
@@ -3080,6 +3223,116 @@
       "countries": []
     },
     {
+      "id": "webapp-preclinical-niimath",
+      "name": "NiiMath",
+      "url": "https://preclinicalapps.sciget.org/niimath/",
+      "description": "NiiMath hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/niimath",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/niimath/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-ants-denoise",
+      "name": "ANTs DenoiseImage",
+      "url": "https://preclinicalapps.sciget.org/ants-denoise/",
+      "description": "ANTs DenoiseImage hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/ants-denoise",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/ants-denoise/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-preclinical-dwidenoise",
       "name": "Dwidenoise",
       "url": "https://preclinicalapps.sciget.org/dwidenoise/",
@@ -3139,116 +3392,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-preclinical-ants-denoise",
-      "name": "ANTs DenoiseImage",
-      "url": "https://preclinicalapps.sciget.org/ants-denoise/",
-      "description": "ANTs DenoiseImage hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/ants-denoise",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/ants-denoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-niimath",
-      "name": "NiiMath",
-      "url": "https://preclinicalapps.sciget.org/niimath/",
-      "description": "NiiMath hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/niimath",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/niimath/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-preclinical-elastix",
@@ -3526,61 +3669,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-brkraw",
-      "name": "BrkRaw",
-      "url": "https://preclinicalapps.sciget.org/brkraw/",
-      "description": "BrkRaw hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/brkraw",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/brkraw/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-calcium-imaging",
       "name": "Calcium imaging",
       "url": "https://preclinicalapps.sciget.org/calcium-imaging/",
@@ -3617,6 +3705,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/calcium-imaging/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-brkraw",
+      "name": "BrkRaw",
+      "url": "https://preclinicalapps.sciget.org/brkraw/",
+      "description": "BrkRaw hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/brkraw",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/brkraw/",
                         "caseSensitive": false
                       }
                     }
