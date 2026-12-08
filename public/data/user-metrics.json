@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T03:07:59Z",
+  "generatedAt": "2026-12-08T03:07:21Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1507,
-  "periodUsers": 977,
-  "periodSessions": 1078,
-  "periodPageViews": 1278,
+  "totalUsers": 1530,
+  "periodUsers": 984,
+  "periodSessions": 1087,
+  "periodPageViews": 1287,
   "months": [
     {
       "month": "2025-04",
@@ -84,15 +84,15 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 219,
-      "cumulativeUsers": 1508
+      "newUsers": 242,
+      "cumulativeUsers": 1531
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 792
+      "users": 809
     },
     {
       "code": "US",
@@ -102,7 +102,7 @@
     {
       "code": "AU",
       "name": "Australia",
-      "users": 171
+      "users": 173
     },
     {
       "code": "SG",
@@ -122,7 +122,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 19
+      "users": 20
     },
     {
       "code": "IE",
@@ -155,14 +155,14 @@
       "users": 7
     },
     {
-      "code": "SA",
-      "name": "Saudi Arabia",
+      "code": "BR",
+      "name": "Brazil",
       "users": 5
     },
     {
-      "code": "BR",
-      "name": "Brazil",
-      "users": 4
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "users": 5
     },
     {
       "code": "RO",
@@ -180,6 +180,11 @@
       "users": 3
     },
     {
+      "code": "HK",
+      "name": "Hong Kong",
+      "users": 3
+    },
+    {
       "code": "IL",
       "name": "Israel",
       "users": 3
@@ -192,6 +197,11 @@
     {
       "code": "TR",
       "name": "T\u00fcrkiye",
+      "users": 3
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
       "users": 3
     },
     {
@@ -220,13 +230,13 @@
       "users": 2
     },
     {
-      "code": "GR",
-      "name": "Greece",
+      "code": "CL",
+      "name": "Chile",
       "users": 2
     },
     {
-      "code": "HK",
-      "name": "Hong Kong",
+      "code": "GR",
+      "name": "Greece",
       "users": 2
     },
     {
@@ -255,11 +265,6 @@
       "users": 2
     },
     {
-      "code": "TW",
-      "name": "Taiwan",
-      "users": 2
-    },
-    {
       "code": "VN",
       "name": "Vietnam",
       "users": 2
@@ -277,11 +282,6 @@
     {
       "code": "BS",
       "name": "Bahamas",
-      "users": 1
-    },
-    {
-      "code": "CL",
-      "name": "Chile",
       "users": 1
     },
     {
@@ -317,6 +317,11 @@
     {
       "code": "KR",
       "name": "South Korea",
+      "users": 1
+    },
+    {
+      "code": "MA",
+      "name": "Morocco",
       "users": 1
     },
     {
@@ -359,12 +364,12 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 713
+      "users": 723
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 108
+      "users": 105
     },
     {
       "code": "AU",
@@ -392,14 +397,14 @@
       "users": 9
     },
     {
-      "code": "JP",
-      "name": "Japan",
+      "code": "IT",
+      "name": "Italy",
       "users": 7
     },
     {
-      "code": "IT",
-      "name": "Italy",
-      "users": 6
+      "code": "JP",
+      "name": "Japan",
+      "users": 7
     },
     {
       "code": "FR",
@@ -427,18 +432,23 @@
       "users": 2
     },
     {
+      "code": "CL",
+      "name": "Chile",
+      "users": 2
+    },
+    {
       "code": "GR",
       "name": "Greece",
       "users": 2
     },
     {
-      "code": "IN",
-      "name": "India",
+      "code": "HK",
+      "name": "Hong Kong",
       "users": 2
     },
     {
-      "code": "PA",
-      "name": "Panama",
+      "code": "IN",
+      "name": "India",
       "users": 2
     },
     {
@@ -449,11 +459,6 @@
     {
       "code": "QA",
       "name": "Qatar",
-      "users": 2
-    },
-    {
-      "code": "TR",
-      "name": "T\u00fcrkiye",
       "users": 2
     },
     {
@@ -492,11 +497,6 @@
       "users": 1
     },
     {
-      "code": "CL",
-      "name": "Chile",
-      "users": 1
-    },
-    {
       "code": "CO",
       "name": "Colombia",
       "users": 1
@@ -522,23 +522,23 @@
       "users": 1
     },
     {
-      "code": "HK",
-      "name": "Hong Kong",
-      "users": 1
-    },
-    {
-      "code": "IE",
-      "name": "Ireland",
-      "users": 1
-    },
-    {
       "code": "MX",
       "name": "Mexico",
       "users": 1
     },
     {
+      "code": "MY",
+      "name": "Malaysia",
+      "users": 1
+    },
+    {
       "code": "NZ",
       "name": "New Zealand",
+      "users": 1
+    },
+    {
+      "code": "PA",
+      "name": "Panama",
       "users": 1
     },
     {
@@ -564,6 +564,11 @@
     {
       "code": "TN",
       "name": "Tunisia",
+      "users": 1
+    },
+    {
+      "code": "TR",
+      "name": "T\u00fcrkiye",
       "users": 1
     },
     {
@@ -639,10 +644,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 831,
-      "periodUsers": 811,
-      "periodSessions": 875,
-      "periodPageViews": 949,
+      "totalUsers": 849,
+      "periodUsers": 816,
+      "periodSessions": 880,
+      "periodPageViews": 951,
       "months": [
         {
           "month": "2026-11",
@@ -651,15 +656,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 169,
-          "cumulativeUsers": 831
+          "newUsers": 187,
+          "cumulativeUsers": 849
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 714
+          "users": 731
         },
         {
           "code": "US",
@@ -684,7 +689,7 @@
         {
           "code": "GB",
           "name": "United Kingdom",
-          "users": 6
+          "users": 7
         },
         {
           "code": "DE",
@@ -1257,10 +1262,10 @@
       ]
     },
     {
-      "id": "webapp-msk-elastix",
-      "name": "elastix",
-      "url": "https://mskapps.sciget.org/elastix/",
-      "description": "elastix hosted SCIGET Musculoskeletal webapp.",
+      "id": "webapp-msk-medsam2",
+      "name": "MedSAM2",
+      "url": "https://mskapps.sciget.org/medsam2/",
+      "description": "MedSAM2 hosted SCIGET Musculoskeletal webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -1282,7 +1287,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/elastix",
+                        "value": "/medsam2",
                         "caseSensitive": false
                       }
                     }
@@ -1292,7 +1297,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/elastix/",
+                        "value": "/medsam2/",
                         "caseSensitive": false
                       }
                     }
@@ -1379,10 +1384,10 @@
       ]
     },
     {
-      "id": "webapp-msk-medsam2",
-      "name": "MedSAM2",
-      "url": "https://mskapps.sciget.org/medsam2/",
-      "description": "MedSAM2 hosted SCIGET Musculoskeletal webapp.",
+      "id": "webapp-msk-elastix",
+      "name": "elastix",
+      "url": "https://mskapps.sciget.org/elastix/",
+      "description": "elastix hosted SCIGET Musculoskeletal webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -1404,7 +1409,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/medsam2",
+                        "value": "/elastix",
                         "caseSensitive": false
                       }
                     }
@@ -1414,7 +1419,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/medsam2/",
+                        "value": "/elastix/",
                         "caseSensitive": false
                       }
                     }
@@ -1609,9 +1614,9 @@
       },
       "trackingStartDate": "2026-11-12",
       "totalUsers": 6,
-      "periodUsers": 5,
-      "periodSessions": 15,
-      "periodPageViews": 23,
+      "periodUsers": 6,
+      "periodSessions": 16,
+      "periodPageViews": 24,
       "months": [
         {
           "month": "2026-11",
@@ -1797,6 +1802,93 @@
       ]
     },
     {
+      "id": "webapp-microscopy-microsam",
+      "name": "micro-sam",
+      "url": "https://microscopyapps.sciget.org/microsam/",
+      "description": "micro-sam hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/microsam",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/microsam/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-11",
+      "totalUsers": 5,
+      "periodUsers": 5,
+      "periodSessions": 5,
+      "periodPageViews": 5,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 2
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "users": 1
+        },
+        {
+          "code": "CL",
+          "name": "Chile",
+          "users": 1
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-elastix",
       "name": "elastix",
       "url": "https://microscopyapps.sciget.org/elastix/",
@@ -1853,77 +1945,6 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-microscopy-microsam",
-      "name": "micro-sam",
-      "url": "https://microscopyapps.sciget.org/microsam/",
-      "description": "micro-sam hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/microsam",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/microsam/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-11",
-      "totalUsers": 4,
-      "periodUsers": 4,
-      "periodSessions": 4,
-      "periodPageViews": 4,
-      "months": [],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 2
-        },
-        {
-          "code": "AT",
-          "name": "Austria",
-          "users": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
           "users": 1
         }
       ]
@@ -2054,9 +2075,9 @@
       },
       "trackingStartDate": "2026-11-16",
       "totalUsers": 2,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
       "months": [
         {
           "month": "2026-12",
@@ -2376,9 +2397,9 @@
       },
       "trackingStartDate": "2026-12-07",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [
         {
           "month": "2026-12",
@@ -3394,6 +3415,73 @@
       ]
     },
     {
+      "id": "webapp-preclinical-medsam2",
+      "name": "MedSAM2",
+      "url": "https://preclinicalapps.sciget.org/medsam2/",
+      "description": "MedSAM2 hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/medsam2",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/medsam2/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-08",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "TW",
+          "name": "Taiwan",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-preclinical-elastix",
       "name": "elastix",
       "url": "https://preclinicalapps.sciget.org/elastix/",
@@ -3485,61 +3573,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/degibbs/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-medsam2",
-      "name": "MedSAM2",
-      "url": "https://preclinicalapps.sciget.org/medsam2/",
-      "description": "MedSAM2 hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/medsam2",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/medsam2/",
                         "caseSensitive": false
                       }
                     }
