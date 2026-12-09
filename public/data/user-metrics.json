@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-08T03:07:21Z",
+  "generatedAt": "2026-12-09T03:08:41Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1530,
-  "periodUsers": 984,
-  "periodSessions": 1087,
-  "periodPageViews": 1287,
+  "totalUsers": 1570,
+  "periodUsers": 993,
+  "periodSessions": 1104,
+  "periodPageViews": 1319,
   "months": [
     {
       "month": "2025-04",
@@ -84,30 +84,30 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 242,
-      "cumulativeUsers": 1531
+      "newUsers": 282,
+      "cumulativeUsers": 1571
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 809
+      "users": 828
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 302
+      "users": 307
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 173
+      "users": 182
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 38
+      "users": 39
     },
     {
       "code": "DE",
@@ -117,12 +117,17 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 23
+      "users": 25
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 20
+      "users": 21
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "users": 13
     },
     {
       "code": "IE",
@@ -133,11 +138,6 @@
       "code": "JP",
       "name": "Japan",
       "users": 13
-    },
-    {
-      "code": "FR",
-      "name": "France",
-      "users": 12
     },
     {
       "code": "CA",
@@ -205,6 +205,11 @@
       "users": 3
     },
     {
+      "code": "VN",
+      "name": "Vietnam",
+      "users": 3
+    },
+    {
       "code": "AL",
       "name": "Albania",
       "users": 2
@@ -265,8 +270,8 @@
       "users": 2
     },
     {
-      "code": "VN",
-      "name": "Vietnam",
+      "code": "SI",
+      "name": "Slovenia",
       "users": 2
     },
     {
@@ -345,11 +350,6 @@
       "users": 1
     },
     {
-      "code": "SI",
-      "name": "Slovenia",
-      "users": 1
-    },
-    {
       "code": "TN",
       "name": "Tunisia",
       "users": 1
@@ -364,32 +364,32 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 723
+      "users": 717
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 105
+      "users": 106
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 42
+      "users": 49
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 23
-    },
-    {
-      "code": "NL",
-      "name": "Netherlands",
-      "users": 13
+      "users": 24
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 12
+      "users": 14
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "users": 14
     },
     {
       "code": "DE",
@@ -409,6 +409,11 @@
     {
       "code": "FR",
       "name": "France",
+      "users": 4
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
       "users": 3
     },
     {
@@ -419,6 +424,11 @@
     {
       "code": "AR",
       "name": "Argentina",
+      "users": 2
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
       "users": 2
     },
     {
@@ -462,11 +472,6 @@
       "users": 2
     },
     {
-      "code": "VN",
-      "name": "Vietnam",
-      "users": 2
-    },
-    {
       "code": "AM",
       "name": "Armenia",
       "users": 1
@@ -484,11 +489,6 @@
     {
       "code": "BE",
       "name": "Belgium",
-      "users": 1
-    },
-    {
-      "code": "BR",
-      "name": "Brazil",
       "users": 1
     },
     {
@@ -522,6 +522,11 @@
       "users": 1
     },
     {
+      "code": "MA",
+      "name": "Morocco",
+      "users": 1
+    },
+    {
       "code": "MX",
       "name": "Mexico",
       "users": 1
@@ -539,11 +544,6 @@
     {
       "code": "PA",
       "name": "Panama",
-      "users": 1
-    },
-    {
-      "code": "RO",
-      "name": "Romania",
       "users": 1
     },
     {
@@ -569,6 +569,11 @@
     {
       "code": "TR",
       "name": "T\u00fcrkiye",
+      "users": 1
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
       "users": 1
     },
     {
@@ -644,10 +649,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 849,
-      "periodUsers": 816,
-      "periodSessions": 880,
-      "periodPageViews": 951,
+      "totalUsers": 872,
+      "periodUsers": 810,
+      "periodSessions": 879,
+      "periodPageViews": 960,
       "months": [
         {
           "month": "2026-11",
@@ -656,20 +661,20 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 187,
-          "cumulativeUsers": 849
+          "newUsers": 210,
+          "cumulativeUsers": 872
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 731
+          "users": 750
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 49
+          "users": 50
         },
         {
           "code": "SG",
@@ -677,19 +682,19 @@
           "users": 11
         },
         {
+          "code": "NL",
+          "name": "Netherlands",
+          "users": 10
+        },
+        {
           "code": "AU",
           "name": "Australia",
           "users": 8
         },
         {
-          "code": "NL",
-          "name": "Netherlands",
-          "users": 8
-        },
-        {
           "code": "GB",
           "name": "United Kingdom",
-          "users": 7
+          "users": 8
         },
         {
           "code": "DE",
@@ -1108,6 +1113,98 @@
       "countries": []
     },
     {
+      "id": "webapp-msk-seedseg",
+      "name": "SeedSeg",
+      "url": "https://mskapps.sciget.org/seedseg/",
+      "description": "SeedSeg hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/seedseg",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/seedseg/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-18",
+      "totalUsers": 6,
+      "periodUsers": 6,
+      "periodSessions": 6,
+      "periodPageViews": 6,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 2,
+          "cumulativeUsers": 2
+        },
+        {
+          "month": "2026-12",
+          "newUsers": 4,
+          "cumulativeUsers": 6
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 2
+        },
+        {
+          "code": "BY",
+          "name": "Belarus",
+          "users": 1
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "users": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-msk-ants-denoise",
       "name": "ANTs DenoiseImage",
       "url": "https://mskapps.sciget.org/ants-denoise/",
@@ -1170,93 +1267,6 @@
         {
           "code": "BE",
           "name": "Belgium",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-msk-seedseg",
-      "name": "SeedSeg",
-      "url": "https://mskapps.sciget.org/seedseg/",
-      "description": "SeedSeg hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/seedseg",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/seedseg/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-18",
-      "totalUsers": 5,
-      "periodUsers": 5,
-      "periodSessions": 5,
-      "periodPageViews": 5,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 2,
-          "cumulativeUsers": 2
-        },
-        {
-          "month": "2026-12",
-          "newUsers": 3,
-          "cumulativeUsers": 5
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 2
-        },
-        {
-          "code": "BY",
-          "name": "Belarus",
-          "users": 1
-        },
-        {
-          "code": "CA",
-          "name": "Canada",
-          "users": 1
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
           "users": 1
         }
       ]
@@ -1437,6 +1447,73 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-msk-limbstack",
+      "name": "LimbStack MRI",
+      "url": "https://mskapps.sciget.org/limbstack/",
+      "description": "LimbStack MRI hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/limbstack",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/limbstack/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-09",
+      "totalUsers": 4,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 4,
+          "cumulativeUsers": 4
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 4
+        }
+      ]
     },
     {
       "id": "webapp-msk-totalsegmentator",
@@ -1889,6 +1966,88 @@
       ]
     },
     {
+      "id": "webapp-microscopy-stitching",
+      "name": "Tile stitching",
+      "url": "https://microscopyapps.sciget.org/stitching/",
+      "description": "Tile stitching hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/stitching",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/stitching/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-16",
+      "totalUsers": 4,
+      "periodUsers": 4,
+      "periodSessions": 4,
+      "periodPageViews": 4,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 2,
+          "cumulativeUsers": 2
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-elastix",
       "name": "elastix",
       "url": "https://microscopyapps.sciget.org/elastix/",
@@ -1945,83 +2104,6 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-microscopy-stitching",
-      "name": "Tile stitching",
-      "url": "https://microscopyapps.sciget.org/stitching/",
-      "description": "Tile stitching hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/stitching",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/stitching/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-16",
-      "totalUsers": 3,
-      "periodUsers": 3,
-      "periodSessions": 3,
-      "periodPageViews": 3,
-      "months": [
-        {
-          "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "users": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
           "users": 1
         }
       ]
@@ -3463,9 +3545,9 @@
       },
       "trackingStartDate": "2026-12-08",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [
         {
           "month": "2026-12",
@@ -3480,6 +3562,61 @@
           "users": 1
         }
       ]
+    },
+    {
+      "id": "webapp-preclinical-stitching",
+      "name": "Tile stitching",
+      "url": "https://preclinicalapps.sciget.org/stitching/",
+      "description": "Tile stitching hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/stitching",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/stitching/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
     },
     {
       "id": "webapp-preclinical-elastix",
@@ -3573,61 +3710,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/degibbs/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-stitching",
-      "name": "Tile stitching",
-      "url": "https://preclinicalapps.sciget.org/stitching/",
-      "description": "Tile stitching hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/stitching",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/stitching/",
                         "caseSensitive": false
                       }
                     }
