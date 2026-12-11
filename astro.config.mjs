@@ -78,6 +78,8 @@ export default defineConfig({
 				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/sciget-org/' },
 			],
 			components: {
+				// Top-level navigation links on splash pages (homepage and 404).
+				Header: './src/components/Header.astro',
 				// Cycling theme toggle (auto → light → dark) instead of the dropdown.
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
