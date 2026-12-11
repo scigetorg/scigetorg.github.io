@@ -22,4 +22,13 @@ export const onRequest = defineRouteMiddleware((context) => {
 	if (route.toc && countHeadings(route.toc.items) < MIN_TOC_HEADINGS) {
 		route.toc = undefined;
 	}
+
+	// Splash pages (homepage and 404) omit the desktop left sidebar rail, but
+	// keeping `hasSidebar` enabled preserves Starlight's native mobile drawer
+	// (including the theme toggle and social links in its footer). Desktop
+	// layout resets in `src/styles/custom.css` hide `nav.sidebar` and restore
+	// the splash content width and inline-start offset.
+	if (route.entry.data.template === 'splash') {
+		route.hasSidebar = true;
+	}
 });
