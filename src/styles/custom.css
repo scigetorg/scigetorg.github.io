@@ -1,65 +1,132 @@
-/* Sciget brand accent — orange. Starlight handles all other theming. */
+@import '@fontsource-variable/dm-sans';
+
 :root {
-	--sl-color-accent-low: #4d2400;
-	--sl-color-accent: #d97706;
-	--sl-color-accent-high: #ffd0a3;
+	--sl-font: 'DM Sans Variable';
+	--sl-color-accent-low: #1b315a;
+	--sl-color-accent: #96b8ff;
+	--sl-color-accent-high: #c6dbff;
+	--sl-color-black: #0d1627;
+	--sl-color-gray-2: #c0cde1;
+	--sl-color-gray-3: #9aaac3;
+	--sl-color-gray-5: #35445e;
+	--sl-color-gray-6: #19263c;
+	--sl-color-gray-7: #121f34;
+	--sl-color-bg-nav: var(--sl-color-bg);
+	--sl-color-bg-sidebar: var(--sl-color-gray-7);
+	--sl-color-hairline-shade: var(--sl-color-gray-5);
+	--sl-nav-height: 4rem;
+	--sl-nav-gap: 0.5rem;
+	--sl-menu-button-size: 2.75rem;
+	--sl-sidebar-width: 16rem;
+	--home-width: 76rem;
+	--home-padding: clamp(1.25rem, 6vw, 6rem);
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #ffe0c3;
-	--sl-color-accent: #b85c00;
-	--sl-color-accent-high: #4d2400;
+	--sl-color-black: #fff;
+	--sl-color-accent-low: #e7efff;
+	--sl-color-accent: #2455d6;
+	--sl-color-accent-high: #183b98;
+	--sl-color-white: #101f3c;
+	--sl-color-gray-1: #263754;
+	--sl-color-gray-2: #41526c;
+	--sl-color-gray-3: #566782;
+	--sl-color-gray-5: #d6deeb;
+	--sl-color-gray-6: #e7ecf5;
+	--sl-color-gray-7: #f7f9fd;
+	--sl-color-hairline-shade: var(--sl-color-gray-6);
 }
 
-/* Header social icons: neutralise the accent-coloured hover so brand orange
-   stays reserved for primary CTAs. */
+/* Shared navigation and documentation */
+.site-title {
+	gap: 0.55rem;
+}
+
+.site-title::before {
+	content: '';
+	flex: none;
+	width: 2.35rem;
+	aspect-ratio: 1;
+	background: url('/images/sciget-icon.svg') center / cover;
+	filter: saturate(1.6) contrast(1.1);
+}
+
+.site-title img {
+	height: 1.65rem;
+	filter: brightness(1.4);
+}
+
+[data-theme='light'] .site-title img {
+	filter: brightness(0.7) saturate(2.6);
+}
+
+site-search button[data-open-modal],
+.sidebar .sl-menu-button {
+	width: 2.75rem;
+	height: 2.75rem;
+	align-items: center;
+	justify-content: center;
+	color: var(--sl-color-gray-1);
+	border-radius: 0.6rem;
+	background: transparent;
+	box-shadow: none;
+	font-size: 1.35rem;
+}
+
+.sidebar .sl-menu-button:has(~ :popover-open),
+site-search button[data-open-modal]:hover {
+	background: var(--sl-color-gray-6);
+}
+
 .social-icons a {
-	color: var(--sl-color-text);
+	color: var(--sl-color-gray-1);
+	font-size: 1.2rem;
 }
+
 .social-icons a:hover {
-	color: var(--sl-color-white);
+	color: var(--sl-color-accent);
 }
 
-/* ---- Navbar (shared with the UQ XNAT Starlight site) ---- */
+.sidebar-content .top-level :is(a, summary) {
+	padding-block: 0.55rem;
+	border-radius: 0.45rem;
+}
 
-/* Pagefind search trigger: Starlight styles it like a wide fake text input.
-   Restyle as a compact button — magnifier + "Search" + ⌘K hint — so the
-   affordance matches the modal it actually opens. */
-site-search button[data-open-modal] {
-	gap: 0.375rem;
-	font-size: var(--sl-text-xs);
+.sidebar-content .top-level :is(a, summary):hover {
+	background: var(--sl-color-gray-6);
+}
+
+.sidebar-content .top-level a[aria-current='page'] {
+	color: var(--sl-color-text-accent);
+	background: var(--sl-color-accent-low);
+}
+
+main :is(h1, h2, h3) {
+	letter-spacing: -0.035em;
+}
+
+main h1 {
+	font-weight: 700;
+}
+
+.starlight-aside {
+	border-radius: 0.5rem;
+}
+
+.starlight-aside:is(.starlight-aside--note, .starlight-aside--tip) {
+	background: var(--sl-color-gray-7);
+	border-color: var(--sl-color-accent);
+	--sl-color-asides-text-accent: var(--sl-color-text-accent);
 }
 
 @media (min-width: 50rem) {
-	site-search button[data-open-modal] {
-		width: auto;
-		max-width: none;
-		padding-inline: 0.5rem;
-		background-color: transparent;
-		border-color: transparent;
-		border-radius: 0.375rem;
+	:root {
+		--sl-nav-height: 4.75rem;
+		--sl-nav-gap: 1.5rem;
 	}
 
-	site-search button[data-open-modal]:hover {
-		background-color: var(--sl-color-gray-6);
-		border-color: transparent;
-		color: var(--sl-color-white);
-	}
-
-	/* Pull the ⌘K chip in next to the label instead of pushing it to the edge. */
-	site-search button[data-open-modal] > :last-child {
-		margin-inline-start: 0;
-	}
-
-	site-search button[data-open-modal] kbd {
-		padding: 0 0.25rem;
-		font-size: var(--sl-text-xs);
-		background-color: var(--sl-color-gray-5);
-	}
-
-	/* Right-align search beside the social icons / theme toggle, with a divider. */
 	div.header {
-		grid-template-columns: auto 1fr auto auto;
+		grid-template-columns: max-content 1fr auto auto;
 	}
 
 	div.header > div:has(> site-search) {
@@ -69,32 +136,44 @@ site-search button[data-open-modal] {
 
 	div.header > .right-group {
 		grid-column: 4;
-		margin-inline-start: -0.75rem;
+		gap: 1rem;
 	}
 
-	div.header > .right-group::before {
-		content: '';
-		align-self: center;
-		height: 1.25rem;
-		border-inline-start: 1px solid var(--sl-color-gray-5);
+	div.header .social-icons {
+		gap: 1.3rem;
+	}
+
+	div.header .social-icons::after {
+		height: 1.35rem;
+	}
+
+	site-search button[data-open-modal] {
+		gap: 0.5rem;
+		font-size: var(--sl-text-sm);
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-gray-7);
+		color: var(--sl-color-gray-3);
+		width: clamp(10rem, 13vw, 13rem);
+		height: 2.5rem;
+	}
+
+	site-search button[data-open-modal] svg {
+		font-size: 1.125rem;
+	}
+
+	site-search button[data-open-modal] > kbd {
+		font-size: 0.7rem;
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-3);
 	}
 }
 
-/* ---- Splash-page navigation (homepage and 404) ----
-   `src/starlightRouteData.ts` forces `hasSidebar = true` on `template: splash`
-   pages so Starlight's native mobile drawer (and its footer theme/social
-   controls) works below 50rem. Below, we restore Starlight's splash layout
-   tokens and hide the desktop sidebar rail on >= 50rem, while rendering
-   top-level links in the header's middle column (`src/components/Header.astro`).
-
-   Starlight 0.43.2 internal hooks relied upon here (re-verify on upgrades):
-   - `Page.astro`: `html:not([data-has-sidebar]) { --sl-content-width: 67.5rem }`
-   - `Page.astro`: `@media (min-width: 50em) { [data-has-sidebar] { --sl-content-inline-start: var(--sl-sidebar-width) } }`
-   - `PageFrame.astro`: `nav.sidebar` / `.sidebar-pane { display: block }` at >= 50rem
-   Specificity (0,3,0) on `:root[data-has-sidebar]:has(.splash-nav)` beats
-   `Page.astro`'s scoped unlayered `[data-has-sidebar]` selector. */
+/* Splash pages retain Starlight's mobile drawer. On larger screens the same
+   sidebar entries feed the top navigation in Header.astro. */
 :root[data-has-sidebar]:has(.splash-nav) {
-	--sl-content-width: 67.5rem;
+	--sl-content-width: var(--home-width);
+	--sl-content-pad-x: var(--home-padding);
 }
 
 @media (min-width: 50rem) {
@@ -102,124 +181,88 @@ site-search button[data-open-modal] {
 		--sl-content-inline-start: 0rem;
 	}
 
-	:root[data-has-sidebar]:has(.splash-nav) nav.sidebar {
+	:root:has(.splash-nav) nav.sidebar {
 		display: none;
 	}
 
-	div.header > .splash-nav {
-		grid-column: 2;
-		justify-self: start;
-		align-items: center;
-		min-width: 0;
+	div.header:has(.splash-nav) {
+		max-width: var(--home-width);
+		margin-inline: auto;
+	}
+
+	.splash-nav {
+		justify-self: center;
 	}
 
 	.splash-nav__list {
 		display: flex;
 		align-items: center;
-		gap: 0.125rem;
-		list-style: none;
-		margin: 0;
+		gap: clamp(0.25rem, 1vw, 1.125rem);
 		padding: 0;
+		list-style: none;
 	}
 
 	.splash-nav__link {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
-		padding: 0.35rem 0.55rem;
-		border-radius: 0.375rem;
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-		font-weight: 500;
+		padding: 0.65rem 0.45rem;
+		border-radius: 0.4rem;
+		color: var(--sl-color-gray-1);
+		font-size: 0.95rem;
+		font-weight: 550;
 		line-height: 1.25;
 		text-decoration: none;
 		white-space: nowrap;
-		transition: background-color 0.15s ease, color 0.15s ease;
 	}
 
 	.splash-nav__link:hover {
-		background-color: color-mix(in srgb, var(--sl-color-white) 8%, transparent);
-		color: var(--sl-color-white);
-	}
-
-	.splash-nav__external {
-		color: var(--sl-color-gray-3);
-		flex-shrink: 0;
-	}
-
-	.splash-nav__link:hover .splash-nav__external {
-		color: var(--sl-color-white);
+		background: var(--sl-color-gray-7);
+		color: var(--sl-color-accent);
 	}
 }
 
-/* Intermediate widths (50rem–68rem): keep all 6 top-level links on one line
-   without squeezing the wordmark or overflowing the right edge. */
-@media (min-width: 50rem) and (max-width: 67.99rem) {
-	div.header:has(.splash-nav) site-search button[data-open-modal] > span,
-	div.header:has(.splash-nav) site-search button[data-open-modal] > kbd {
+@media (min-width: 50rem) and (max-width: 75rem) {
+	div.header:has(.splash-nav) {
+		gap: 1rem;
+	}
+
+	.splash-nav__list {
+		gap: 0.25rem;
+	}
+
+	.splash-nav__link {
+		font-size: var(--sl-text-sm);
+	}
+}
+
+@media (min-width: 50rem) and (max-width: 67rem) {
+	.splash-nav ~ div button[data-open-modal] > :is(span, kbd) {
 		display: none;
 	}
 
-	div.header:has(.splash-nav) site-search button[data-open-modal] {
-		padding-inline: 0.375rem;
-	}
-
-	div.header:has(.splash-nav) .splash-nav__link {
-		padding-inline: 0.45rem;
+	.splash-nav ~ div button[data-open-modal] {
+		padding: 0;
+		width: 2.5rem;
 	}
 }
 
 @media (min-width: 50rem) and (max-width: 59.99rem) {
 	div.header:has(.splash-nav) {
-		gap: 0.75rem;
+		gap: 0.5rem;
 	}
 
-	div.header:has(.splash-nav) .site-title img {
-		height: 1.85rem;
-	}
-
-	div.header:has(.splash-nav) .splash-nav__link {
-		padding: 0.3rem 0.375rem;
-		font-size: var(--sl-text-xs);
+	.splash-nav__link {
+		padding-inline: 0.35rem;
 	}
 
 	div.header:has(.splash-nav) .social-icons {
 		display: none;
 	}
-}
 
-@media (min-width: 68rem) {
-	div.header > .splash-nav {
-		margin-inline-start: 0.5rem;
+	.site-title img {
+		height: 1.4rem;
 	}
-}
-
-/* Hero title — lighter weight for a more modern feel. */
-.hero h1 {
-	font-weight: 500;
-	letter-spacing: -0.01em;
-}
-
-/* Split section: image alongside steps/copy. Used on landing for Access / Submit. */
-.split-section {
-	display: grid;
-	gap: 2rem;
-	align-items: center;
-	padding: 1rem 0 2rem;
-}
-
-@media (min-width: 50rem) {
-	.split-section {
-		grid-template-columns: 1fr 1fr;
-		gap: 3rem;
-	}
-	.split-section--reverse .split-section__copy {
-		order: 2;
-	}
-}
-
-.split-section__copy {
-	min-width: 0;
 }
 
 /* Diagram on a soft neutral surface so dark-fill SVGs read on dark theme
@@ -242,111 +285,6 @@ site-search button[data-open-modal] {
 	height: auto;
 	display: block;
 	margin: 0 auto;
-}
-
-
-/* Community cards: clickable card with emoji icon, title, description. */
-.community-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	gap: 1.25rem;
-	margin: 1.5rem 0 2rem;
-}
-
-.community-card {
-	display: grid;
-	grid-template-columns: auto 1fr;
-	column-gap: 1rem;
-	row-gap: 0.6rem;
-	align-items: center;
-	padding: 1.5rem 1.5rem 1.75rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	background: var(--sl-color-black);
-	color: var(--sl-color-white);
-	text-decoration: none;
-	transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.community-card:hover {
-	border-color: var(--sl-color-accent);
-	transform: translateY(-2px);
-}
-
-.community-card__icon {
-	font-size: 1.6rem;
-	line-height: 1;
-	grid-row: 1;
-	grid-column: 1;
-}
-
-.community-card__title {
-	font-weight: 600;
-	font-size: 1.05rem;
-	grid-row: 1;
-	grid-column: 2;
-	align-self: center;
-}
-
-.community-card__desc {
-	color: var(--sl-color-gray-2);
-	font-size: 0.95rem;
-	line-height: 1.5;
-	grid-row: 2;
-	grid-column: 1 / -1;
-	margin-top: 0.25rem;
-}
-
-/* Acknowledgement partner cards: uniform size, flat, neutral background. */
-.partner-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-	grid-auto-rows: 6rem;
-	gap: 0.75rem;
-	padding: 1rem 0;
-	max-width: 60rem;
-	margin: 0 auto;
-}
-
-.partner-card {
-	background: #ffffff;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	height: 6rem;
-	min-height: 6rem;
-	max-height: 6rem;
-	padding: 0.75rem 1rem;
-	box-sizing: border-box;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-	align-self: stretch;
-	text-decoration: none;
-	transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-a.partner-card:hover {
-	border-color: var(--sl-color-accent);
-	transform: translateY(-1px);
-}
-
-.partner-card img {
-	max-width: 100%;
-	max-height: 100%;
-	width: auto;
-	height: auto;
-	object-fit: contain;
-	display: block;
-}
-
-.partner-links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.5rem 1.5rem;
-	margin: 1rem auto 0;
-	font-size: 0.95rem;
 }
 
 /* Partners grid (Acknowledgements page): consistent logo tiles for funder,
@@ -447,151 +385,79 @@ a.partner-card:hover {
 	margin: 0.75rem 0 1.5rem;
 }
 
-
-/* Final CTA: distinctive treatment so it doesn't echo the hero.
-   Soft accent surface, centred, large rounded panel. */
-.final-cta {
-	margin: 3rem 0 1rem;
-	padding: 3rem 2rem;
-	background: var(--sl-color-accent-low);
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 1rem;
-	text-align: center;
-	position: relative;
-	overflow: hidden;
-}
-
-.final-cta::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background: radial-gradient(circle at 80% -10%, var(--sl-color-accent) 0%, transparent 45%);
-	opacity: 0.18;
-	pointer-events: none;
-}
-
-.final-cta > * {
-	position: relative;
-}
-
-.final-cta h2 {
-	font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-	font-weight: 600;
-	margin: 0 0 0.75rem;
-	border: none;
-	padding: 0;
-}
-
-.final-cta__tagline {
-	font-size: 1.05rem;
-	color: var(--sl-color-text);
-	max-width: 38rem;
-	margin: 0 auto 1.75rem;
-	line-height: 1.55;
-}
-
-.final-cta__actions {
-	display: inline-flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	justify-content: center;
-}
-
-/* Play page server-latency widget. */
+/* Play page. Keep the launch link usable while the optional latency check runs. */
 .play-latency {
-	margin: 1.5rem 0;
-	padding: 1.5rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.6rem;
-	background: var(--sl-color-bg-sidebar);
-	text-align: center;
+	margin-block: 1.5rem;
 }
 
-.play-latency .ping-container {
-	display: flex;
-	justify-content: center;
+.ping-container {
+	display: grid;
 	gap: 1rem;
+}
+
+.ping-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 	flex-wrap: wrap;
-	margin-bottom: 1.25rem;
+	gap: 1rem;
+	padding: 1.25rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.8rem;
+	background: var(--sl-color-bg-sidebar);
 }
 
-.play-latency .ping-card {
-	width: 11rem;
-	padding: 1rem;
-	background: var(--sl-color-bg);
-	border: 2px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	text-decoration: none;
-	color: var(--sl-color-text);
-	display: block;
-	cursor: pointer;
-	transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.play-latency .ping-card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-	border-color: var(--sl-color-accent);
-}
-
-.play-latency .ping-winner {
+.ping-winner {
 	border-color: var(--sl-color-accent);
 	background: var(--sl-color-accent-low);
 }
 
-.play-latency .ping-name {
-	display: block;
-	font-weight: 700;
-	font-size: 1.05rem;
-	margin-bottom: 0.35rem;
-	color: var(--sl-color-accent);
+.ping-name {
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-lg);
 }
 
-.play-latency .ping-time {
-	font-size: 1.3rem;
-	font-weight: 700;
-	margin: 0.5rem 0 0.25rem;
+.ping-req,
+.ping-status {
+	font-size: var(--sl-text-sm);
 }
 
-.play-latency .ping-req {
-	font-size: 0.75rem;
-	color: var(--sl-color-text-accent);
-	background: var(--sl-color-gray-6);
-	padding: 0.15rem 0.55rem;
-	border-radius: 999px;
+.ping-req {
 	display: inline-block;
-	border: 1px solid var(--sl-color-gray-5);
+	margin-inline-start: 0.75rem;
 }
 
-.play-latency .ping-status {
-	display: block;
-	font-size: 0.85rem;
+.ping-card a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	border-radius: 0.55rem;
+	padding: 0.6rem 1rem;
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ping-card a:hover {
+	background: var(--sl-color-accent-high);
+}
+
+.ping-btn {
+	padding: 0.5rem 0;
+	border: 0;
+	background: transparent;
 	color: var(--sl-color-text-accent);
-	margin-top: 0.35rem;
-}
-
-.play-latency .ping-btn {
-	padding: 0.5rem 1rem;
-	background: var(--sl-color-bg);
-	color: var(--sl-color-text);
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.4rem;
+	font-size: var(--sl-text-sm);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 	cursor: pointer;
-	font-size: 0.9rem;
-	transition: background 0.15s ease;
 }
 
-.play-latency .ping-btn:hover {
-	background: var(--sl-color-gray-6);
-}
-
-.play-latency .ping-btn:disabled {
-	opacity: 0.6;
+.ping-btn:disabled {
+	color: var(--sl-color-gray-3);
 	cursor: progress;
-}
-
-.play-latency .ping-error {
-	color: var(--sl-color-red);
 }
 
 /* Setup chooser. Outcome visibility comes from generated :has() rules in
@@ -599,6 +465,7 @@ a.partner-card:hover {
 
 .chooser {
 	margin-block: 1.5rem;
+	container-type: inline-size;
 }
 
 .chooser__controls {
@@ -616,9 +483,15 @@ a.partner-card:hover {
 	align-items: center;
 	gap: 0.75rem;
 	margin: 0;
-	padding: 0.6rem 0.9rem;
+	padding: 0.85rem 1rem;
 	border: 0;
 	background: var(--sl-color-bg);
+}
+
+/* Only local desktop installation depends on administrator access and OS. */
+.chooser:not(:has(#sc-platform-local:checked):has(#sc-interface-desktop:checked))
+	.chooser__axis:has(input:is([name="access"], [name="os"])) {
+	display: none;
 }
 
 .chooser__legend {
@@ -643,8 +516,11 @@ a.partner-card:hover {
 }
 
 .chooser__option {
-	display: block;
-	padding: 0.35rem 0.85rem;
+	display: grid;
+	place-items: center;
+	min-height: 2.6rem;
+	padding: 0.5rem 1rem;
+	font-weight: 550;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 0.35rem;
 	font-size: var(--sl-text-sm);
@@ -685,6 +561,20 @@ a.partner-card:hover {
 	margin-top: 1rem;
 }
 
+.chooser__results .sl-link-card {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-gray-7);
+	box-shadow: none;
+}
+
+.chooser__results .sl-link-card:hover {
+	background: var(--sl-color-accent-low);
+}
+
+.chooser__results .sl-link-card :is(.icon, .title) {
+	color: var(--sl-color-text-accent);
+}
+
 /* One card per row: a multi-column grid shifts as the outcome's card count
    changes. Grid rather than block so the gap stays uniform. */
 .chooser__outcome {
@@ -697,82 +587,19 @@ a.partner-card:hover {
 	margin-top: 0 !important;
 }
 
-
 .chooser__outcome + .chooser__outcome {
 	margin-top: 1rem;
 }
 
-@media (max-width: 46rem) {
+@container (max-width: 40rem) {
 	.chooser__axis {
 		grid-template-columns: 1fr;
 		gap: 0.5rem;
 	}
 
-}
-
-/* Browser-native tools featured between the homepage badges and shortcuts. */
-.webapps-feature {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 2rem;
-	align-items: center;
-	padding: 2rem;
-	margin: 1.5rem 0 2rem;
-	border: 1px solid var(--sl-color-accent);
-	border-radius: 0.5rem;
-	background: var(--sl-color-accent-low);
-}
-.webapps-feature h2 {
-	font-size: 1.8rem;
-	margin: 0 0 0.7rem;
-}
-.webapps-feature p { margin: 0.5rem 0 1rem; }
-.webapps-feature .webapps-feature__label {
-	color: var(--sl-color-accent-high);
-	font-size: var(--sl-text-xs);
-	font-weight: 600;
-	text-transform: uppercase;
-}
-.webapps-feature__badge {
-	display: inline-block;
-	padding: 0.2rem 0.5rem;
-	margin-inline-end: 0.5rem;
-	border-radius: 0.25rem;
-	background: var(--sl-color-accent-high);
-	color: var(--sl-color-accent-low);
-}
-.webapps-feature .sl-link-button {
-	margin-top: 0.5rem;
-	border-radius: 0.5rem;
-}
-@media (max-width: 43.75rem) {
-	.webapps-feature { grid-template-columns: 1fr; padding: 1.5rem; }
-}
-
-.webapps-feature__catalogues {
-	display: grid;
-	gap: 0.6rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-.webapps-feature__catalogues a {
-	display: flex;
-	flex-direction: column;
-	padding: 0.75rem 1rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
-	background: var(--sl-color-bg);
-	color: var(--sl-color-white);
-	text-decoration: none;
-	transition: border-color 0.15s ease;
-}
-.webapps-feature__catalogues a:hover {
-	border-color: var(--sl-color-accent);
-}
-.webapps-feature__catalogues span {
-	font-size: var(--sl-text-xs);
-	color: var(--sl-color-gray-3);
+	.chooser__option {
+		padding-inline: 0.7rem;
+	}
 }
 
 /* Desktop column layout. Starlight caps content at 45rem and gives the "On this
@@ -820,6 +647,7 @@ a.partner-card:hover {
    --------------------------------------------------------------------------- */
 
 .ab-browser {
+	container-type: inline-size;
 	margin: 1.5rem 0 2rem;
 }
 
@@ -830,7 +658,7 @@ a.partner-card:hover {
 }
 
 .ab-status--error {
-	color: var(--sl-color-red);
+	color: var(--sl-color-red-high);
 }
 
 .ab-domains {
@@ -872,7 +700,7 @@ a.partner-card:hover {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
-	padding: 0.38rem 0.8rem;
+	padding: 0.55rem 0.8rem;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 0.35rem;
 	background: var(--sl-color-bg);
@@ -888,7 +716,7 @@ a.partner-card:hover {
 		color 0.15s ease;
 }
 
-.ab-domain-btn:hover {
+.ab-domain-btn:enabled:hover {
 	border-color: var(--sl-color-accent);
 	color: var(--sl-color-white);
 }
@@ -899,7 +727,7 @@ a.partner-card:hover {
 }
 
 .ab-domain-btn--active,
-.ab-domain-btn--active:hover {
+.ab-domain-btn--active:enabled:hover {
 	background: var(--sl-color-accent);
 	border-color: var(--sl-color-accent);
 	color: var(--sl-color-black);
@@ -933,12 +761,13 @@ a.partner-card:hover {
 
 .ab-search-wrap {
 	position: relative;
-	flex: 1 1 16rem;
+	flex: 1 1 14rem;
+	min-width: 0;
 }
 
 .ab-search-icon {
 	position: absolute;
-	left: 0.65rem;
+	left: 1rem;
 	top: 50%;
 	transform: translateY(-50%);
 	color: var(--sl-color-gray-3);
@@ -947,14 +776,17 @@ a.partner-card:hover {
 
 .ab-search {
 	width: 100%;
-	padding: 0.5rem 0.75rem 0.5rem 2.1rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.4rem;
+	padding: 0.7rem 1rem 0.7rem 2.9rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 0.6rem;
 	background: var(--sl-color-black);
-	color: var(--sl-color-text);
+	color: var(--sl-color-white);
 	font: inherit;
-	font-size: 0.9rem;
 	transition: border-color 0.15s ease;
+}
+
+.ab-search::placeholder {
+	color: var(--sl-color-gray-3);
 }
 
 .ab-search:focus {
@@ -965,20 +797,38 @@ a.partner-card:hover {
 	outline: none;
 }
 
-.ab-result-count {
-	font-size: 0.85rem;
-	color: var(--sl-color-gray-3);
-	white-space: nowrap;
+.ab-mobile-filters {
+	display: none;
 }
 
 .ab-layout {
 	display: grid;
-	gap: 1.5rem;
+	grid-template-columns: 14rem minmax(0, 1fr);
+	gap: 1.25rem;
 }
 
-@media (min-width: 50rem) {
+/* Use the space left after Starlight's sidebar, including at tablet widths. */
+@container (max-width: 48rem) {
+	.ab-mobile-filters {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+		font-size: var(--sl-text-sm);
+	}
+
+	[data-filters-open="false"] :is(.ab-sidebar, .ab-domains) {
+		display: none;
+	}
+
 	.ab-layout {
-		grid-template-columns: 14rem 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ab-sidebar .ab-filter-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
 	}
 }
 
@@ -1004,7 +854,7 @@ a.partner-card:hover {
 .ab-clear-btn {
 	font: inherit;
 	font-size: 0.8rem;
-	padding: 0.2rem 0.5rem;
+	padding: 0.4rem 0.65rem;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 0.3rem;
 	background: transparent;
@@ -1031,23 +881,28 @@ a.partner-card:hover {
 	font-size: 0.85rem;
 	color: var(--sl-color-text);
 	cursor: pointer;
-	padding: 0.15rem 0;
+	padding: 0.3rem 0;
+	overflow-wrap: anywhere;
 }
 
 .ab-filter-item input[type='checkbox'] {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
 	accent-color: var(--sl-color-accent);
 }
 
 .ab-grid {
 	display: grid;
 	gap: 0.75rem;
-	grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
 	align-content: start;
 }
 
 .ab-grid-toolbar {
 	grid-column: 1 / -1;
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
@@ -1058,9 +913,50 @@ a.partner-card:hover {
 	font-size: 1rem;
 	font-weight: 600;
 	color: var(--sl-color-white);
+	letter-spacing: normal;
+}
+
+.ab-pagination {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+	font-size: var(--sl-text-sm);
+}
+
+.ab-pagination :disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+@container (max-width: 22rem) {
+	.ab-pagination .ab-domain-btn {
+		padding-inline: 0.45rem;
+	}
+}
+
+.ab-pagination a,
+.ab-status a {
+	color: var(--sl-color-text-accent);
+	text-underline-offset: 0.2em;
+}
+
+.ab-references {
+	font-size: var(--sl-text-sm);
+}
+
+.ab-references summary {
+	color: var(--sl-color-text-accent);
+	font-weight: 600;
+	padding-block: 0.35rem;
+	cursor: pointer;
 }
 
 .ab-card {
+	overflow-wrap: anywhere;
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: 0.5rem;
 	background: var(--sl-color-black);
@@ -1082,8 +978,8 @@ a.partner-card:hover {
 
 .ab-card-title {
 	margin: 0;
-	font-size: 1rem;
-	font-weight: 600;
+	font-size: var(--sl-text-lg);
+	font-weight: 650;
 	color: var(--sl-color-white);
 	word-break: break-word;
 }
@@ -1104,9 +1000,24 @@ a.partner-card:hover {
 
 .ab-card-desc {
 	margin: 0;
-	font-size: 0.8rem;
-	line-height: 1.45;
+	font-size: var(--sl-text-sm);
+	line-height: 1.55;
 	color: var(--sl-color-gray-2);
+}
+
+.ab-card-desc button {
+	background: none;
+	border: none;
+	padding: 0 0.25rem;
+	min-height: 1.5rem;
+	color: var(--sl-color-text-accent);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ab-card-desc button:hover {
+	text-decoration: underline;
 }
 
 .ab-detail-row {
@@ -1142,7 +1053,7 @@ a.partner-card:hover {
 	border-radius: 0.25rem;
 	font-size: 0.75rem;
 	color: var(--sl-color-text);
-	white-space: nowrap;
+	max-width: 100%;
 }
 
 .ab-badge--domain {

@@ -22,7 +22,7 @@ const { poster, webm, mp4, label } = Astro.props;
 		muted
 		loop
 		playsinline
-		preload="metadata"
+		preload="none"
 		poster={poster}
 		aria-label={label}
 	>
@@ -64,9 +64,10 @@ const { poster, webm, mp4, label } = Astro.props;
 		};
 
 		let userOverrode = false;
+		let visible = false;
 
 		const applyMotionPreference = () => {
-			if (mq.matches) {
+			if (!visible || mq.matches) {
 				video.pause();
 				updateButton();
 			} else if (!userOverrode) {
@@ -94,8 +95,13 @@ const { poster, webm, mp4, label } = Astro.props;
 			applyMotionPreference();
 		});
 
+		// Avoid fetching the full demo on visits that never reach this section.
+		const observer = new IntersectionObserver(([entry]) => {
+			visible = entry!.isIntersecting;
+			if (!userOverrode) applyMotionPreference();
+		});
+		observer.observe(video);
 		updateButton();
-		applyMotionPreference();
 	}
 </script>
 

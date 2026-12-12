@@ -1,4 +1,6 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
+
 /**
  * Play server picker, ported from neurodesk.org. Each card is timed with a
  * no-cors request and the fastest reachable one is marked Recommended.
@@ -13,30 +15,33 @@ const servers = [
 	<div class="ping-container">
 		{
 			servers.map((s) => (
-				<a href={s.url} target="_blank" rel="noopener" class="ping-card" data-url={s.url}>
-					<span class="ping-name">
-						<span aria-hidden="true">{s.flag}</span> {s.name}
-					</span>
-					<div class="ping-req">Login: {s.login}</div>
-					<div class="ping-time">-- ms</div>
-					<span class="ping-status">Waiting...</span>
-				</a>
+				<div class="ping-card" data-url={s.url}>
+					<div>
+						<strong class="ping-name"><span aria-hidden="true">{s.flag}</span> {s.name}</strong>
+						<span class="ping-req">{s.login} sign-in</span>
+						<div class="ping-status" role="status"></div>
+					</div>
+					<a href={s.url} target="_blank" rel="noopener">
+						Launch Sciget Play <Icon name="external" />
+						<span class="sr-only"> in {s.name} (opens in new tab)</span>
+					</a>
+				</div>
 			))
 		}
 	</div>
-	<button class="ping-btn" type="button">Re-test latency</button>
+	<button class="ping-btn" type="button" hidden>Check latency again</button>
 </div>
 
 <script>
 	const root = document.querySelector<HTMLElement>('[data-play-servers]');
 	if (root) {
-		const cards = [...root.querySelectorAll<HTMLAnchorElement>('.ping-card')];
+		const cards = [...root.querySelectorAll<HTMLElement>('.ping-card')];
 		const btn = root.querySelector<HTMLButtonElement>('.ping-btn')!;
 
 		const time = async (url: string) => {
 			const start = performance.now();
 			try {
-				await fetch(url, { mode: 'no-cors', cache: 'no-cache', method: 'HEAD' });
+				await fetch(url, { mode: 'no-cors', cache: 'no-cache', method: 'HEAD', signal: AbortSignal.timeout(8000) });
 				return Math.round(performance.now() - start);
 			} catch {
 				return null;
@@ -45,34 +50,28 @@ const servers = [
 
 		const run = async () => {
 			btn.disabled = true;
-			btn.textContent = 'Testing...';
 			for (const card of cards) {
 				card.classList.remove('ping-winner');
-				card.querySelector('.ping-time')!.textContent = '-- ms';
-				card.querySelector('.ping-status')!.textContent = 'Pinging...';
+				card.querySelector('.ping-status')!.textContent = 'Checking latency…';
 			}
 
 			const results = await Promise.all(cards.map((card) => time(card.dataset.url!)));
+			const reachable = results.filter((ms): ms is number => ms !== null);
+			const fastest = Math.min(...reachable);
 
 			cards.forEach((card, i) => {
 				const ms = results[i];
-				const timeEl = card.querySelector<HTMLElement>('.ping-time')!;
-				timeEl.textContent = ms === null ? 'Error' : `${ms} ms`;
-				timeEl.classList.toggle('ping-error', ms === null);
-				card.querySelector('.ping-status')!.textContent = ms === null ? 'Unreachable' : 'Online';
+				const recommended = cards.length > 1 && ms === fastest;
+				card.classList.toggle('ping-winner', recommended);
+				card.querySelector('.ping-status')!.textContent = ms === null
+					? 'Latency check unavailable. You can still try to connect.'
+					: `${recommended ? 'Recommended · ' : ''}${ms} ms latency`;
 			});
 
-			const reachable = results.flatMap((ms, i) => (ms === null ? [] : [{ ms, card: cards[i] }]));
-			const best = reachable.sort((a, b) => a.ms - b.ms)[0];
-			if (best) {
-				best.card.classList.add('ping-winner');
-				best.card.querySelector('.ping-status')!.textContent = 'Recommended';
-			}
-
 			btn.disabled = false;
-			btn.textContent = 'Re-test latency';
 		};
 
+		btn.hidden = false;
 		btn.addEventListener('click', run);
 		run();
 	}

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import {
   displayName,
   eessiLaunchCommand,
@@ -17,6 +17,7 @@ import {
   type GroupedEessiApp,
 } from "../lib/appsCatalog";
 
+const PAGE_SIZE = 12;
 const CITATION_GUIDE_URL =
   "https://neurodesk.org/overview/how-to-cite-us/#citing-specific-tools";
 
@@ -114,6 +115,28 @@ function Badge({
   );
 }
 
+function AppDescription({ name, text }: { name: string; text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const cut = text.length > 220 ? text.indexOf(" ", 165) : -1;
+  const action = expanded ? "Show less" : "Read more";
+
+  return (
+    <p className="ab-card-desc">
+      {cut === -1 || expanded ? text : `${text.slice(0, cut)}…`}
+      {cut !== -1 && (
+        <button
+          type="button"
+          aria-label={`${action} about ${name}`}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {action}
+        </button>
+      )}
+    </p>
+  );
+}
+
 function EessiAppCard({
   app,
   showCatalogRow,
@@ -144,7 +167,7 @@ function EessiAppCard({
       </div>
 
       <div className="ab-card-body">
-        {app.description && <p className="ab-card-desc">{app.description}</p>}
+        {app.description && <AppDescription name={app.name} text={app.description} />}
 
         {showCatalogRow && (
           <DetailRow label={app.domains.length > 1 ? "Catalogs" : "Catalog"}>
@@ -299,7 +322,7 @@ function AppCard({
       </div>
 
       <div className="ab-card-body">
-        {app.description && <p className="ab-card-desc">{app.description}</p>}
+        {app.description && <AppDescription name={app.name} text={app.description} />}
 
         {showCatalogRow && (
           <DetailRow label={app.domains.length > 1 ? "Catalogs" : "Catalog"}>
@@ -350,7 +373,8 @@ function AppCard({
           </div>
         </DetailRow>
 
-        <DetailRow label="Tool citations">
+        <details className="ab-references">
+          <summary>Tool citations</summary>
           {app.citation && (
             <div className="ab-citation">{linkify(app.citation)}</div>
           )}
@@ -372,7 +396,7 @@ function AppCard({
                 : `Find the references for ${app.name}`}
             </a>
           </div>
-        </DetailRow>
+        </details>
 
         {hasMultiple && (
           <DetailRow label="All Versions">
@@ -430,6 +454,9 @@ function AppCard({
 }
 
 export default function ApplicationsBrowser() {
+  const [page, setPage] = useState(0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [domains, setDomains] = useState<DomainCatalog[]>([]);
   // `null` represents the aggregate "All domains" view so it can never collide
   // with a domain slug in domains.json.
@@ -439,6 +466,7 @@ export default function ApplicationsBrowser() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const query = searchQuery.trim().toLowerCase();
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [openreconOnly, setOpenreconOnly] = useState(false);
   // arm64 containers are hidden by default; ticking the filter shows only them.
@@ -635,8 +663,7 @@ export default function ApplicationsBrowser() {
 
   const filtered = useMemo(() => {
     return available.filter((app) => {
-      if (searchQuery) {
-        const q = searchQuery.toLowerCase();
+      if (query) {
         const searchable = [
           app.name,
           app.description || "",
@@ -646,7 +673,7 @@ export default function ApplicationsBrowser() {
         ]
           .join(" ")
           .toLowerCase();
-        if (!searchable.includes(q)) return false;
+        if (!searchable.includes(query)) return false;
       }
 
       if (selectedCategories.length > 0) {
@@ -659,7 +686,7 @@ export default function ApplicationsBrowser() {
 
       return true;
     });
-  }, [available, searchQuery, selectedCategories, openreconOnly]);
+  }, [available, query, selectedCategories, openreconOnly]);
 
   const filteredEessi = useMemo(() => {
     const result: GroupedEessiApp[] = [];
@@ -674,8 +701,7 @@ export default function ApplicationsBrowser() {
         ? app.domains.filter((d) => retainedDomainIds.has(d.id))
         : app.domains;
 
-      if (searchQuery) {
-        const q = searchQuery.toLowerCase();
+      if (query) {
         const searchable = [
           app.id,
           app.name,
@@ -686,7 +712,7 @@ export default function ApplicationsBrowser() {
         ]
           .join(" ")
           .toLowerCase();
-        if (!searchable.includes(q)) continue;
+        if (!searchable.includes(query)) continue;
       }
 
       if (selectedCategories.length > 0) {
@@ -707,12 +733,25 @@ export default function ApplicationsBrowser() {
       );
     }
     return result;
-  }, [availableEessi, searchQuery, selectedCategories, gpuOnly]);
+  }, [availableEessi, query, selectedCategories, gpuOnly]);
+
+  // Search and filter the entire catalogue before limiting how many cards mount.
+  const results = source === "eessi" ? filteredEessi : filtered;
+  const totalFiltered = results.length;
+  const pageCount = Math.ceil(totalFiltered / PAGE_SIZE);
+  const start = page * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, totalFiltered);
+
+  useEffect(() => setPage(0), [results]);
+
+  function goToPage(next: number) {
+    setPage(next);
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: "start" });
+  }
 
   const totalAvailable =
     source === "eessi" ? availableEessi.length : available.length;
-  const totalFiltered =
-    source === "eessi" ? filteredEessi.length : filtered.length;
 
   const toggleCategory = (cat: string) => {
     setSelectedCategories((prev) =>
@@ -721,26 +760,87 @@ export default function ApplicationsBrowser() {
   };
 
   if (loading) {
-    return <div className="ab-status not-content">Loading applications...</div>;
+    return <div className="ab-status not-content" role="status">Loading applications…</div>;
   }
 
   if (error) {
     return (
-      <div className="ab-status ab-status--error not-content">
-        Failed to load applications: {error}
+      <div className="ab-status ab-status--error not-content" role="alert">
+        Could not load applications ({error}). <a href={window.location.href}>Try again</a>
       </div>
     );
   }
 
-  const hasActiveFilters =
-    Boolean(searchQuery) ||
-    selectedCategories.length > 0 ||
-    openreconOnly ||
-    arm64Only ||
-    gpuOnly;
+  const filterCount =
+    selectedCategories.length + Number(openreconOnly) + Number(arm64Only) + Number(gpuOnly);
+  const hasActiveFilters = Boolean(query) || filterCount > 0;
+  function clearFilters() {
+    setSearchQuery("");
+    setSelectedCategories([]);
+    setOpenreconOnly(false);
+    setArm64Only(false);
+    setGpuOnly(false);
+  }
 
   return (
-    <div className="ab-browser not-content">
+    <div className="ab-browser not-content" data-filters-open={filtersOpen}>
+      <div className="ab-toolbar">
+        <div className="ab-search-wrap">
+          <svg
+            className="ab-search-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            aria-label={source === "eessi" ? "Search EESSI modules" : "Search applications"}
+            id="application-search"
+            className="ab-search"
+            placeholder={
+              source === "eessi"
+                ? activeDomain
+                  ? `Search ${activeDomain.label.toLowerCase()} EESSI modules...`
+                  : "Search EESSI modules..."
+                : activeDomain
+                  ? `Search ${activeDomain.label.toLowerCase()} applications...`
+                  : "Search applications..."
+            }
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+
+        {filterCount > 0 && (
+          <button type="button" className="ab-clear-btn" onClick={clearFilters}>
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      <div className="ab-mobile-filters">
+        <span>
+          {activeDomain?.label ?? "All domains"} · {source === "eessi" ? "EESSI" : "Containers"}
+        </span>
+        <button
+          type="button"
+          className="ab-domain-btn"
+          aria-expanded={filtersOpen}
+          onClick={() => setFiltersOpen(!filtersOpen)}
+        >
+          {filtersOpen ? "Hide filters" : "Filters"}
+          {filterCount > 0 && <span className="ab-domain-count">{filterCount}</span>}
+        </button>
+      </div>
+
       {hasEessi && (
         <div
           className="ab-domains"
@@ -826,46 +926,6 @@ export default function ApplicationsBrowser() {
           </div>
         </div>
       )}
-
-      <div className="ab-toolbar">
-        <div className="ab-search-wrap">
-          <svg
-            className="ab-search-icon"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="text"
-            className="ab-search"
-            placeholder={
-              source === "eessi"
-                ? activeDomain
-                  ? `Search ${activeDomain.label.toLowerCase()} EESSI modules...`
-                  : "Search EESSI modules..."
-                : activeDomain
-                  ? `Search ${activeDomain.label.toLowerCase()} applications...`
-                  : "Search applications..."
-            }
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-
-        <div className="ab-result-count">
-          {totalFiltered} of {totalAvailable}{" "}
-          {source === "eessi" ? "module" : "application"}
-          {totalAvailable !== 1 ? "s" : ""}
-        </div>
-      </div>
 
       <div className="ab-layout">
         <aside className="ab-sidebar">
@@ -969,22 +1029,23 @@ export default function ApplicationsBrowser() {
         </aside>
         <div className="ab-grid">
           <div className="ab-grid-toolbar">
-            <h3 className="ab-grid-toolbar-count">
-              {totalFiltered} Tool{totalFiltered !== 1 ? "s" : ""}
-            </h3>
+            <h2 ref={heading} tabIndex={-1} aria-live="polite" className="ab-grid-toolbar-count">
+              {pageCount > 1 && `${start + 1}–${end} of `}
+              {totalFiltered} {source === "eessi" ? "module" : "application"}{totalFiltered !== 1 ? "s" : ""}
+            </h2>
             <a href="/contribute/" className="add-tool-button">
               Contribute a tool
             </a>
           </div>
           {source === "eessi"
-            ? filteredEessi.map((app) => (
+            ? filteredEessi.slice(start, end).map((app) => (
                 <EessiAppCard
                   key={app.id}
                   app={app}
                   showCatalogRow={domains.length > 1}
                 />
               ))
-            : filtered.map((app) => (
+            : filtered.slice(start, end).map((app) => (
                 <AppCard
                   key={app.name}
                   app={app}
@@ -992,6 +1053,37 @@ export default function ApplicationsBrowser() {
                   showCatalogRow={domains.length > 1}
                 />
               ))}
+          {pageCount > 1 && (
+            <nav className="ab-pagination" aria-label="Application pages">
+              <button
+                type="button"
+                className="ab-domain-btn"
+                disabled={page === 0}
+                onClick={() => goToPage(page - 1)}
+              >
+                Previous
+              </button>
+              <select
+                className="ab-domain-btn"
+                aria-label="Results page"
+                value={page}
+                onChange={(event) => goToPage(Number(event.target.value))}
+              >
+                {Array.from({ length: pageCount }, (_, i) => (
+                  <option key={i} value={i}>Page {i + 1} of {pageCount}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="ab-domain-btn"
+                disabled={page + 1 >= pageCount}
+                onClick={() => goToPage(page + 1)}
+              >
+                Next
+              </button>
+              <a href="#application-search">Back to search</a>
+            </nav>
+          )}
           {totalFiltered === 0 && (
             <div className="ab-empty">
               <p>
@@ -1020,13 +1112,7 @@ export default function ApplicationsBrowser() {
                   <button
                     type="button"
                     className="ab-clear-btn"
-                    onClick={() => {
-                      setSearchQuery("");
-                      setSelectedCategories([]);
-                      setOpenreconOnly(false);
-                      setArm64Only(false);
-                      setGpuOnly(false);
-                    }}
+                    onClick={clearFilters}
                   >
                     Clear filters
                   </button>

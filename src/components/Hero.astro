@@ -1,0 +1,69 @@
+---
+import StarlightHero from '@astrojs/starlight/components/Hero.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const fields = [
+	{ domain: 'neuroimaging', label: 'Neuroimaging', image: 'tractography', alt: 'Illustration of fibre pathways in the brain' },
+	{ domain: 'genomics', label: 'Genomics', image: 'genomics', alt: 'Illustration of a DNA double helix' },
+	{ domain: 'microscopy', label: 'Microscopy', image: 'cell', alt: 'Illustration of a cell in cross section' },
+];
+---
+
+{Astro.locals.starlightRoute.id === '' ? (
+	<div class="home-intro">
+		<div class="intro-copy">
+			<p class="intro-label">Open-source research platform</p>
+			<StarlightHero />
+		</div>
+		<section class="research-gallery" aria-label="Applications by research field" aria-roledescription="carousel">
+			<div aria-live="polite" aria-atomic="true">
+				{fields.map(({ domain, label, image, alt }, index) => (
+					<figure hidden={index !== 0}>
+						<img
+							src={`/images/research/${image}.webp`}
+							alt={alt}
+							width="1320"
+							height="880"
+							fetchpriority={index === 0 ? 'high' : 'low'}
+							loading={index === 0 ? 'eager' : 'lazy'}
+						/>
+						<figcaption>
+							<a href={`/applications/?domain=${domain}`}>
+								{label} tools
+								<Icon name="right-arrow" size="1.2em" />
+							</a>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+			<div class="gallery-controls" hidden>
+				<button type="button" aria-label="Previous research field">
+					<Icon name="left-caret" size="1.35rem" />
+				</button>
+				<button type="button" aria-label="Next research field">
+					<Icon name="right-caret" size="1.35rem" />
+				</button>
+			</div>
+		</section>
+	</div>
+) : <StarlightHero />}
+
+<script>
+	const gallery = document.querySelector<HTMLElement>('.research-gallery');
+	if (gallery) {
+		const slides = gallery.querySelectorAll('figure');
+		const controls = gallery.querySelector<HTMLElement>('.gallery-controls')!;
+		let active = 0;
+
+		function changeField(direction: number) {
+			slides[active]!.hidden = true;
+			active = (active + direction + slides.length) % slides.length;
+			slides[active]!.hidden = false;
+		}
+
+		const [previous, next] = controls.querySelectorAll('button');
+		previous!.addEventListener('click', () => changeField(-1));
+		next!.addEventListener('click', () => changeField(1));
+		controls.hidden = false;
+	}
+</script>

@@ -49,7 +49,7 @@ export default defineConfig({
 				},
 				{
 					tag: 'meta',
-					attrs: { name: 'theme-color', content: '#17181c', media: '(prefers-color-scheme: dark)' },
+					attrs: { name: 'theme-color', content: '#0d1627', media: '(prefers-color-scheme: dark)' },
 				},
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicons/apple-touch-icon.png' } },
 				{ tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicons/favicon-32x32.png' } },
@@ -78,13 +78,17 @@ export default defineConfig({
 				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/sciget-org/' },
 			],
 			components: {
+				Hero: './src/components/Hero.astro',
 				// Top-level navigation links on splash pages (homepage and 404).
 				Header: './src/components/Header.astro',
-				// Cycling theme toggle (auto → light → dark) instead of the dropdown.
+				// Cycle between the system preference and explicit light and dark themes.
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
 			editLink: {
 				baseUrl: 'https://github.com/scigetorg/scigetorg.github.io/edit/main/',
+			},
+			expressiveCode: {
+				defaultProps: { wrap: true },
 			},
 			sidebar: [
 				{

@@ -51,22 +51,15 @@
 	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
 }
 
-/* High-contrast branded text selection in both dark and light themes (>10:1). */
+/* High-contrast text selection in both themes. */
 ::selection {
 	background: var(--sl-color-accent-low);
 	color: var(--sl-color-accent-high);
 }
 
 /* Invert selection inside accent-low surfaces so highlighted text stays visible. */
-:is(.final-cta, .webapps-feature, .ping-winner, .ab-badge--domain) ::selection,
-:is(.final-cta, .webapps-feature, .ping-winner, .ab-badge--domain)::selection {
+:is(.final-cta, .ping-winner, .ab-badge--domain) ::selection,
+:is(.final-cta, .ping-winner, .ab-badge--domain)::selection {
 	background: var(--sl-color-accent-high);
 	color: var(--sl-color-accent-low);
-}
-
-/* The "New" badge inside .webapps-feature uses accent-high as its own background,
-   so restore accent-low selection on it. */
-.webapps-feature__badge::selection {
-	background: var(--sl-color-accent-low);
-	color: var(--sl-color-accent-high);
 }

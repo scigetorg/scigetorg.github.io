@@ -106,7 +106,7 @@ export const outcomes: Outcome[] = [
 				title: 'Sciget App with Docker or Podman',
 				description:
 					'Cross-platform desktop app that manages the container for you. The recommended starting point.',
-				href: '/get-started/scigetapp/?engine=docker#step-2-set-up-an-engine',
+				href: '/get-started/scigetapp/?engine=docker#step-1-download-and-install',
 			},
 		],
 	},
@@ -118,7 +118,7 @@ export const outcomes: Outcome[] = [
 				title: 'Sciget App with TinyRange',
 				description:
 					'No root needed. The app runs Sciget in a lightweight VM using the bundled TinyRange engine.',
-				href: '/get-started/scigetapp/?engine=tinyrange#step-2-set-up-an-engine',
+				href: '/get-started/scigetapp/?engine=tinyrange#step-1-download-and-install',
 			},
 		],
 	},

@@ -1,13 +1,16 @@
 ---
 // Replaces Starlight's dropdown theme picker with a single button that cycles
-// auto → light → dark. Reuses the same `starlight-theme` localStorage key and
+// auto → opposite of system → same as system. Reuses Starlight's storage key and
 // theme-application logic so it stays compatible with Starlight's FOUC guard.
 import { Icon } from '@astrojs/starlight/components';
 ---
 
 <theme-toggle>
   <button type="button" aria-label="Toggle colour theme">
-    <Icon name="laptop" class="auto" size="1.25rem" />
+    <svg class="auto" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+    </svg>
     <Icon name="sun" class="light" size="1.25rem" />
     <Icon name="moon" class="dark" size="1.25rem" />
   </button>
@@ -17,7 +20,6 @@ import { Icon } from '@astrojs/starlight/components';
   type Theme = 'auto' | 'dark' | 'light';
 
   const storageKey = 'starlight-theme';
-  const order: Theme[] = ['auto', 'light', 'dark'];
   const labels: Record<Theme, string> = { auto: 'Auto', light: 'Light', dark: 'Dark' };
 
   const parseTheme = (t: unknown): Theme =>
@@ -35,6 +37,12 @@ import { Icon } from '@astrojs/starlight/components';
   const getPreferredColorScheme = (): Theme =>
     matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
+  function nextTheme(theme: Theme): Theme {
+    const system = getPreferredColorScheme();
+    if (theme === 'auto') return system === 'light' ? 'dark' : 'light';
+    return theme === system ? 'auto' : system;
+  }
+
   function applyTheme(theme: Theme): void {
     document.documentElement.dataset.theme = theme === 'auto' ? getPreferredColorScheme() : theme;
     storeTheme(theme);
@@ -42,8 +50,8 @@ import { Icon } from '@astrojs/starlight/components';
       el.dataset.themePref = theme;
       const btn = el.querySelector('button');
       if (btn) {
-        btn.title = `Theme: ${labels[theme]}`;
-        btn.setAttribute('aria-label', `Theme: ${labels[theme]}. Click to change.`);
+        btn.title = `${labels[theme]} theme. Switch to ${labels[nextTheme(theme)]}`;
+        btn.setAttribute('aria-label', btn.title);
       }
     });
     // Keep any default Starlight pickers in sync (no-op if none present).
@@ -54,7 +62,7 @@ import { Icon } from '@astrojs/starlight/components';
 
   // React to system colour-scheme changes while in auto mode.
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-    if (loadTheme() === 'auto') applyTheme('auto');
+    applyTheme(loadTheme());
   });
 
   class ThemeToggle extends HTMLElement {
@@ -64,10 +72,7 @@ import { Icon } from '@astrojs/starlight/components';
       if (!btn) return;
       this.dataset.initialised = 'true';
       applyTheme(loadTheme());
-      btn.addEventListener('click', () => {
-        const next = order[(order.indexOf(loadTheme()) + 1) % order.length]!;
-        applyTheme(next);
-      });
+      btn.addEventListener('click', () => applyTheme(nextTheme(loadTheme())));
     }
   }
   if (!customElements.get('theme-toggle')) {
@@ -80,8 +85,8 @@ import { Icon } from '@astrojs/starlight/components';
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
     padding: 0;
     border: 0;
     border-radius: 0.375rem;

@@ -1,164 +1,154 @@
 ---
 title: SCIGET
-description: Run scientific software anywhere. Sciget is an open-source platform for flexible, scalable, accessible research.
+description: Run scientific software in your browser, on your computer or on a cluster. Sciget is an open-source platform for reproducible research.
 template: splash
 hero:
-  title: Run scientific software anywhere
-  tagline: Your open-source platform for flexible, scalable, accessible research.
-  image:
-    file: ../../assets/sciget-icon.svg
+  title: Run scientific software <span>anywhere.</span>
+  tagline: Sciget lets you run the same analysis on your laptop, in the cloud or on a computing cluster.
   actions:
     - text: Try Sciget now
       link: /get-started/play/
-      icon: rocket
-      variant: primary
+      icon: right-arrow
     - text: Choose your setup
       link: /get-started/
-      icon: down-caret
       variant: secondary
-    - text: How it works
-      link: /about/
-      icon: right-arrow
-      variant: minimal
 ---
 
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
-
-<section class="webapps-feature not-content" aria-labelledby="webapps-heading">
-	<div>
-		<p class="webapps-feature__label"><span class="webapps-feature__badge">New</span> Sciget Webapps</p>
-		<h2 id="webapps-heading">Scientific tools, right in your browser</h2>
-		<p>Segment, register, measure and explore your data locally, without installing software or uploading anything.</p>
-		<LinkButton href="https://webapps.sciget.org/" icon="external">Browse webapps</LinkButton>
-	</div>
-	<ul class="webapps-feature__catalogues">
-		<li><a href="https://webapps.neurodesk.org/"><strong>Neuroimaging</strong><span>webapps.neurodesk.org</span></a></li>
-		<li><a href="https://mskapps.sciget.org/"><strong>Musculoskeletal</strong><span>mskapps.sciget.org</span></a></li>
-		<li><a href="https://microscopyapps.sciget.org/"><strong>Microscopy</strong><span>microscopyapps.sciget.org</span></a></li>
-		<li><a href="https://preclinicalapps.sciget.org/"><strong>Preclinical</strong><span>preclinicalapps.sciget.org</span></a></li>
-	</ul>
-</section>
-import { Image } from 'astro:assets';
-import platformsImg from '../../assets/platforms.svg';
+import { Icon, LinkButton } from '@astrojs/starlight/components';
 import FeatureVideo from '../../components/FeatureVideo.astro';
+import '../../styles/home.css';
 
-<div class="split-section split-section--reverse">
-<div class="split-section__copy">
+<div class="home-content not-content">
+<section class="webapps" aria-labelledby="webapps-heading">
+	<div class="section-intro">
+		<div>
+			<h2 id="webapps-heading">Sciget Webapps</h2>
+			<p>Analyse your data in your browser. Nothing to install or upload.</p>
+		</div>
+		<a class="home-link" href="https://webapps.sciget.org/">Browse all webapps <Icon name="right-arrow" /></a>
+	</div>
+	<div class="webapp-grid">
+		<a href="https://webapps.neurodesk.org/">
+			<img src="/images/research/neuroimaging.webp" alt="" width="720" height="480" />
+			<span>Neuroimaging <Icon name="right-arrow" /></span>
+		</a>
+		<a href="https://mskapps.sciget.org/">
+			<img src="/images/research/musculoskeletal.webp" alt="" width="720" height="480" />
+			<span>Musculoskeletal <Icon name="right-arrow" /></span>
+		</a>
+		<a href="https://microscopyapps.sciget.org/">
+			<img src="/images/research/microscopy.webp" alt="" width="720" height="480" />
+			<span>Microscopy <Icon name="right-arrow" /></span>
+		</a>
+		<a href="https://preclinicalapps.sciget.org/">
+			<img src="/images/research/preclinical.webp" alt="" width="720" height="480" />
+			<span>Preclinical <Icon name="right-arrow" /></span>
+		</a>
+	</div>
+</section>
 
-## Run anywhere
+<section aria-labelledby="run-anywhere">
+	<div class="section-intro">
+		<h2 id="run-anywhere">Run anywhere</h2>
+		<a href="/about/" class="home-link">How Sciget works <Icon name="right-arrow" /></a>
+	</div>
+	<div class="platforms">
+		<a href="/get-started/play/">
+			<Icon name="window" size="1.8rem" />
+			<h3>In your browser</h3>
+			<p>Open a free hosted desktop with JupyterLab and a terminal using Sciget Play.</p>
+			<span class="home-link">Try Sciget Play <Icon name="right-arrow" /></span>
+		</a>
+		<a href="/get-started/scigetapp/">
+			<Icon name="laptop" size="1.8rem" />
+			<h3>On your computer</h3>
+			<p>Install the Sciget App on Windows, macOS or Linux to work with local data.</p>
+			<span class="home-link">Install the app <Icon name="right-arrow" /></span>
+		</a>
+		<a href="/get-started/?platform=hpc&amp;interface=cmd">
+			<Icon name="server" size="1.8rem" />
+			<h3>On a cluster</h3>
+			<p>Use the command line to run tools on high-performance computing (HPC) systems.</p>
+			<span class="home-link">Explore HPC options <Icon name="right-arrow" /></span>
+		</a>
+	</div>
+</section>
 
-Sciget runs on the infrastructure you already have — from your laptop to national HPC.
-
+<div class="home-split">
+	<section aria-labelledby="key-features">
+		<h2 id="key-features">Key features</h2>
+		<dl class="features">
+			<dt><Icon name="seti:docker" /> Containerised tools</dt>
+			<dd>Use peer-reviewed containers with pinned software versions so you can repeat an analysis.</dd>
+			<dt><Icon name="puzzle" /> Add your own tools</dt>
+			<dd>Package your software with the recipe maker and <a href="/contribute/">submit it for review</a>.</dd>
+			<dt><Icon name="random" /> Shareable workflows</dt>
+			<dd>Build analysis pipelines your team can run in the same software environment.</dd>
+			<dt><Icon name="comment-alt" /> AI copilots</dt>
+			<dd>Connect Sciget tools to AI agents through <a href="https://scigent.ai">Scigent</a>.</dd>
+		</dl>
+	</section>
+	<section aria-labelledby="communities">
+		<h2 id="communities">Research communities</h2>
+		<nav class="communities" aria-label="Browse applications by community">
+			<a href="/applications/">All scientific applications <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=neuroimaging">Neuroimaging <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=genomics">Genomics and cellular biology <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=microscopy">Microscopy <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=datascience">Data science <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=dermatology">Dermatology <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=molecular-imaging">Molecular imaging <Icon name="right-arrow" /></a>
+			<a href="/applications/?domain=preclinical">Preclinical research <Icon name="right-arrow" /></a>
+		</nav>
+	</section>
 </div>
-<div class="split-section__image diagram-card">
-	<Image src={platformsImg} alt="Sciget runs on HPC, cloud, laptops, and unprivileged systems" />
-</div>
-</div>
 
-## Key features
-
-<CardGrid>
-	<Card title="Containerised tools" icon="seti:docker">
-		Peer-reviewed scientific containers with pinned versions — reproducibility by default.
-	</Card>
-	<Card title="Add your own tools" icon="puzzle">
-		Integrate custom software into the catalogue via our recipe maker.
-	</Card>
-	<Card title="Shareable workflows" icon="random">
-		Build and share reproducible analysis pipelines with your team.
-	</Card>
-	<Card title="AI copilots" icon="comment-alt">
-		Pair Sciget's validated tools with AI agents via [Scigent](https://scigent.ai), our solution for agentic research.
-	</Card>
-</CardGrid>
-
-## Communities
-
-<div class="community-grid not-content">
-	<a class="community-card" href="/about/">
-		<span class="community-card__icon" aria-hidden="true">🧪</span>
-		<span class="community-card__title">General science</span>
-		<span class="community-card__desc">Versatile applications across multiple scientific disciplines.</span>
-	</a>
-	<a class="community-card" href="https://neurodesk.org">
-		<span class="community-card__icon" aria-hidden="true">🧠</span>
-		<span class="community-card__title">Neuroimaging</span>
-		<span class="community-card__desc">Neurodesk — 200+ containerised tools, thousands of monthly users.</span>
-	</a>
-	<a class="community-card" href="/applications/?domain=genomics">
-		<span class="community-card__icon" aria-hidden="true">🧬</span>
-		<span class="community-card__title">Genomics</span>
-		<span class="community-card__desc">Variant calling, sequencing pipelines, and reference data tools.</span>
-	</a>
-	<a class="community-card" href="/applications/?domain=microscopy">
-		<span class="community-card__icon" aria-hidden="true">🔬</span>
-		<span class="community-card__title">Microscopy</span>
-		<span class="community-card__desc">Image processing, segmentation, and quantitative analysis.</span>
-	</a>
-	<a class="community-card" href="/about/">
-		<span class="community-card__icon" aria-hidden="true">🦠</span>
-		<span class="community-card__title">Cellular biology</span>
-		<span class="community-card__desc">Single-cell analysis, flow cytometry, and lab automation pipelines.</span>
-	</a>
-	<a class="community-card" href="/about/">
-		<span class="community-card__icon" aria-hidden="true">🩺</span>
-		<span class="community-card__title">Clinical research</span>
-		<span class="community-card__desc">EHR-linked analytics, trial workflows, and patient cohort tools.</span>
-	</a>
-</div>
-
-<div class="split-section">
-<div class="split-section__copy">
-
-## Built on Neurodesk
-
-Sciget extends [Neurodesk](https://neurodesk.org), the open-source platform for biomedical imaging analysis published in Nature Methods.
-
-- 200+ containerised, version-pinned scientific tools.
-- 3,800 monthly users across 100+ countries.
-- Australian iAwards 2025 winner — Best Technology Platform.
-- Backed by $2.5M+ AUD from ARDC, CZI, Wellcome Trust, and NIF.
-
-[Visit Neurodesk →](https://neurodesk.org)
-
-</div>
-<div class="split-section__image">
+<section class="home-split neurodesk" aria-labelledby="built-on-neurodesk">
+	<div>
+		<h2 id="built-on-neurodesk">Built on Neurodesk</h2>
+		<p>Sciget extends Neurodesk, the open-source platform for biomedical imaging analysis published in <em>Nature Methods</em>.</p>
+		<ul>
+			<li>200+ containerised, version-pinned scientific tools</li>
+			<li>3,800 monthly users across 100+ countries</li>
+			<li>Australian iAwards 2025 winner for Best Technology Platform</li>
+			<li>Over $2.5M AUD from ARDC, CZI, Wellcome Trust and NIF</li>
+		</ul>
+		<a class="home-link" href="https://neurodesk.org">Visit Neurodesk <Icon name="external" /></a>
+	</div>
 	<FeatureVideo
 		poster="/videos/neurodesk.jpeg"
 		webm="/videos/neurodesk.webm"
 		mp4="/videos/neurodesk.mp4"
 		label="Neurodesk desktop environment demonstration"
 	/>
-</div>
-</div>
+</section>
 
-## Acknowledgements
-
-SCIGET is funded through the ARDC project *Developing a National AI Virtual Research Environment Infrastructure for Healthcare Analytics &ndash; Phase 1*, and is made possible by grant funding, research cloud infrastructure, and community sponsors supporting the SCIGET and Neurodesk ecosystem.
-
-<div class="partner-grid not-content">
-	<a class="partner-card" href="https://wellcome.org/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/Wellcome_Trust_logo.png" alt="Wellcome Trust" loading="lazy" /></a>
-	<a class="partner-card" href="https://chanzuckerberg.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/czi_logo.png" alt="Chan Zuckerberg Initiative" loading="lazy" /></a>
-	<a class="partner-card" href="https://ardc.edu.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/ARDC_logo.png" alt="Australian Research Data Commons (ARDC)" loading="lazy" /></a>
-	<a class="partner-card" href="https://anif.org.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/nif-logo.svg" alt="Australian National Imaging Facility" loading="lazy" /></a>
-	<a class="partner-card" href="https://uq.edu.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/uq_logo.png" alt="The University of Queensland" loading="lazy" /></a>
-	<a class="partner-card" href="https://www.egi.eu/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/EGI_Federation_logo.png" alt="EGI Federation" loading="lazy" /></a>
-	<a class="partner-card" href="https://jetstream2.exosphere.app/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/indiana_university_logo.jpeg" alt="Indiana University Jetstream2" loading="lazy" /></a>
-	<a class="partner-card" href="https://www.blacksmith.sh/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/blacksmith-wordmark.svg" alt="Blacksmith" loading="lazy" /></a>
-	<a class="partner-card" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/aws.png" alt="Amazon Web Services" loading="lazy" /></a>
-	<a class="partner-card" href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/google_cloud.png" alt="Google Cloud Platform" loading="lazy" /></a>
-</div>
-
-<p class="partner-links">
-	<a href="/acknowledgements/">Full acknowledgements &amp; land statement →</a>
-	<a href="/sponsor/">Sponsor or donate to SCIGET →</a>
-</p>
-
-<div class="final-cta not-content">
-	<h2>Ready to run Sciget anywhere?</h2>
-	<p class="final-cta__tagline">Start in your browser in minutes, or install Sciget on the infrastructure you already have.</p>
-	<div class="final-cta__actions">
-		<LinkButton href="/get-started/play/" icon="rocket">Try Sciget now</LinkButton>
-		<LinkButton href="/get-started/" variant="secondary" icon="right-arrow">Choose your setup</LinkButton>
+<section class="supporters" aria-labelledby="acknowledgements">
+	<h2 id="acknowledgements">Acknowledgements</h2>
+	<p>SCIGET is funded through the ARDC project <em>Developing a National AI Virtual Research Environment Infrastructure for Healthcare Analytics – Phase 1</em>. Research grants, cloud infrastructure and community sponsors support both SCIGET and Neurodesk.</p>
+	<div class="partner-grid not-content">
+		<a class="partner-card" href="https://wellcome.org/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/Wellcome_Trust_logo.png" alt="Wellcome Trust" loading="lazy" /></a>
+		<a class="partner-card" href="https://chanzuckerberg.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/czi_logo.png" alt="Chan Zuckerberg Initiative" loading="lazy" /></a>
+		<a class="partner-card" href="https://ardc.edu.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/ARDC_logo.png" alt="Australian Research Data Commons (ARDC)" loading="lazy" /></a>
+		<a class="partner-card" href="https://anif.org.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/nif-logo.svg" alt="Australian National Imaging Facility" loading="lazy" /></a>
+		<a class="partner-card" href="https://uq.edu.au/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/uq_logo.png" alt="The University of Queensland" loading="lazy" /></a>
+		<a class="partner-card" href="https://www.egi.eu/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/EGI_Federation_logo.png" alt="EGI Federation" loading="lazy" /></a>
+		<a class="partner-card" href="https://jetstream2.exosphere.app/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/indiana_university_logo.jpeg" alt="Indiana University Jetstream2" loading="lazy" /></a>
+		<a class="partner-card" href="https://www.blacksmith.sh/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/blacksmith-wordmark.svg" alt="Blacksmith" loading="lazy" /></a>
+		<a class="partner-card" href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/aws.png" alt="Amazon Web Services" loading="lazy" /></a>
+		<a class="partner-card" href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer"><img src="/docs/about/google_cloud.png" alt="Google Cloud Platform" loading="lazy" /></a>
 	</div>
+	<div class="partner-links">
+		<a class="home-link" href="/acknowledgements/">Full acknowledgements and land statement <Icon name="right-arrow" /></a>
+		<a class="home-link" href="/sponsor/">Sponsor or donate <Icon name="right-arrow" /></a>
+	</div>
+</section>
+
+<section class="final-cta">
+	<h2>Start using Sciget</h2>
+	<div class="actions">
+		<LinkButton href="/get-started/play/" icon="right-arrow">Try Sciget now</LinkButton>
+		<LinkButton href="/get-started/" variant="secondary">Choose your setup</LinkButton>
+	</div>
+</section>
 </div>

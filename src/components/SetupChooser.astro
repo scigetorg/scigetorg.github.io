@@ -69,7 +69,7 @@ const conflictRules = Object.entries(constraints)
 		}
 	</div>
 
-	<div class="chooser__results">
+	<div class="chooser__results" aria-live="polite">
 		{
 			outcomes.map((outcome) => (
 				<div class="chooser__outcome" data-outcome={outcome.id}>
@@ -88,6 +88,7 @@ const conflictRules = Object.entries(constraints)
 	const root = document.querySelector<HTMLElement>('[data-setup-chooser]');
 	if (root) {
 		const inputs = [...root.querySelectorAll<HTMLInputElement>('.chooser__input')];
+		const installLinks = root.querySelectorAll<HTMLAnchorElement>('a[href^="/get-started/scigetapp/?engine="]');
 		const inputFor = (axis: string, value: string) =>
 			inputs.find((i) => i.name === axis && i.value === value);
 
@@ -139,6 +140,13 @@ const conflictRules = Object.entries(constraints)
 					const input = inputFor(axis.id, option.id);
 					if (input) input.disabled = !isAvailable(option.id, current) && !input.checked;
 				}
+			}
+
+			// The install guide reads both tab selections from the URL.
+			for (const link of installLinks) {
+				const url = new URL(link.href);
+				url.searchParams.set('os', current.os);
+				link.href = url.href;
 			}
 
 			const params = new URLSearchParams(current);
