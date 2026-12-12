@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-11T03:09:08Z",
+  "generatedAt": "2026-12-12T03:08:31Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1636,
-  "periodUsers": 978,
-  "periodSessions": 1094,
-  "periodPageViews": 1340,
+  "totalUsers": 1668,
+  "periodUsers": 971,
+  "periodSessions": 1081,
+  "periodPageViews": 1286,
   "months": [
     {
       "month": "2025-04",
@@ -84,40 +84,40 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 348,
-      "cumulativeUsers": 1637
+      "newUsers": 380,
+      "cumulativeUsers": 1669
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 871
+      "users": 888
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 313
+      "users": 318
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 187
+      "users": 189
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 41
+      "users": 42
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 36
+      "users": 37
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 25
+      "users": 27
     },
     {
       "code": "GB",
@@ -130,23 +130,23 @@
       "users": 14
     },
     {
+      "code": "JP",
+      "name": "Japan",
+      "users": 14
+    },
+    {
       "code": "FR",
       "name": "France",
       "users": 13
     },
     {
-      "code": "JP",
-      "name": "Japan",
+      "code": "IT",
+      "name": "Italy",
       "users": 13
     },
     {
       "code": "CA",
       "name": "Canada",
-      "users": 9
-    },
-    {
-      "code": "IT",
-      "name": "Italy",
       "users": 9
     },
     {
@@ -374,22 +374,27 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 703
+      "users": 692
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 103
+      "users": 102
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 57
+      "users": 59
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 24
+      "users": 25
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "users": 13
     },
     {
       "code": "NL",
@@ -402,14 +407,9 @@
       "users": 12
     },
     {
-      "code": "IT",
-      "name": "Italy",
-      "users": 9
-    },
-    {
       "code": "JP",
       "name": "Japan",
-      "users": 7
+      "users": 8
     },
     {
       "code": "DE",
@@ -442,11 +442,6 @@
       "users": 2
     },
     {
-      "code": "AR",
-      "name": "Argentina",
-      "users": 2
-    },
-    {
       "code": "BR",
       "name": "Brazil",
       "users": 2
@@ -467,11 +462,6 @@
       "users": 2
     },
     {
-      "code": "PT",
-      "name": "Portugal",
-      "users": 2
-    },
-    {
       "code": "QA",
       "name": "Qatar",
       "users": 2
@@ -484,6 +474,11 @@
     {
       "code": "AM",
       "name": "Armenia",
+      "users": 1
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
       "users": 1
     },
     {
@@ -507,11 +502,6 @@
       "users": 1
     },
     {
-      "code": "CH",
-      "name": "Switzerland",
-      "users": 1
-    },
-    {
       "code": "CO",
       "name": "Colombia",
       "users": 1
@@ -524,6 +514,11 @@
     {
       "code": "GE",
       "name": "Georgia",
+      "users": 1
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
       "users": 1
     },
     {
@@ -654,10 +649,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 919,
-      "periodUsers": 790,
-      "periodSessions": 856,
-      "periodPageViews": 936,
+      "totalUsers": 937,
+      "periodUsers": 776,
+      "periodSessions": 836,
+      "periodPageViews": 881,
       "months": [
         {
           "month": "2026-11",
@@ -666,15 +661,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 257,
-          "cumulativeUsers": 919
+          "newUsers": 275,
+          "cumulativeUsers": 937
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 791
+          "users": 808
         },
         {
           "code": "US",
@@ -704,16 +699,16 @@
         {
           "code": "IT",
           "name": "Italy",
+          "users": 6
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "users": 5
         },
         {
           "code": "DE",
           "name": "Germany",
-          "users": 4
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
           "users": 4
         },
         {
@@ -1215,73 +1210,6 @@
       ]
     },
     {
-      "id": "webapp-msk-dicomview",
-      "name": "DICOM View",
-      "url": "https://mskapps.sciget.org/dicomview/",
-      "description": "DICOM View hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dicomview",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dicomview/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-12-06",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [
-        {
-          "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "BD",
-          "name": "Bangladesh",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-msk-medsam2",
       "name": "MedSAM2",
       "url": "https://mskapps.sciget.org/medsam2/",
@@ -1471,6 +1399,73 @@
         {
           "code": "AU",
           "name": "Australia",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-msk-dicomview",
+      "name": "DICOM View",
+      "url": "https://mskapps.sciget.org/dicomview/",
+      "description": "DICOM View hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dicomview",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dicomview/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-06",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "BD",
+          "name": "Bangladesh",
           "users": 1
         }
       ]
@@ -1942,9 +1937,9 @@
       },
       "trackingStartDate": "2026-11-11",
       "totalUsers": 5,
-      "periodUsers": 5,
-      "periodSessions": 5,
-      "periodPageViews": 5,
+      "periodUsers": 4,
+      "periodSessions": 4,
+      "periodPageViews": 4,
       "months": [
         {
           "month": "2026-12",
@@ -2112,8 +2107,8 @@
       "trackingStartDate": "2026-11-11",
       "totalUsers": 1,
       "periodUsers": 1,
-      "periodSessions": 4,
-      "periodPageViews": 3,
+      "periodSessions": 3,
+      "periodPageViews": 2,
       "months": [],
       "countries": [
         {
@@ -2647,67 +2642,6 @@
       ]
     },
     {
-      "id": "webapp-microscopy-stardist",
-      "name": "StarDist",
-      "url": "https://microscopyapps.sciget.org/stardist/",
-      "description": "StarDist hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/stardist",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/stardist/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-11",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-microscopy-cryo-em",
       "name": "Cryo-EM",
       "url": "https://microscopyapps.sciget.org/cryo-em/",
@@ -2871,6 +2805,67 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-microscopy-stardist",
+      "name": "StarDist",
+      "url": "https://microscopyapps.sciget.org/stardist/",
+      "description": "StarDist hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/stardist",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/stardist/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-11",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-microscopy-structure-tensor",
@@ -3408,61 +3403,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-dicomview",
-      "name": "DICOM View",
-      "url": "https://preclinicalapps.sciget.org/dicomview/",
-      "description": "DICOM View hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dicomview",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dicomview/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-dwidenoise",
       "name": "Dwidenoise",
       "url": "https://preclinicalapps.sciget.org/dwidenoise/",
@@ -3589,6 +3529,61 @@
           "users": 1
         }
       ]
+    },
+    {
+      "id": "webapp-preclinical-dicomview",
+      "name": "DICOM View",
+      "url": "https://preclinicalapps.sciget.org/dicomview/",
+      "description": "DICOM View hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dicomview",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dicomview/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
     },
     {
       "id": "webapp-preclinical-stitching",
