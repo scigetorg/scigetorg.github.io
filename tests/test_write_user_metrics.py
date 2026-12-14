@@ -155,6 +155,16 @@ class ScigetWebappMetricsTests(unittest.TestCase):
         get.assert_called_once_with("https://mskapps.sciget.org/analytics.json", timeout=60)
         return segments
 
+    def test_shared_catalogs_exclude_external_neurodesk_property(self) -> None:
+        catalogs = write_user_metrics.WEBAPP_CATALOGS
+        ids = {entry["id"] for entry in catalogs}
+        expected = {"msk", "microscopy", "preclinical", "dermatology", "dental", "genomics", "datascience"}
+        self.assertTrue(expected <= ids)
+        self.assertNotIn("neuro", ids)
+        for entry in catalogs:
+            self.assertTrue(entry["host"].endswith(".sciget.org"))
+            self.assertEqual(entry["url"], f"https://{entry['host']}/analytics.json")
+
     def test_catalog_includes_new_and_zero_usage_apps_with_canonical_ids(self) -> None:
         segments = self.load_catalog()
         self.assertEqual(

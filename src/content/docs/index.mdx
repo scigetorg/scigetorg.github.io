@@ -16,36 +16,11 @@ hero:
 
 import { Icon, LinkButton } from '@astrojs/starlight/components';
 import FeatureVideo from '../../components/FeatureVideo.astro';
+import WebappGrid from '../../components/WebappGrid.astro';
 import '../../styles/home.css';
 
 <div class="home-content not-content">
-<section class="webapps" aria-labelledby="webapps-heading">
-	<div class="section-intro">
-		<div>
-			<h2 id="webapps-heading">Sciget Webapps</h2>
-			<p>Analyse your data in your browser. Nothing to install or upload.</p>
-		</div>
-		<a class="home-link" href="https://webapps.sciget.org/">Browse all webapps <Icon name="right-arrow" /></a>
-	</div>
-	<div class="webapp-grid">
-		<a href="https://webapps.neurodesk.org/">
-			<img src="/images/research/neuroimaging.webp" alt="" width="720" height="480" />
-			<span>Neuroimaging <Icon name="right-arrow" /></span>
-		</a>
-		<a href="https://mskapps.sciget.org/">
-			<img src="/images/research/musculoskeletal.webp" alt="" width="720" height="480" />
-			<span>Musculoskeletal <Icon name="right-arrow" /></span>
-		</a>
-		<a href="https://microscopyapps.sciget.org/">
-			<img src="/images/research/microscopy.webp" alt="" width="720" height="480" />
-			<span>Microscopy <Icon name="right-arrow" /></span>
-		</a>
-		<a href="https://preclinicalapps.sciget.org/">
-			<img src="/images/research/preclinical.webp" alt="" width="720" height="480" />
-			<span>Preclinical <Icon name="right-arrow" /></span>
-		</a>
-	</div>
-</section>
+<WebappGrid />
 
 <section aria-labelledby="run-anywhere">
 	<div class="section-intro">

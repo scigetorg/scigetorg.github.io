@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
+import bundledCatalogs from '../src/config/webapp-catalogs.json' with { type: 'json' };
 import {
+	WEBAPP_HUB,
 	classifyReleaseAsset,
 	loadAppDownloads,
 	loadWebappMetrics,
@@ -9,6 +12,42 @@ import {
 	summarizeReleases,
 	type WebappCatalogSource,
 } from '../src/lib/metricsFeeds.ts';
+
+test('the homepage retains all illustrated catalogue links when the hub and feeds are offline', async () => {
+	const { catalogs } = await loadWebappMetrics(undefined, async () => new Response('', { status: 503 }));
+	assert.equal(new Set(catalogs.map((c) => c.id)).size, bundledCatalogs.length);
+	for (const { id, host, image } of bundledCatalogs) {
+		const catalog = catalogs.find((c) => c.id === id);
+		assert.equal(catalog?.url, `https://${host}/`);
+		assert.equal(catalog?.unavailable, true);
+		assert.ok(existsSync(new URL(`../public/images/research/${image}.webp`, import.meta.url)));
+	}
+});
+
+test('the hub can introduce a new catalogue once, without replacing known links or redirecting fetches', async () => {
+	const requests: string[] = [];
+	const hub = `
+		<a data-catalog-id="physics" href="https://physicsapps.sciget.org/"><h3>Physics Webapps</h3></a>
+		<a href="https://physicsapps.sciget.org/" data-catalog-id="physics"><h3>Duplicate</h3></a>
+		<a data-catalog-id="dental" href="https://dentalapps.sciget.org/"><h3>Replacement</h3></a>
+		<a data-catalog-id="other" href="https://otherapps.sciget.org.example.com/"><h3>Other</h3></a>
+		<a data-catalog-id="bad.path" href="https://bad.pathapps.sciget.org/"><h3>Other</h3></a>
+	`;
+	const { catalogs } = await loadWebappMetrics(undefined, async (input, init) => {
+		requests.push(String(input));
+		if (init?.redirect !== 'error') return new Response('', { status: 302 });
+		if (String(input) === WEBAPP_HUB) return new Response(hub);
+		return Response.json({ apps: [{ path: 'sample', title: 'Example', users: 0 }] });
+	});
+	assert.deepEqual(requests, [
+		WEBAPP_HUB,
+		...bundledCatalogs.map(({ host }) => `https://${host}/analytics.json`),
+		'https://physicsapps.sciget.org/analytics.json',
+	]);
+	assert.equal(catalogs.find((c) => c.id === 'dental')?.label, 'Dental');
+	assert.equal(catalogs.at(-1)?.label, 'Physics');
+	assert.equal(catalogs.at(-1)?.apps.length, 1);
+});
 
 const MSK_SOURCE: WebappCatalogSource = {
 	id: 'msk',

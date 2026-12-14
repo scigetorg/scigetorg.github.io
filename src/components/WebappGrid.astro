@@ -1,0 +1,41 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import bundledCatalogs from '../config/webapp-catalogs.json';
+import { WEBAPP_HUB, webappMetricsSnapshot } from '../lib/metricsFeeds';
+
+const { catalogs } = await webappMetricsSnapshot();
+const artwork = new Map(bundledCatalogs.map(({ id, image }) => [id, image]));
+---
+
+<section class="webapps" aria-labelledby="webapps-heading">
+	<div class="section-intro">
+		<div>
+			<h2 id="webapps-heading">Sciget Webapps</h2>
+			<p>Analyse your data in your browser. Nothing to install or upload.</p>
+		</div>
+		<a class="home-link" href={WEBAPP_HUB}>Browse all webapps <Icon name="right-arrow" /></a>
+	</div>
+	<div class="webapp-grid">
+		{catalogs.map(({ id, label, url, apps, unavailable }, index) => {
+			const image = artwork.get(id);
+			return (
+				<a href={url}>
+					{image && (
+						<img
+							src={`/images/research/${image}.webp`}
+							width="720"
+							height="480"
+							alt=""
+							loading={index < 4 ? 'eager' : 'lazy'}
+						/>
+					)}
+					<span>
+						{label}
+						{!unavailable && <small>{apps.length} {apps.length === 1 ? 'app' : 'apps'}</small>}
+						<Icon name="right-arrow" />
+					</span>
+				</a>
+			);
+		})}
+	</div>
+</section>

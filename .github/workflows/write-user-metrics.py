@@ -32,31 +32,12 @@ GA4_SEGMENTS: list[dict[str, Any]] = [
     },
 ]
 
+# Only SCIGET-hosted catalogues share this GA4 property.
+CATALOG_FILE = Path(__file__).resolve().parents[2] / "src/config/webapp-catalogs.json"
 WEBAPP_CATALOGS: list[dict[str, str]] = [
-    {
-        "id": "msk",
-        "label": "Musculoskeletal",
-        "host": "mskapps.sciget.org",
-        "url": "https://mskapps.sciget.org/analytics.json",
-    },
-    {
-        "id": "microscopy",
-        "label": "Microscopy",
-        "host": "microscopyapps.sciget.org",
-        "url": "https://microscopyapps.sciget.org/analytics.json",
-    },
-    {
-        "id": "preclinical",
-        "label": "Preclinical",
-        "host": "preclinicalapps.sciget.org",
-        "url": "https://preclinicalapps.sciget.org/analytics.json",
-    },
-    {
-        "id": "dermatology",
-        "label": "Dermatology",
-        "host": "dermatologyapps.sciget.org",
-        "url": "https://dermatologyapps.sciget.org/analytics.json",
-    },
+    {**catalog, "url": f"https://{catalog['host']}/analytics.json"}
+    for catalog in json.loads(CATALOG_FILE.read_text(encoding="utf-8"))
+    if catalog["host"].endswith(".sciget.org")
 ]
 
 # Site-wide totals only count SCIGET production hosts, excluding localhost and forks.

@@ -33,6 +33,17 @@ pnpm preview      # serve the production build locally
 - **Landing**: `src/content/docs/index.mdx` (uses `template: splash`).
 - **Docs pages**: any `.md` / `.mdx` file under `src/content/docs/` is a route.
 
+### Webapp catalogues
+
+Each build checks the [webapp directory](https://webapps.sciget.org/) for new
+catalogues at `https://<id>apps.sciget.org/`. The homepage and Metrics page share
+the app lists from each catalogue’s `analytics.json`. If a feed is unavailable,
+the homepage keeps the link and omits its count.
+
+To give a new catalogue a permanent card, add its entry to
+`src/config/webapp-catalogs.json` and a 720 × 480 WebP to `public/images/research/`.
+This also includes Sciget-hosted catalogues in the nightly GA4 report.
+
 ## Deployment
 
 The site deploys to **Cloudflare Pages** from `main`. Build settings:

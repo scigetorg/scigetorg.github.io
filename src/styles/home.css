@@ -295,45 +295,53 @@
 }
 
 .webapp-grid a {
+	position: relative;
 	display: grid;
+	aspect-ratio: 1.75;
 	overflow: hidden;
 	border-radius: 0.9rem;
-	background: #0d1627;
+	background: linear-gradient(130deg, #213e89, #136c94);
 	color: #fff;
 	text-decoration: none;
 }
 
-.webapp-grid img,
-.webapp-grid span {
-	grid-area: 1 / 1;
+.webapp-grid img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
-}
-
-.webapp-grid img {
-	aspect-ratio: 1.75;
 	object-fit: cover;
 	transition: transform 0.35s ease;
 }
 
 .webapp-grid span {
 	position: relative;
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-content: end;
 	gap: 0.25rem;
-	padding: 1.25rem;
-	background: linear-gradient(transparent 30%, #030b1a42 52%, #030b1af7);
+	padding: 1.125rem;
+	background: linear-gradient(transparent 16%, #030b1a66 49%, #030b1af7);
 	font-size: clamp(1.05rem, 1.5vw, 1.3rem);
 	font-weight: 600;
 	line-height: 1.2;
 	letter-spacing: -0.02em;
 }
 
+.webapp-grid small {
+	grid-column: 1;
+	grid-row: 2;
+	font-size: 0.825rem;
+	font-weight: 500;
+	letter-spacing: normal;
+}
+
 .webapp-grid svg {
+	grid-column: 2;
+	grid-row: 1 / 3;
+	align-self: center;
 	transform: rotate(-45deg);
 	font-size: 1.2em;
-	flex-shrink: 0;
 }
 
 .webapp-grid a:hover img,
@@ -580,16 +588,18 @@
 		gap: 0.75rem;
 	}
 
-	.webapp-grid img {
+	.webapp-grid a {
 		aspect-ratio: 1;
 	}
 
 	.webapp-grid span {
-		padding: 0.8rem;
+		grid-template-columns: 1fr;
+		padding: 0.7rem;
 		font-size: clamp(0.9rem, 3.65vw, 1.1rem);
 	}
 
 	.webapp-grid svg {
+		grid-area: auto;
 		position: absolute;
 		right: 0.6rem;
 		top: 0.6rem;

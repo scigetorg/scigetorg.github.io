@@ -1,0 +1,10 @@
+[
+	{ "id": "neuro", "label": "Neuroimaging", "host": "webapps.neurodesk.org", "image": "neuroimaging" },
+	{ "id": "msk", "label": "Musculoskeletal", "host": "mskapps.sciget.org", "image": "musculoskeletal" },
+	{ "id": "microscopy", "label": "Microscopy", "host": "microscopyapps.sciget.org", "image": "microscopy" },
+	{ "id": "preclinical", "label": "Preclinical", "host": "preclinicalapps.sciget.org", "image": "preclinical" },
+	{ "id": "dermatology", "label": "Dermatology", "host": "dermatologyapps.sciget.org", "image": "dermatology" },
+	{ "id": "dental", "label": "Dental", "host": "dentalapps.sciget.org", "image": "dental" },
+	{ "id": "genomics", "label": "Genomics", "host": "genomicsapps.sciget.org", "image": "genomics-card" },
+	{ "id": "datascience", "label": "Data Science", "host": "datascienceapps.sciget.org", "image": "datascience" }
+]

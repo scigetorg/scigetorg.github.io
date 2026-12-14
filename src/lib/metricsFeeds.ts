@@ -1,14 +1,18 @@
 // Build-time loaders for Sciget metrics feeds:
 // 1. Live GA4 analytics.json snapshots published by each Sciget / Neurodesk
-//    webapp catalogue (mskapps, microscopyapps, preclinicalapps,
-//    dermatologyapps, and webapps.neurodesk.org).
+//    webapp catalogue.
 // 2. GitHub release asset download counts for scigetorg/neurodesk-app
 //    (Sciget App / Neurodesk App).
 //
 // Both loaders use bounded timeouts and degrade gracefully so site builds
 // never fail when an upstream API is unreachable or rate-limited.
 
+import { ELEMENT_NODE, TEXT_NODE, parse } from 'ultrahtml';
+import { querySelector, querySelectorAll } from 'ultrahtml/selector';
+import bundledCatalogs from '../config/webapp-catalogs.json' with { type: 'json' };
+
 export const FETCH_TIMEOUT_MS = 15_000;
+export const WEBAPP_HUB = 'https://webapps.sciget.org/';
 const APP_PATH_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_2_PATTERN = /^[A-Z]{2}$/;
 
@@ -20,43 +24,45 @@ export interface WebappCatalogSource {
 	scigetHosted: boolean;
 }
 
-export const WEBAPP_CATALOG_SOURCES: readonly WebappCatalogSource[] = [
-	{
-		id: 'msk',
-		label: 'Musculoskeletal',
-		host: 'mskapps.sciget.org',
-		analyticsUrl: 'https://mskapps.sciget.org/analytics.json',
-		scigetHosted: true,
-	},
-	{
-		id: 'preclinical',
-		label: 'Preclinical',
-		host: 'preclinicalapps.sciget.org',
-		analyticsUrl: 'https://preclinicalapps.sciget.org/analytics.json',
-		scigetHosted: true,
-	},
-	{
-		id: 'microscopy',
-		label: 'Microscopy',
-		host: 'microscopyapps.sciget.org',
-		analyticsUrl: 'https://microscopyapps.sciget.org/analytics.json',
-		scigetHosted: true,
-	},
-	{
-		id: 'dermatology',
-		label: 'Dermatology',
-		host: 'dermatologyapps.sciget.org',
-		analyticsUrl: 'https://dermatologyapps.sciget.org/analytics.json',
-		scigetHosted: true,
-	},
-	{
-		id: 'neuro',
-		label: 'Neuroimaging',
-		host: 'webapps.neurodesk.org',
-		analyticsUrl: 'https://webapps.neurodesk.org/analytics.json',
-		scigetHosted: false,
-	},
-];
+function catalogSource({ id, label, host }: Pick<WebappCatalogSource, 'id' | 'label' | 'host'>): WebappCatalogSource {
+	return {
+		id,
+		label,
+		host,
+		analyticsUrl: `https://${host}/analytics.json`,
+		scigetHosted: host.endsWith('.sciget.org'),
+	};
+}
+
+export const WEBAPP_CATALOG_SOURCES: readonly WebappCatalogSource[] = bundledCatalogs.map(catalogSource);
+
+// The hub publishes one data-catalog-id link per field. Keep the curated cards
+// if it is unreachable or incomplete, and include new fields before artwork arrives.
+async function discoverCatalogs(fetchImpl: typeof fetch, timeoutMs: number) {
+	const sources = new Map(WEBAPP_CATALOG_SOURCES.map((source) => [source.id, source]));
+	try {
+		const response = await fetchImpl(WEBAPP_HUB, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		const document = parse(await response.text());
+		for (const link of querySelectorAll(document, 'a[data-catalog-id]')) {
+			if (link.type !== ELEMENT_NODE) continue;
+			const id = link.attributes['data-catalog-id'];
+			if (!id || !APP_PATH_PATTERN.test(id) || sources.has(id)) continue;
+
+			// Never use an arbitrary URL from the hub as a build-time fetch target.
+			const host = `${id}apps.sciget.org`;
+			if (link.attributes.href !== `https://${host}/`) continue;
+			const heading = querySelector(link, 'h3');
+			const title = heading?.type === ELEMENT_NODE && heading.children[0];
+			if (!title || title.type !== TEXT_NODE) continue;
+			const label = title.value.trim().replace(/\s+Webapps$/i, '');
+			if (label) sources.set(id, catalogSource({ id, label, host }));
+		}
+	} catch (error) {
+		console.warn('Using the bundled webapp catalogues.', error);
+	}
+	return [...sources.values()];
+}
 
 export const APP_RELEASES_REPO = 'scigetorg/neurodesk-app';
 export const APP_RELEASES_API_URL = `https://api.github.com/repos/${APP_RELEASES_REPO}/releases?per_page=100`;
@@ -236,14 +242,14 @@ function unavailableCatalog(source: WebappCatalogSource): WebappCatalogMetrics {
 async function fetchJsonWithTimeout(
 	url: string,
 	fetchImpl: typeof fetch,
-	headers: Record<string, string> = {},
+	options: RequestInit,
 	timeoutMs = FETCH_TIMEOUT_MS,
 ): Promise<{ data: unknown; headers: Headers }> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
 	try {
 		const response = await fetchImpl(url, {
-			headers,
+			...options,
 			signal: controller.signal,
 		});
 		if (!response.ok) {
@@ -256,17 +262,18 @@ async function fetchJsonWithTimeout(
 }
 
 export async function loadWebappMetrics(
-	sources: readonly WebappCatalogSource[] = WEBAPP_CATALOG_SOURCES,
+	sources?: readonly WebappCatalogSource[],
 	fetchImpl: typeof fetch = fetch,
 	timeoutMs = FETCH_TIMEOUT_MS,
 ): Promise<WebappMetricsPayload> {
+	const catalogSources = sources ?? await discoverCatalogs(fetchImpl, timeoutMs);
 	const catalogs = await Promise.all(
-		sources.map(async (source) => {
+		catalogSources.map(async (source) => {
 			try {
 				const { data } = await fetchJsonWithTimeout(
 					source.analyticsUrl,
 					fetchImpl,
-					{ Accept: 'application/json' },
+					{ headers: { Accept: 'application/json' }, redirect: 'error' },
 					timeoutMs,
 				);
 				return parseWebappAnalyticsFeed(data, source);
@@ -289,6 +296,12 @@ export async function loadWebappMetrics(
 		periodDays: activeCatalog?.periodDays ?? 30,
 		catalogs,
 	};
+}
+
+// Share one set of requests between the static homepage and the metrics endpoint.
+let snapshot: Promise<WebappMetricsPayload> | undefined;
+export function webappMetricsSnapshot() {
+	return snapshot ??= loadWebappMetrics();
 }
 
 /**
@@ -393,7 +406,7 @@ export async function loadAppDownloads(options: {
 			const { data, headers: responseHeaders } = await fetchJsonWithTimeout(
 				nextUrl,
 				fetchImpl,
-				headers,
+				{ headers },
 				timeoutMs,
 			);
 			if (!Array.isArray(data)) {
