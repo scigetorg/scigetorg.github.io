@@ -24,8 +24,8 @@ const fields = [
 							alt={alt}
 							width="1320"
 							height="880"
-							fetchpriority={index === 0 ? 'high' : 'low'}
-							loading={index === 0 ? 'eager' : 'lazy'}
+							fetchpriority="high"
+							loading="lazy"
 						/>
 						<figcaption>
 							<a href={`/applications/?domain=${domain}`}>
@@ -45,15 +45,24 @@ const fields = [
 				</button>
 			</div>
 		</section>
+		{/* Open on a random field. Inline so it runs before first paint, and every
+		    image is lazy so only the one on show is downloaded. */}
+		<script is:inline>
+			{
+				const slides = document.querySelectorAll('.research-gallery figure');
+				const start = Math.floor(Math.random() * slides.length);
+				slides.forEach((slide, index) => { slide.hidden = index !== start; });
+			}
+		</script>
 	</div>
 ) : <StarlightHero />}
 
 <script>
 	const gallery = document.querySelector<HTMLElement>('.research-gallery');
 	if (gallery) {
-		const slides = gallery.querySelectorAll('figure');
+		const slides = [...gallery.querySelectorAll('figure')];
 		const controls = gallery.querySelector<HTMLElement>('.gallery-controls')!;
-		let active = 0;
+		let active = slides.findIndex((slide) => !slide.hidden);
 
 		function changeField(direction: number) {
 			slides[active]!.hidden = true;
