@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T03:09:23Z",
+  "generatedAt": "2026-12-15T03:08:46Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
-  "totalUsers": 1727,
-  "periodUsers": 938,
-  "periodSessions": 1036,
-  "periodPageViews": 1233,
+  "totalUsers": 1755,
+  "periodUsers": 951,
+  "periodSessions": 1054,
+  "periodPageViews": 1269,
   "months": [
     {
       "month": "2025-04",
@@ -84,35 +84,35 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 439,
-      "cumulativeUsers": 1728
+      "newUsers": 467,
+      "cumulativeUsers": 1756
     }
   ],
   "countries": [
     {
       "code": "CN",
       "name": "China",
-      "users": 925
+      "users": 938
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 329
+      "users": 335
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 194
+      "users": 199
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 42
+      "users": 43
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 37
+      "users": 38
     },
     {
       "code": "NL",
@@ -127,7 +127,7 @@
     {
       "code": "IE",
       "name": "Ireland",
-      "users": 14
+      "users": 15
     },
     {
       "code": "JP",
@@ -325,6 +325,11 @@
       "users": 1
     },
     {
+      "code": "ID",
+      "name": "Indonesia",
+      "users": 1
+    },
+    {
       "code": "IR",
       "name": "Iran",
       "users": 1
@@ -374,22 +379,22 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 651
+      "users": 653
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 100
+      "users": 105
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 61
+      "users": 64
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 25
+      "users": 26
     },
     {
       "code": "NL",
@@ -414,7 +419,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "users": 6
+      "users": 7
     },
     {
       "code": "BR",
@@ -462,8 +467,18 @@
       "users": 2
     },
     {
+      "code": "IE",
+      "name": "Ireland",
+      "users": 2
+    },
+    {
       "code": "MA",
       "name": "Morocco",
+      "users": 2
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
       "users": 2
     },
     {
@@ -522,11 +537,6 @@
       "users": 1
     },
     {
-      "code": "IE",
-      "name": "Ireland",
-      "users": 1
-    },
-    {
       "code": "LB",
       "name": "Lebanon",
       "users": 1
@@ -539,11 +549,6 @@
     {
       "code": "MY",
       "name": "Malaysia",
-      "users": 1
-    },
-    {
-      "code": "NZ",
-      "name": "New Zealand",
       "users": 1
     },
     {
@@ -649,10 +654,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 975,
-      "periodUsers": 721,
-      "periodSessions": 767,
-      "periodPageViews": 811,
+      "totalUsers": 990,
+      "periodUsers": 725,
+      "periodSessions": 772,
+      "periodPageViews": 816,
       "months": [
         {
           "month": "2026-11",
@@ -661,15 +666,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 313,
-          "cumulativeUsers": 975
+          "newUsers": 328,
+          "cumulativeUsers": 990
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 844
+          "users": 857
         },
         {
           "code": "US",
@@ -702,14 +707,14 @@
           "users": 6
         },
         {
-          "code": "JP",
-          "name": "Japan",
+          "code": "DE",
+          "name": "Germany",
           "users": 5
         },
         {
-          "code": "DE",
-          "name": "Germany",
-          "users": 4
+          "code": "JP",
+          "name": "Japan",
+          "users": 5
         },
         {
           "code": "ES",
@@ -734,6 +739,11 @@
         {
           "code": "GR",
           "name": "Greece",
+          "users": 2
+        },
+        {
+          "code": "IE",
+          "name": "Ireland",
           "users": 2
         },
         {
@@ -774,11 +784,6 @@
         {
           "code": "HK",
           "name": "Hong Kong",
-          "users": 1
-        },
-        {
-          "code": "IE",
-          "name": "Ireland",
           "users": 1
         },
         {
@@ -865,13 +870,25 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
+      "trackingStartDate": "2026-12-15",
+      "totalUsers": 1,
       "periodUsers": 0,
       "periodSessions": 0,
       "periodPageViews": 0,
-      "months": [],
-      "countries": []
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "ID",
+          "name": "Indonesia",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-msk-mri2vid",
@@ -1043,10 +1060,10 @@
         }
       },
       "trackingStartDate": "2026-11-18",
-      "totalUsers": 7,
-      "periodUsers": 7,
-      "periodSessions": 7,
-      "periodPageViews": 7,
+      "totalUsers": 8,
+      "periodUsers": 8,
+      "periodSessions": 8,
+      "periodPageViews": 8,
       "months": [
         {
           "month": "2026-11",
@@ -1055,8 +1072,8 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 5,
-          "cumulativeUsers": 7
+          "newUsers": 6,
+          "cumulativeUsers": 8
         }
       ],
       "countries": [
@@ -1078,6 +1095,11 @@
         {
           "code": "JP",
           "name": "Japan",
+          "users": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
           "users": 1
         },
         {
@@ -1245,15 +1267,15 @@
         }
       },
       "trackingStartDate": "2026-12-09",
-      "totalUsers": 5,
-      "periodUsers": 4,
-      "periodSessions": 7,
-      "periodPageViews": 7,
+      "totalUsers": 7,
+      "periodUsers": 5,
+      "periodSessions": 10,
+      "periodPageViews": 9,
       "months": [
         {
           "month": "2026-12",
-          "newUsers": 5,
-          "cumulativeUsers": 5
+          "newUsers": 7,
+          "cumulativeUsers": 7
         }
       ],
       "countries": [
@@ -1261,6 +1283,11 @@
           "code": "AU",
           "name": "Australia",
           "users": 5
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 2
         },
         {
           "code": "NZ",
@@ -1641,6 +1668,171 @@
       "countries": []
     },
     {
+      "id": "webapp-msk-t2-mapping",
+      "name": "T2 Mapping",
+      "url": "https://mskapps.sciget.org/t2-mapping/",
+      "description": "T2 Mapping hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/t2-mapping",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/t2-mapping/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-msk-transform-studio",
+      "name": "Transform Studio",
+      "url": "https://mskapps.sciget.org/transform-studio/",
+      "description": "Transform Studio hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/transform-studio",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/transform-studio/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-msk-histogram",
+      "name": "Histogram",
+      "url": "https://mskapps.sciget.org/histogram/",
+      "description": "Histogram hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/histogram",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/histogram/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-msk-msk-measures",
       "name": "MSK Measures",
       "url": "https://mskapps.sciget.org/msk-measures/",
@@ -1806,10 +1998,10 @@
       "countries": []
     },
     {
-      "id": "webapp-msk-t2-mapping",
-      "name": "T2 Mapping",
-      "url": "https://mskapps.sciget.org/t2-mapping/",
-      "description": "T2 Mapping hosted SCIGET Musculoskeletal webapp.",
+      "id": "webapp-msk-table-profile",
+      "name": "Table Profile",
+      "url": "https://mskapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Musculoskeletal webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -1831,7 +2023,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/t2-mapping",
+                        "value": "/table-profile",
                         "caseSensitive": false
                       }
                     }
@@ -1841,7 +2033,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/t2-mapping/",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -1952,61 +2144,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/tractstudio/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-msk-transform-studio",
-      "name": "Transform Studio",
-      "url": "https://mskapps.sciget.org/transform-studio/",
-      "description": "Transform Studio hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/transform-studio",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/transform-studio/",
                         "caseSensitive": false
                       }
                     }
@@ -2147,8 +2284,8 @@
       "trackingStartDate": "2026-11-12",
       "totalUsers": 6,
       "periodUsers": 6,
-      "periodSessions": 17,
-      "periodPageViews": 22,
+      "periodSessions": 18,
+      "periodPageViews": 23,
       "months": [
         {
           "month": "2026-11",
@@ -2562,6 +2699,61 @@
           "users": 1
         }
       ]
+    },
+    {
+      "id": "webapp-microscopy-cohort-explorer",
+      "name": "Cohort Explorer",
+      "url": "https://microscopyapps.sciget.org/cohort-explorer/",
+      "description": "Cohort Explorer hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/cohort-explorer",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/cohort-explorer/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
     },
     {
       "id": "webapp-microscopy-lightsheet-atlas",
@@ -3081,61 +3273,6 @@
       "countries": []
     },
     {
-      "id": "webapp-microscopy-cohort-explorer",
-      "name": "Cohort Explorer",
-      "url": "https://microscopyapps.sciget.org/cohort-explorer/",
-      "description": "Cohort Explorer hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/cohort-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/cohort-explorer/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-microscopy-colocalisation",
       "name": "Colocalisation",
       "url": "https://microscopyapps.sciget.org/colocalisation/",
@@ -3362,6 +3499,61 @@
       "countries": []
     },
     {
+      "id": "webapp-microscopy-histogram",
+      "name": "Histogram",
+      "url": "https://microscopyapps.sciget.org/histogram/",
+      "description": "Histogram hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/histogram",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/histogram/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-microscopy-spot-detection",
       "name": "Spot detection",
       "url": "https://microscopyapps.sciget.org/spot-detection/",
@@ -3514,6 +3706,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/structure-tensor/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-microscopy-table-profile",
+      "name": "Table Profile",
+      "url": "https://microscopyapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/table-profile",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -3903,67 +4150,6 @@
       ]
     },
     {
-      "id": "webapp-preclinical-dwidenoise",
-      "name": "Dwidenoise",
-      "url": "https://preclinicalapps.sciget.org/dwidenoise/",
-      "description": "Dwidenoise hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dwidenoise",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dwidenoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-preclinical-medsam2",
       "name": "MedSAM2",
       "url": "https://preclinicalapps.sciget.org/medsam2/",
@@ -4141,6 +4327,67 @@
       "countries": []
     },
     {
+      "id": "webapp-preclinical-dwidenoise",
+      "name": "Dwidenoise",
+      "url": "https://preclinicalapps.sciget.org/dwidenoise/",
+      "description": "Dwidenoise hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dwidenoise",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dwidenoise/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-preclinical-dicomview",
       "name": "DICOM View",
       "url": "https://preclinicalapps.sciget.org/dicomview/",
@@ -4287,6 +4534,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/elastix/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-cohort-explorer",
+      "name": "Cohort Explorer",
+      "url": "https://preclinicalapps.sciget.org/cohort-explorer/",
+      "description": "Cohort Explorer hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/cohort-explorer",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/cohort-explorer/",
                         "caseSensitive": false
                       }
                     }
@@ -4593,6 +4895,226 @@
       "countries": []
     },
     {
+      "id": "webapp-preclinical-connectome-studio",
+      "name": "Connectome Studio",
+      "url": "https://preclinicalapps.sciget.org/connectome-studio/",
+      "description": "Connectome Studio hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/connectome-studio",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/connectome-studio/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-mask-compare",
+      "name": "Mask Compare",
+      "url": "https://preclinicalapps.sciget.org/mask-compare/",
+      "description": "Mask Compare hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/mask-compare",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/mask-compare/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-t2-mapping",
+      "name": "T2 Mapping",
+      "url": "https://preclinicalapps.sciget.org/t2-mapping/",
+      "description": "T2 Mapping hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/t2-mapping",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/t2-mapping/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-transform-studio",
+      "name": "Transform Studio",
+      "url": "https://preclinicalapps.sciget.org/transform-studio/",
+      "description": "Transform Studio hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/transform-studio",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/transform-studio/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-preclinical-cell-tracker",
       "name": "Cell Tracker",
       "url": "https://preclinicalapps.sciget.org/cell-tracker/",
@@ -4629,61 +5151,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/cell-tracker/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-cohort-explorer",
-      "name": "Cohort Explorer",
-      "url": "https://preclinicalapps.sciget.org/cohort-explorer/",
-      "description": "Cohort Explorer hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/cohort-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/cohort-explorer/",
                         "caseSensitive": false
                       }
                     }
@@ -4758,61 +5225,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-connectome-studio",
-      "name": "Connectome Studio",
-      "url": "https://preclinicalapps.sciget.org/connectome-studio/",
-      "description": "Connectome Studio hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/connectome-studio",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/connectome-studio/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-denoise",
       "name": "Denoise",
       "url": "https://preclinicalapps.sciget.org/denoise/",
@@ -4868,10 +5280,10 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-mask-compare",
-      "name": "Mask Compare",
-      "url": "https://preclinicalapps.sciget.org/mask-compare/",
-      "description": "Mask Compare hosted SCIGET Preclinical webapp.",
+      "id": "webapp-preclinical-histogram",
+      "name": "Histogram",
+      "url": "https://preclinicalapps.sciget.org/histogram/",
+      "description": "Histogram hosted SCIGET Preclinical webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -4893,7 +5305,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/mask-compare",
+                        "value": "/histogram",
                         "caseSensitive": false
                       }
                     }
@@ -4903,7 +5315,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/mask-compare/",
+                        "value": "/histogram/",
                         "caseSensitive": false
                       }
                     }
@@ -5198,10 +5610,10 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-t2-mapping",
-      "name": "T2 Mapping",
-      "url": "https://preclinicalapps.sciget.org/t2-mapping/",
-      "description": "T2 Mapping hosted SCIGET Preclinical webapp.",
+      "id": "webapp-preclinical-table-profile",
+      "name": "Table Profile",
+      "url": "https://preclinicalapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Preclinical webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -5223,7 +5635,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/t2-mapping",
+                        "value": "/table-profile",
                         "caseSensitive": false
                       }
                     }
@@ -5233,7 +5645,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/t2-mapping/",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -5253,10 +5665,10 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-transform-studio",
-      "name": "Transform Studio",
-      "url": "https://preclinicalapps.sciget.org/transform-studio/",
-      "description": "Transform Studio hosted SCIGET Preclinical webapp.",
+      "id": "webapp-dermatology-cohort-explorer",
+      "name": "Cohort Explorer",
+      "url": "https://dermatologyapps.sciget.org/cohort-explorer/",
+      "description": "Cohort Explorer hosted SCIGET Dermatology webapp.",
       "filters": {
         "andGroup": {
           "expressions": [
@@ -5265,7 +5677,7 @@
                 "fieldName": "hostName",
                 "stringFilter": {
                   "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
+                  "value": "dermatologyapps.sciget.org",
                   "caseSensitive": false
                 }
               }
@@ -5278,7 +5690,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "EXACT",
-                        "value": "/transform-studio",
+                        "value": "/cohort-explorer",
                         "caseSensitive": false
                       }
                     }
@@ -5288,7 +5700,7 @@
                       "fieldName": "pagePath",
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
-                        "value": "/transform-studio/",
+                        "value": "/cohort-explorer/",
                         "caseSensitive": false
                       }
                     }
@@ -5373,61 +5785,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-dermatology-cohort-explorer",
-      "name": "Cohort Explorer",
-      "url": "https://dermatologyapps.sciget.org/cohort-explorer/",
-      "description": "Cohort Explorer hosted SCIGET Dermatology webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dermatologyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/cohort-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/cohort-explorer/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-dermatology-dermoscope",
@@ -5540,6 +5897,61 @@
       "countries": []
     },
     {
+      "id": "webapp-dermatology-histogram",
+      "name": "Histogram",
+      "url": "https://dermatologyapps.sciget.org/histogram/",
+      "description": "Histogram hosted SCIGET Dermatology webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dermatologyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/histogram",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/histogram/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-dermatology-photo-followup",
       "name": "Photo Follow-up",
       "url": "https://dermatologyapps.sciget.org/photo-followup/",
@@ -5631,6 +6043,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/skin-chromophore/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dermatology-table-profile",
+      "name": "Table Profile",
+      "url": "https://dermatologyapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Dermatology webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dermatologyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/table-profile",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -6016,6 +6483,116 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/elastix/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dental-cohort-explorer",
+      "name": "Cohort Explorer",
+      "url": "https://dentalapps.sciget.org/cohort-explorer/",
+      "description": "Cohort Explorer hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/cohort-explorer",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/cohort-explorer/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dental-mask-compare",
+      "name": "Mask Compare",
+      "url": "https://dentalapps.sciget.org/mask-compare/",
+      "description": "Mask Compare hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/mask-compare",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/mask-compare/",
                         "caseSensitive": false
                       }
                     }
@@ -6750,61 +7327,6 @@
       "countries": []
     },
     {
-      "id": "webapp-dental-cohort-explorer",
-      "name": "Cohort Explorer",
-      "url": "https://dentalapps.sciget.org/cohort-explorer/",
-      "description": "Cohort Explorer hosted SCIGET Dental webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dentalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/cohort-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/cohort-explorer/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-dental-cvm-staging",
       "name": "CVM Staging",
       "url": "https://dentalapps.sciget.org/cvm-staging/",
@@ -7025,6 +7547,61 @@
       "countries": []
     },
     {
+      "id": "webapp-dental-histogram",
+      "name": "Histogram",
+      "url": "https://dentalapps.sciget.org/histogram/",
+      "description": "Histogram hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/histogram",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/histogram/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-dental-implant-planner",
       "name": "Implant Site Planner",
       "url": "https://dentalapps.sciget.org/implant-planner/",
@@ -7226,61 +7803,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/canal-tracer/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-dental-mask-compare",
-      "name": "Mask Compare",
-      "url": "https://dentalapps.sciget.org/mask-compare/",
-      "description": "Mask Compare hosted SCIGET Dental webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dentalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/mask-compare",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/mask-compare/",
                         "caseSensitive": false
                       }
                     }
@@ -7831,6 +8353,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/soft-profile/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dental-table-profile",
+      "name": "Table Profile",
+      "url": "https://dentalapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/table-profile",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -9115,6 +9692,128 @@
       "countries": []
     },
     {
+      "id": "webapp-datascience-cohort-explorer",
+      "name": "Cohort Explorer",
+      "url": "https://datascienceapps.sciget.org/cohort-explorer/",
+      "description": "Cohort Explorer hosted SCIGET Data Science webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "datascienceapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/cohort-explorer",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/cohort-explorer/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-14",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-datascience-scatter-explorer",
+      "name": "Scatter Explorer",
+      "url": "https://datascienceapps.sciget.org/scatter-explorer/",
+      "description": "Scatter Explorer hosted SCIGET Data Science webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "datascienceapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/scatter-explorer",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/scatter-explorer/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-14",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-datascience-agreement-analysis",
       "name": "Agreement Analysis",
       "url": "https://datascienceapps.sciget.org/agreement-analysis/",
@@ -9371,61 +10070,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/chart-studio/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-datascience-cohort-explorer",
-      "name": "Cohort Explorer",
-      "url": "https://datascienceapps.sciget.org/cohort-explorer/",
-      "description": "Cohort Explorer hosted SCIGET Data Science webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "datascienceapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/cohort-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/cohort-explorer/",
                         "caseSensitive": false
                       }
                     }
@@ -11241,61 +11885,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/roc-explorer/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-datascience-scatter-explorer",
-      "name": "Scatter Explorer",
-      "url": "https://datascienceapps.sciget.org/scatter-explorer/",
-      "description": "Scatter Explorer hosted SCIGET Data Science webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "datascienceapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/scatter-explorer",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/scatter-explorer/",
                         "caseSensitive": false
                       }
                     }
