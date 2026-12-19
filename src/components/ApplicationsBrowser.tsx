@@ -766,7 +766,14 @@ export default function ApplicationsBrowser() {
   if (error) {
     return (
       <div className="ab-status ab-status--error not-content" role="alert">
-        Could not load applications ({error}). <a href={window.location.href}>Try again</a>
+        Could not load applications ({error}).{" "}
+        <button
+          type="button"
+          className="ab-clear-btn"
+          onClick={() => window.location.reload()}
+        >
+          Try again
+        </button>
       </div>
     );
   }

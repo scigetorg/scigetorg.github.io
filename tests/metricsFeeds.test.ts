@@ -85,6 +85,8 @@ test('parseWebappAnalyticsFeed validates, deduplicates, and sorts apps and count
 				{ id: 'dup', path: 'seedseg', title: 'Duplicate', users: 999, pageViews: 999 },
 				{ id: 'bad', path: '../escape', title: 'Bad Path', users: 100, pageViews: 100 },
 				{ id: 'empty', path: 'empty-title', title: '   ', users: 10, pageViews: 10 },
+				{ id: 'ctrl', path: 'ctrl-title', title: 'Bad\nTitle', users: 10, pageViews: 10 },
+				{ id: 'long', path: 'long-title', title: 'x'.repeat(201), users: 10, pageViews: 10 },
 			],
 		},
 		MSK_SOURCE,
@@ -152,6 +154,8 @@ test('nextLinkUrl parses GitHub API pagination and rejects other origins', () =>
 		'https://api.github.com/repos/scigetorg/neurodesk-app/releases?per_page=100&page=2',
 	);
 	assert.equal(nextLinkUrl('<https://evil.example/page=2>; rel="next"'), null);
+	assert.equal(nextLinkUrl('<https://user:pass@api.github.com/page=2>; rel="next"'), null);
+	assert.equal(nextLinkUrl('<https://api.github.com:8443/page=2>; rel="next"'), null);
 	assert.equal(nextLinkUrl('<https://api.github.com/page=1>; rel="prev"'), null);
 	assert.equal(nextLinkUrl(null), null);
 });
@@ -207,10 +211,12 @@ test('summarizeReleases skips drafts, aggregates OS counts, and sorts chronologi
 
 test('loadAppDownloads follows pagination and falls back cleanly on errors', async () => {
 	const seenAuth: Array<string | null> = [];
+	const seenRedirects: Array<RequestRedirect | undefined> = [];
 	const paginatedFetch: typeof fetch = async (input, init) => {
 		const url = String(input);
 		const headers = new Headers(init?.headers);
 		seenAuth.push(headers.get('authorization'));
+		seenRedirects.push(init?.redirect);
 		if (!url.includes('page=2')) {
 			return new Response(
 				JSON.stringify([
@@ -248,6 +254,7 @@ test('loadAppDownloads follows pagination and falls back cleanly on errors', asy
 	assert.deepEqual(ok.totals, { windows: 100, linux: 0, macos: 50, all: 150 });
 	assert.deepEqual(ok.releases.map((r) => r.tag), ['v1.0.0', 'v2.0.0']);
 	assert.deepEqual(seenAuth, ['Bearer test-tok', 'Bearer test-tok']);
+	assert.deepEqual(seenRedirects, ['error', 'error']);
 
 	const failingFetch: typeof fetch = async () => new Response('rate limited', { status: 403 });
 	const fallback = await loadAppDownloads({ fetchImpl: failingFetch, token: '' });

@@ -322,14 +322,19 @@
 
   function renderMapInto(figure, svgText, countries, scope) {
     var doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-    var svg = doc.documentElement;
-    if (!svg || svg.nodeName !== "svg") {
+    var sourceSvg = doc.documentElement;
+    if (!sourceSvg || sourceSvg.nodeName !== "svg") {
       throw new Error("Invalid map SVG");
     }
-    svg.removeAttribute("width");
-    svg.removeAttribute("height");
-    svg.setAttribute("class", "user-metrics__map-svg");
-    svg.setAttribute("aria-hidden", "true");
+
+    var svg = svgEl("svg", {
+      class: "user-metrics__map-svg",
+      "aria-hidden": "true"
+    });
+    var viewBox = sourceSvg.getAttribute("viewBox");
+    if (viewBox) {
+      svg.setAttribute("viewBox", viewBox);
+    }
 
     var byCode = new Map(countries.map(function (entry) {
       return [entry.code.toLowerCase(), entry];
@@ -338,11 +343,26 @@
       return entry.users;
     }));
 
-    svg.querySelectorAll("path[id]").forEach(function (path) {
-      var entry = byCode.get(path.id.toLowerCase());
+    sourceSvg.querySelectorAll("path[id]").forEach(function (sourcePath) {
+      var id = sourcePath.getAttribute("id") || "";
+      var d = sourcePath.getAttribute("d") || "";
+      if (!/^[a-z0-9_-]{1,16}$/i.test(id) || !d) {
+        return;
+      }
+      var path = svgEl("path", { id: id, d: d });
+      var ariaLabel = sourcePath.getAttribute("aria-label");
+      if (ariaLabel) {
+        path.setAttribute("aria-label", ariaLabel);
+      }
+      var nameAttr = sourcePath.getAttribute("name");
+      if (nameAttr) {
+        path.setAttribute("name", nameAttr);
+      }
+      var entry = byCode.get(id.toLowerCase());
       if (entry) {
         path.style.fill = MAP_RAMP[binIndex(entry.users, thresholds)];
       }
+      svg.append(path);
     });
 
     figure.textContent = "";
@@ -425,10 +445,20 @@
 
   var mapCache = new Map();
   function fetchMapSvg(mapUrl) {
-    if (!mapCache.has(mapUrl)) {
+    var resolved;
+    try {
+      resolved = new URL(mapUrl, window.location.origin);
+    } catch (e) {
+      return Promise.reject(new Error("Invalid map URL"));
+    }
+    if (resolved.origin !== window.location.origin) {
+      return Promise.reject(new Error("Map URL must be same-origin"));
+    }
+    var href = resolved.href;
+    if (!mapCache.has(href)) {
       mapCache.set(
-        mapUrl,
-        fetch(mapUrl, { credentials: "same-origin" }).then(function (response) {
+        href,
+        fetch(href, { credentials: "same-origin" }).then(function (response) {
           if (!response.ok) {
             throw new Error("Map request failed: " + response.status);
           }
@@ -436,7 +466,7 @@
         })
       );
     }
-    return mapCache.get(mapUrl);
+    return mapCache.get(href);
   }
 
   function renderMap(countries, mapUrl, scope) {

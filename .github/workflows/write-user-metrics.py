@@ -45,11 +45,31 @@ PRODUCTION_DOMAIN = "sciget.org"
 EXTRA_PRODUCTION_HOSTS = ["scigetorg.github.io"]
 
 
+MAX_TITLE_LENGTH = 200
+CONTROL_CHAR_RE = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def sanitize_title(raw: Any) -> str | None:
+    if not isinstance(raw, str) or CONTROL_CHAR_RE.search(raw):
+        return None
+    normalized = " ".join(raw.split())
+    if not normalized or len(normalized) > MAX_TITLE_LENGTH:
+        return None
+    return normalized
+
+
 def load_webapp_segments() -> list[dict[str, Any]]:
     segments: list[dict[str, Any]] = []
     for catalog_info in WEBAPP_CATALOGS:
-        response = requests.get(catalog_info["url"], timeout=60)
-        response.raise_for_status()
+        response = requests.get(
+            catalog_info["url"],
+            timeout=60,
+            allow_redirects=False,
+        )
+        if response.status_code != 200:
+            raise ValueError(
+                f"Webapp catalog {catalog_info['url']} returned HTTP {response.status_code}"
+            )
         catalog = response.json()
         apps = catalog.get("apps") if isinstance(catalog, dict) else None
         if not isinstance(apps, list) or not apps:
@@ -63,19 +83,20 @@ def load_webapp_segments() -> list[dict[str, Any]]:
         for app in apps:
             if not isinstance(app, dict):
                 raise ValueError(f"Webapp catalog {catalog_info['url']} entries must be objects")
-            path, title = app.get("path"), app.get("title")
+            path, raw_title = app.get("path"), app.get("title")
             if not isinstance(path, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path):
                 raise ValueError(f"Invalid webapp path in {catalog_id}: {path!r}")
-            if not isinstance(title, str) or not title.strip():
-                raise ValueError(f"Missing webapp title for {catalog_id}/{path}")
+            title = sanitize_title(raw_title)
+            if not title:
+                raise ValueError(f"Invalid or missing webapp title for {catalog_id}/{path}")
             if path in paths:
                 raise ValueError(f"Duplicate webapp path in {catalog_id}: {path}")
             paths.add(path)
             segments.append({
                 "id": f"webapp-{catalog_id}-{path}",
-                "name": title.strip(),
+                "name": title,
                 "url": f"https://{host}/{path}/",
-                "description": f"{title.strip()} hosted SCIGET {catalog_info['label']} webapp.",
+                "description": f"{title} hosted SCIGET {catalog_info['label']} webapp.",
                 "webappHost": host,
                 "webappPath": f"/{path}",
             })
@@ -206,10 +227,11 @@ def run_report(
             **body,
         },
         timeout=60,
+        allow_redirects=False,
     )
     if response.status_code != 200:
         raise RuntimeError(
-            f"GA4 Data API returned HTTP {response.status_code}: {response.text[:500]}"
+            f"GA4 Data API returned HTTP {response.status_code}"
         )
     return response.json().get("rows") or []
 
@@ -494,6 +516,10 @@ def main() -> int:
         write_json(args.output, empty_metrics(generated_at, args.period_days, unavailable=True))
         return 0
 
+    if not re.fullmatch(r"[0-9]+", property_id):
+        print(f"{GA4_PROPERTY_ID_ENV} must contain only ASCII digits", file=sys.stderr)
+        return 1
+
     try:
         service_account_info = json.loads(key_json)
     except json.JSONDecodeError as error:
@@ -519,7 +545,7 @@ def main() -> int:
         )
     )
     print(
-        f"GA4 property {property_id}: {len(aggregate['months'])} months, "
+        f"GA4 metrics export: {len(aggregate['months'])} months, "
         f"{aggregate['totalUsers']} users total, {len(aggregate['countries'])} countries"
     )
 

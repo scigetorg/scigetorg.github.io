@@ -15,6 +15,15 @@ export const FETCH_TIMEOUT_MS = 15_000;
 export const WEBAPP_HUB = 'https://webapps.sciget.org/';
 const APP_PATH_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_2_PATTERN = /^[A-Z]{2}$/;
+const MAX_TITLE_LENGTH = 200;
+const CONTROL_CHAR_PATTERN = /[\x00-\x1f\x7f]/;
+
+function sanitizeTitle(raw: unknown): string {
+	if (typeof raw !== 'string' || CONTROL_CHAR_PATTERN.test(raw)) return '';
+	const normalized = raw.trim().replace(/\s+/g, ' ');
+	if (!normalized || normalized.length > MAX_TITLE_LENGTH) return '';
+	return normalized;
+}
 
 export interface WebappCatalogSource {
 	id: string;
@@ -183,7 +192,7 @@ export function parseWebappAnalyticsFeed(
 	for (const item of rawApps) {
 		if (!isRecord(item)) continue;
 		const path = typeof item.path === 'string' ? item.path.trim() : '';
-		const title = typeof item.title === 'string' ? item.title.trim() : '';
+		const title = sanitizeTitle(item.title);
 		const id = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : path;
 		if (!APP_PATH_PATTERN.test(path) || !title || seenPaths.has(path)) {
 			continue;
@@ -327,7 +336,11 @@ export function nextLinkUrl(linkHeader: string | null): string | null {
 			const candidate = target.slice(1, -1);
 			try {
 				const parsed = new URL(candidate);
-				if (parsed.protocol === 'https:' && parsed.hostname === 'api.github.com') {
+				if (
+					parsed.origin === 'https://api.github.com' &&
+					!parsed.username &&
+					!parsed.password
+				) {
 					return parsed.href;
 				}
 			} catch {
@@ -406,7 +419,7 @@ export async function loadAppDownloads(options: {
 			const { data, headers: responseHeaders } = await fetchJsonWithTimeout(
 				nextUrl,
 				fetchImpl,
-				{ headers },
+				{ headers, redirect: 'error' },
 				timeoutMs,
 			);
 			if (!Array.isArray(data)) {

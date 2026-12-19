@@ -36,7 +36,7 @@ Double-click the downloaded `.dmg` file and drag ScigetApp into your Application
 - [Windows Installer](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Windows.exe)
 
 **Install:**
-Double-click the downloaded `.exe` file. Windows will show an "Unknown publisher" warning because the installer is not code-signed. This is expected: the installer is an official release from the [scigetapp GitHub repository](https://github.com/scigetorg/scigetapp). Click "Yes" to proceed, then accept the licence agreement and click "Finish".
+Double-click the downloaded `.exe` file. Windows may show an "Unknown publisher" warning because the installer is not yet code-signed. Download the installer only from the official [`scigetorg/neurodesk-app` releases](https://github.com/scigetorg/neurodesk-app/releases) and compare its SHA-256 digest (`Get-FileHash ScigetApp-Setup-Windows.exe -Algorithm SHA256` in PowerShell) against the digest listed on the release page before proceeding. Then accept the licence agreement and click "Finish".
 
 </TabItem>
 <TabItem label="Linux">
@@ -45,11 +45,11 @@ Double-click the downloaded `.exe` file. Windows will show an "Unknown publisher
 
 | Distribution | x64 | arm64 |
 | --- | --- | --- |
-| Debian / Ubuntu | [.deb (x64)](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Debian-x64.deb) | [.deb (arm64)](https://github.com/scigetorg/neurodesk-app/releases/download/latest/ScigetApp-Setup-Debian-arm64.deb) |
+| Debian / Ubuntu | [.deb (x64)](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Debian-x64.deb) | [.deb (arm64)](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Debian-arm64.deb) |
 | Fedora / RHEL / SUSE | [.rpm (x64)](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Fedora-x64.rpm) | [.rpm (arm64)](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Fedora-arm64.rpm) |
 
-**Install:**
-Replace `<arch>` in the following commands with the architecture of the file you downloaded (x64 or arm64).
+**Verify and install:**
+Compare `sha256sum <downloaded-file>` with the SHA-256 digest published on the [`scigetorg/neurodesk-app` release page](https://github.com/scigetorg/neurodesk-app/releases/latest), then replace `<arch>` in the following commands with the architecture of the file you downloaded (`x64` or `arm64`):
 
 ```bash
 # Debian / Ubuntu
@@ -162,7 +162,11 @@ Click the **scidesktop** icon to open the full Linux desktop. Choose **Desktop R
 
 Click "Launch Remote" to connect to a server running elsewhere.
 
-Select a server from the list, or enter the URL of the application server. If the server requires a token for authentication, include it as a query parameter of the URL (`/lab?token=<token-value>`). Press <kbd>Enter</kbd> to connect.
+Select a server from the list, or enter the HTTPS URL of the application server. If the server requires a token for authentication, include it as a query parameter of the URL (`/lab?token=<token-value>`). Press <kbd>Enter</kbd> to connect.
+
+:::caution[Protect authentication tokens]
+Always connect over `https://` and treat token-bearing URLs like passwords. Avoid sharing them in messages, screenshots, or logs, and use **Clear History** in Privacy settings if you are on a shared machine.
+:::
 
 Use your GitHub credentials to log in, then click **Start** to launch Scidesktop.
 
@@ -183,14 +187,12 @@ In Settings, select "Additional Directory" in the sidebar, click "Change" to cho
 ![Additional Directory settings interface](/docs/getting-started/scigetapp/additional_dir.png)
 
 :::danger[macOS with Podman]
-To mount an external drive, run these commands once:
+**Warning:** `podman machine reset -f` permanently deletes all existing Podman machines, containers, and their data. Back up any important data stored inside Podman containers before running this command. Running with `--rootful` and mounting broad paths exposes those directories to containers—prefer mounting only the specific data directory you need (for example `-v /Volumes/MyDrive:/Volumes/MyDrive -v "$HOME/sciget-data:$HOME/sciget-data"`):
 
 ```bash
 podman machine reset -f
-podman machine init --rootful --now -v /Volumes:/Volumes -v $HOME:$HOME podman-machine-default
+podman machine init --rootful --now -v /Volumes/<drive>:/Volumes/<drive> -v "$HOME/<data-dir>:$HOME/<data-dir>" podman-machine-default
 ```
-
-**Warning:** `podman machine reset -f` will delete all existing Podman machines, containers, and their data. Back up any important data stored inside Podman containers before running this command.
 
 Then set the path in the Sciget App settings.
 :::
@@ -209,22 +211,28 @@ You can delete stored session data manually at any time using the **Clear Histor
 
 ### `/var/run/docker.sock: connect: permission denied`
 
-This means Docker is not correctly set up yet. Run:
+This means your account is not yet in the `docker` group. Add yourself to the group, then log out and back in (or reboot):
 
 ```bash
-sudo groupadd docker
-sudo usermod -aG docker $USER
-newgrp docker
-
-sudo chown root:docker /var/run/docker.sock
-sudo chmod 666 /var/run/docker.sock
+sudo groupadd -f docker
+sudo usermod -aG docker "$USER"
 ```
+
+After logging back in, verify Docker works without `sudo`:
+
+```bash
+docker run hello-world
+```
+
+:::caution[Docker group privileges]
+Membership in the `docker` group grants root-equivalent privileges on the host—never change `/var/run/docker.sock` to world-writable permissions (such as `chmod 666`). If you do not want root-equivalent container access, consider [rootless Docker](https://docs.docker.com/engine/security/rootless/), rootless Podman, or the built-in TinyRange engine.
+:::
 
 ### `FATAL:setuid_sandbox_host.cc(158)`
 
-If you see the error `FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly...`, this is caused by a recent change in Ubuntu 24.04.
+If you see the error `FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly...`, this is caused by Ubuntu 24.04 restricting unprivileged user namespaces for Electron apps.
 
-A temporary workaround: create the file `/etc/apparmor.d/scigetapp` with this content:
+Only on affected Ubuntu 24.04 systems, a temporary workaround is to create `/etc/apparmor.d/scigetapp` with the profile below (note that `flags=(unconfined)` disables AppArmor confinement for `/opt/ScigetApp/scigetapp`, so remove the file with `sudo rm /etc/apparmor.d/scigetapp && sudo systemctl reload apparmor` once an updated package provides a native profile):
 
 ```text
 # This profile allows everything and only exists to give the

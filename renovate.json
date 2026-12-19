@@ -3,10 +3,12 @@
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
-    ":semanticCommitsDisabled"
+    ":semanticCommitsDisabled",
+    "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Australia/Brisbane",
   "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "5 days",
   "prConcurrentLimit": 3,
   "commitMessageAction": "Update",
   "labels": ["dependencies"],
@@ -20,8 +22,7 @@
     {
       "description": "Astro core and its integrations move in lockstep - one PR, never split.",
       "matchPackageNames": ["astro", "@astrojs/**"],
-      "groupName": "astro",
-      "minimumReleaseAge": "5 days"
+      "groupName": "astro"
     },
     {
       "description": "React and its types together.",
@@ -47,10 +48,10 @@
       "enabled": false
     },
     {
-      "description": "Keep GitHub Actions current, grouped.",
+      "description": "Keep GitHub Actions current and digest-pinned, reviewed by hand.",
       "matchManagers": ["github-actions"],
       "groupName": "github actions",
-      "automerge": true
+      "automerge": false
     }
   ],
 

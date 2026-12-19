@@ -463,7 +463,11 @@
       if (target.startsWith("<") && target.endsWith(">")) {
         try {
           var parsed = new URL(target.slice(1, -1));
-          if (parsed.protocol === "https:" && parsed.hostname === "api.github.com") {
+          if (
+            parsed.origin === "https://api.github.com" &&
+            !parsed.username &&
+            !parsed.password
+          ) {
             return parsed.href;
           }
         } catch (e) {
