@@ -252,6 +252,40 @@ class ScigetWebappMetricsTests(unittest.TestCase):
         _, kwargs = post.call_args
         self.assertIs(kwargs.get("allow_redirects"), False)
 
+    def test_catalog_rejects_oversized_response_and_too_many_apps(self) -> None:
+        with (
+            mock.patch.object(write_user_metrics, "WEBAPP_CATALOGS", self.SINGLE_CATALOG),
+            mock.patch.object(write_user_metrics.requests, "get") as get,
+        ):
+            get.return_value.status_code = 200
+            get.return_value.headers = {"Content-Length": str(6 * 1024 * 1024)}
+            with self.assertRaises(ValueError):
+                write_user_metrics.load_webapp_segments()
+
+        too_many = {"apps": [{"path": f"app-{i}", "title": f"App {i}"} for i in range(501)]}
+        with self.assertRaises(ValueError):
+            self.load_catalog(too_many)
+
+    def test_main_accepts_adc_credentials_without_json_key(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "metrics.json"
+            args = SimpleNamespace(property_id="123", output=str(output), period_days=30, allow_missing_token=False)
+            with (
+                mock.patch.dict(
+                    os.environ,
+                    {
+                        write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "",
+                        write_user_metrics.GOOGLE_APPLICATION_CREDENTIALS_ENV: "/tmp/oidc-creds.json",
+                    },
+                ),
+                mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+                mock.patch.object(write_user_metrics, "get_access_token", return_value="token") as get_token,
+                mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
+                mock.patch.object(write_user_metrics, "run_report", return_value=[]),
+            ):
+                self.assertEqual(write_user_metrics.main(), 0)
+        get_token.assert_called_once_with(None)
+
     def test_placeholder_does_not_fetch_catalog(self) -> None:
         args = SimpleNamespace(property_id="", output="unused", period_days=30, allow_missing_token=True)
         with (

@@ -17,10 +17,13 @@ import requests
 
 GA4_PROPERTY_ID_ENV = "GA4_PROPERTY_ID"
 GA4_SERVICE_ACCOUNT_KEY_ENV = "GA4_SERVICE_ACCOUNT_KEY"
+GOOGLE_APPLICATION_CREDENTIALS_ENV = "GOOGLE_APPLICATION_CREDENTIALS"
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
 # Earliest date the GA4 Data API accepts; months without data return no rows.
 EARLIEST_START_DATE = "2015-08-14"
 DEFAULT_PERIOD_DAYS = 30
+MAX_RESPONSE_BYTES = 5 * 1024 * 1024
+MAX_APPS_PER_CATALOG = 500
 
 GA4_SEGMENTS: list[dict[str, Any]] = [
     {
@@ -58,6 +61,21 @@ def sanitize_title(raw: Any) -> str | None:
     return normalized
 
 
+def read_bounded_json(response: Any, max_bytes: int, label: str) -> Any:
+    headers = getattr(response, "headers", None)
+    if headers is not None and hasattr(headers, "get"):
+        content_length = headers.get("Content-Length")
+        if isinstance(content_length, str) and content_length.strip().isdigit():
+            if int(content_length.strip()) > max_bytes:
+                raise ValueError(f"{label} exceeds maximum allowed size ({max_bytes} bytes)")
+    raw_content = getattr(response, "content", None)
+    if isinstance(raw_content, (bytes, bytearray)):
+        if len(raw_content) > max_bytes:
+            raise ValueError(f"{label} exceeds maximum allowed size ({max_bytes} bytes)")
+        return json.loads(raw_content.decode("utf-8"))
+    return response.json()
+
+
 def load_webapp_segments() -> list[dict[str, Any]]:
     segments: list[dict[str, Any]] = []
     for catalog_info in WEBAPP_CATALOGS:
@@ -70,11 +88,17 @@ def load_webapp_segments() -> list[dict[str, Any]]:
             raise ValueError(
                 f"Webapp catalog {catalog_info['url']} returned HTTP {response.status_code}"
             )
-        catalog = response.json()
+        catalog = read_bounded_json(
+            response, MAX_RESPONSE_BYTES, f"Webapp catalog {catalog_info['url']}"
+        )
         apps = catalog.get("apps") if isinstance(catalog, dict) else None
         if not isinstance(apps, list) or not apps:
             raise ValueError(
                 f"Webapp catalog {catalog_info['url']} must contain a nonempty apps list"
+            )
+        if len(apps) > MAX_APPS_PER_CATALOG:
+            raise ValueError(
+                f"Webapp catalog {catalog_info['url']} exceeds maximum app count ({MAX_APPS_PER_CATALOG})"
             )
 
         paths: set[str] = set()
@@ -196,14 +220,18 @@ def write_json(path: str, data: dict[str, Any]) -> None:
     print(f"Wrote {output_path}")
 
 
-def get_access_token(service_account_info: dict[str, Any]) -> str:
+def get_access_token(service_account_info: dict[str, Any] | None = None) -> str:
     # Imported lazily so placeholder mode works without google-auth installed.
+    import google.auth
     from google.oauth2 import service_account
     import google.auth.transport.requests
 
-    credentials = service_account.Credentials.from_service_account_info(
-        service_account_info, scopes=[ANALYTICS_SCOPE]
-    )
+    if service_account_info is not None:
+        credentials = service_account.Credentials.from_service_account_info(
+            service_account_info, scopes=[ANALYTICS_SCOPE]
+        )
+    else:
+        credentials, _ = google.auth.default(scopes=[ANALYTICS_SCOPE])
     credentials.refresh(google.auth.transport.requests.Request())
     return credentials.token
 
@@ -233,7 +261,8 @@ def run_report(
         raise RuntimeError(
             f"GA4 Data API returned HTTP {response.status_code}"
         )
-    return response.json().get("rows") or []
+    payload = read_bounded_json(response, MAX_RESPONSE_BYTES, "GA4 Data API response")
+    return payload.get("rows") or []
 
 
 def string_filter(field_name: str, value: str, match_type: str = "EXACT") -> dict[str, Any]:
@@ -505,10 +534,15 @@ def main() -> int:
     generated_at = isoformat_z(utc_now())
 
     key_json = os.environ.get(GA4_SERVICE_ACCOUNT_KEY_ENV, "").strip()
+    adc_path = os.environ.get(GOOGLE_APPLICATION_CREDENTIALS_ENV, "").strip()
     property_id = args.property_id.strip()
 
-    if not key_json or not property_id:
-        missing = GA4_SERVICE_ACCOUNT_KEY_ENV if not key_json else GA4_PROPERTY_ID_ENV
+    if (not key_json and not adc_path) or not property_id:
+        missing = (
+            GA4_SERVICE_ACCOUNT_KEY_ENV
+            if not key_json and not adc_path
+            else GA4_PROPERTY_ID_ENV
+        )
         if not args.allow_missing_token:
             print(f"{missing} is not set", file=sys.stderr)
             return 1
@@ -520,11 +554,13 @@ def main() -> int:
         print(f"{GA4_PROPERTY_ID_ENV} must contain only ASCII digits", file=sys.stderr)
         return 1
 
-    try:
-        service_account_info = json.loads(key_json)
-    except json.JSONDecodeError as error:
-        print(f"{GA4_SERVICE_ACCOUNT_KEY_ENV} is not valid JSON: {error}", file=sys.stderr)
-        return 1
+    service_account_info: dict[str, Any] | None = None
+    if key_json:
+        try:
+            service_account_info = json.loads(key_json)
+        except json.JSONDecodeError as error:
+            print(f"{GA4_SERVICE_ACCOUNT_KEY_ENV} is not valid JSON: {error}", file=sys.stderr)
+            return 1
 
     try:
         segment_configs = [*GA4_SEGMENTS, *load_webapp_segments()]

@@ -12,6 +12,9 @@ import { querySelector, querySelectorAll } from 'ultrahtml/selector';
 import bundledCatalogs from '../config/webapp-catalogs.json' with { type: 'json' };
 
 export const FETCH_TIMEOUT_MS = 15_000;
+export const MAX_RESPONSE_BYTES = 5 * 1024 * 1024;
+export const MAX_APPS_PER_CATALOG = 500;
+export const MAX_COUNTRIES = 300;
 export const WEBAPP_HUB = 'https://webapps.sciget.org/';
 const APP_PATH_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_2_PATTERN = /^[A-Z]{2}$/;
@@ -45,6 +48,38 @@ function catalogSource({ id, label, host }: Pick<WebappCatalogSource, 'id' | 'la
 
 export const WEBAPP_CATALOG_SOURCES: readonly WebappCatalogSource[] = bundledCatalogs.map(catalogSource);
 
+async function readBoundedText(
+	response: Response,
+	maxBytes: number,
+	url: string,
+): Promise<string> {
+	const headerLen = response.headers.get('content-length');
+	if (headerLen && /^\d+$/.test(headerLen.trim()) && Number(headerLen) > maxBytes) {
+		throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+	}
+	if (!response.body) {
+		const text = await response.text();
+		if (Buffer.byteLength(text, 'utf8') > maxBytes) {
+			throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+		}
+		return text;
+	}
+	const reader = response.body.getReader();
+	const chunks: Uint8Array[] = [];
+	let totalBytes = 0;
+	while (true) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		totalBytes += value.byteLength;
+		if (totalBytes > maxBytes) {
+			await reader.cancel();
+			throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+		}
+		chunks.push(value);
+	}
+	return Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength))).toString('utf8');
+}
+
 // The hub publishes one data-catalog-id link per field. Keep the curated cards
 // if it is unreachable or incomplete, and include new fields before artwork arrives.
 async function discoverCatalogs(fetchImpl: typeof fetch, timeoutMs: number) {
@@ -52,7 +87,7 @@ async function discoverCatalogs(fetchImpl: typeof fetch, timeoutMs: number) {
 	try {
 		const response = await fetchImpl(WEBAPP_HUB, { signal: AbortSignal.timeout(timeoutMs), redirect: 'error' });
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
-		const document = parse(await response.text());
+		const document = parse(await readBoundedText(response, MAX_RESPONSE_BYTES, WEBAPP_HUB));
 		for (const link of querySelectorAll(document, 'a[data-catalog-id]')) {
 			if (link.type !== ELEMENT_NODE) continue;
 			const id = link.attributes['data-catalog-id'];
@@ -155,6 +190,7 @@ function parseCountries(raw: unknown): CountryCount[] {
 	if (!Array.isArray(raw)) return [];
 	const results: CountryCount[] = [];
 	for (const item of raw) {
+		if (results.length >= MAX_COUNTRIES) break;
 		if (!isRecord(item)) continue;
 		const code = typeof item.code === 'string' ? item.code.trim().toUpperCase() : '';
 		const name = typeof item.name === 'string' ? item.name.trim() : '';
@@ -187,6 +223,11 @@ export function parseWebappAnalyticsFeed(
 	};
 
 	const rawApps = Array.isArray(raw.apps) ? raw.apps : [];
+	if (rawApps.length > MAX_APPS_PER_CATALOG) {
+		throw new Error(
+			`analytics.json (${source.analyticsUrl}) exceeds maximum app count (${MAX_APPS_PER_CATALOG})`,
+		);
+	}
 	const seenPaths = new Set<string>();
 	const apps: WebappAnalyticsEntry[] = [];
 	for (const item of rawApps) {
@@ -264,7 +305,8 @@ async function fetchJsonWithTimeout(
 		if (!response.ok) {
 			throw new Error(`HTTP ${response.status} from ${url}`);
 		}
-		return { data: await response.json(), headers: response.headers };
+		const text = await readBoundedText(response, MAX_RESPONSE_BYTES, url);
+		return { data: JSON.parse(text), headers: response.headers };
 	} finally {
 		clearTimeout(timer);
 	}

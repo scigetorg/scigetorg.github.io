@@ -51,4 +51,4 @@ The site deploys to **Cloudflare Pages** from `main`. Build settings:
 - Framework preset: **Astro**
 - Build command: `pnpm build`
 - Build output directory: `dist`
-- `NODE_VERSION=22`
+- `NODE_VERSION=24` (matches `.github/workflows/build.yml`)

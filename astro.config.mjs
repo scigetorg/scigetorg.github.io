@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
+import { cspIntegration } from './src/lib/csp';
 
 const SITE = 'https://sciget.org';
 
@@ -58,9 +59,18 @@ export default defineConfig({
 				{
 					tag: 'script',
 					content: `
-						if (['sciget.org', 'www.sciget.org'].includes(window.location.hostname)) {
+						if (
+							['sciget.org', 'www.sciget.org'].includes(window.location.hostname) &&
+							!window.location.pathname.startsWith('/sponsor')
+						) {
 							window.dataLayer = window.dataLayer || [];
 							window.gtag = function(){window.dataLayer.push(arguments);};
+
+							window.gtag('consent', 'default', {
+								ad_storage: 'denied',
+								ad_user_data: 'denied',
+								ad_personalization: 'denied',
+							});
 
 							const googleTag = document.createElement('script');
 							googleTag.async = true;
@@ -68,7 +78,10 @@ export default defineConfig({
 							document.head.appendChild(googleTag);
 
 							window.gtag('js', new Date());
-							window.gtag('config', 'G-4Z9774J59Y');
+							window.gtag('config', 'G-4Z9774J59Y', {
+								allow_google_signals: false,
+								allow_ad_personalization_signals: false,
+							});
 						}
 					`,
 				},
@@ -126,5 +139,6 @@ export default defineConfig({
 		}),
 		react(),
 		mdx(),
+		cspIntegration(),
 	],
 });
