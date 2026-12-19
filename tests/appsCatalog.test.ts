@@ -1056,3 +1056,22 @@ test('fetchCatalog isolates invalid container URL on a hybrid domain, keeps EESS
 	assert.equal(down.eessiUnavailable, true);
 	assert.equal(errors.length, 2);
 });
+
+test('fetchCatalog rejects oversized responses via Content-Length without retrying', async () => {
+	let calls = 0;
+	await assert.rejects(
+		() =>
+			fetchCatalog({
+				retries: 2,
+				fetchImpl: async () => {
+					calls += 1;
+					return new Response('{}', {
+						status: 200,
+						headers: { 'content-length': String(11 * 1024 * 1024) },
+					});
+				},
+			}),
+		/exceeds maximum allowed size/,
+	);
+	assert.equal(calls, 1);
+});

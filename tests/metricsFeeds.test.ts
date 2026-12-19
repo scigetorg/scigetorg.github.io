@@ -261,3 +261,23 @@ test('loadAppDownloads follows pagination and falls back cleanly on errors', asy
 	assert.equal(fallback.unavailable, true);
 	assert.deepEqual(fallback.releases, []);
 });
+
+test('parseWebappAnalyticsFeed and loadWebappMetrics enforce size and entry bounds', async () => {
+	const tooManyApps = Array.from({ length: 501 }, (_, i) => ({
+		path: `app-${i}`,
+		title: `App ${i}`,
+		users: 1,
+	}));
+	assert.throws(
+		() => parseWebappAnalyticsFeed({ apps: tooManyApps }, MSK_SOURCE),
+		/exceeds maximum app count/,
+	);
+
+	const oversizedFetch: typeof fetch = async () =>
+		new Response('{}', {
+			status: 200,
+			headers: { 'content-length': String(6 * 1024 * 1024) },
+		});
+	const payload = await loadWebappMetrics([MSK_SOURCE], oversizedFetch);
+	assert.equal(payload.catalogs[0].unavailable, true);
+});

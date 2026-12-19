@@ -11,6 +11,9 @@ export const ALLOWED_CATALOG_ORIGINS: readonly string[] = [
 ];
 
 export const FETCH_TIMEOUT_MS = 15_000;
+export const MAX_FEED_BYTES = 10 * 1024 * 1024;
+export const MAX_DOMAINS = 64;
+export const MAX_TOOLS_PER_FEED = 5_000;
 const MAX_REDIRECTS = 3;
 const RETRY_DELAY_MS = 500;
 const DOI_PATH_PATTERN = /^10\.\d{4,9}\/[^\s<>"]+$/;
@@ -654,8 +657,14 @@ export function parseAppsFeed(data: unknown, sourceUrl?: string): AppsFeed {
 	if (!isRecord(data)) {
 		throw new Error(`apps.json${source} must be an object of tools`);
 	}
+	const entries = Object.entries(data);
+	if (entries.length > MAX_TOOLS_PER_FEED) {
+		throw new Error(
+			`apps.json${source} exceeds maximum tool count (${MAX_TOOLS_PER_FEED})`,
+		);
+	}
 	const parsed: AppsFeed = {};
-	for (const [tool, entry] of Object.entries(data)) {
+	for (const [tool, entry] of entries) {
 		if (
 			!isRecord(entry) ||
 			!isRecord(entry.apps) ||
@@ -746,8 +755,14 @@ export function parseEessiFeed(
 	const declaredStacks = new Set(data.stacks);
 	const domainAllowedStacks =
 		allowedStacks && allowedStacks.length > 0 ? new Set(allowedStacks) : null;
+	const toolEntries = Object.entries(data.tools);
+	if (toolEntries.length > MAX_TOOLS_PER_FEED) {
+		throw new Error(
+			`eessi.json${source} exceeds maximum tool count (${MAX_TOOLS_PER_FEED})`,
+		);
+	}
 	const entries: EessiAppEntry[] = [];
-	for (const [id, rawTool] of Object.entries(data.tools)) {
+	for (const [id, rawTool] of toolEntries) {
 		if (
 			!isRecord(rawTool) ||
 			typeof rawTool.package !== 'string' ||
@@ -935,6 +950,38 @@ function isRetryableStatus(status: number): boolean {
 	return status === 408 || status === 429 || status >= 500;
 }
 
+async function readBoundedText(
+	response: Response,
+	maxBytes: number,
+	url: string,
+): Promise<string> {
+	const headerLen = response.headers.get('content-length');
+	if (headerLen && /^\d+$/.test(headerLen.trim()) && Number(headerLen) > maxBytes) {
+		throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+	}
+	if (!response.body) {
+		const text = await response.text();
+		if (Buffer.byteLength(text, 'utf8') > maxBytes) {
+			throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+		}
+		return text;
+	}
+	const reader = response.body.getReader();
+	const chunks: Uint8Array[] = [];
+	let totalBytes = 0;
+	while (true) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		totalBytes += value.byteLength;
+		if (totalBytes > maxBytes) {
+			await reader.cancel();
+			throw new Error(`Response from ${url} exceeds maximum allowed size (${maxBytes} bytes)`);
+		}
+		chunks.push(value);
+	}
+	return Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength))).toString('utf8');
+}
+
 async function fetchAllowedJson(
 	rawUrl: string,
 	{
@@ -990,10 +1037,14 @@ async function fetchAllowedJson(
 					throw err;
 				}
 				try {
-					return await response.json();
+					const rawText = await readBoundedText(response, MAX_FEED_BYTES, currentUrl);
+					return JSON.parse(rawText);
 				} catch (error) {
 					const message =
 						error instanceof Error ? error.message : String(error);
+					if (message.includes('exceeds maximum allowed size')) {
+						throw new Error(message);
+					}
 					throw new Error(
 						`Invalid JSON from ${currentUrl}: ${message}`,
 					);
@@ -1007,6 +1058,7 @@ async function fetchAllowedJson(
 				err.message.includes('not in allowed catalog origins') ||
 				err.message.includes('must use https') ||
 				err.message.includes('Too many redirects') ||
+				err.message.includes('exceeds maximum allowed size') ||
 				/HTTP 4(?!08|29)\d\d/.test(err.message)
 			) {
 				throw err;
@@ -1048,6 +1100,9 @@ export async function fetchCatalog(
 	const rawDomains = Object.entries(domainsData.domains);
 	if (!rawDomains.length) {
 		throw new Error(`domains.json (${domainsUrl}) lists no domains`);
+	}
+	if (rawDomains.length > MAX_DOMAINS) {
+		throw new Error(`domains.json (${domainsUrl}) exceeds maximum domain count (${MAX_DOMAINS})`);
 	}
 
 	const failures: string[] = [];
