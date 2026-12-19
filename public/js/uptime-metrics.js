@@ -35,20 +35,36 @@
     }, 0) / values.length;
   }
 
+  var ALLOWED_STATUS_CLASSES = {
+    success: true,
+    warning: true,
+    danger: true,
+    error: true,
+    muted: true,
+    unknown: true
+  };
+
+  function normalizeStatusClass(statusClass) {
+    return typeof statusClass === "string" && ALLOWED_STATUS_CLASSES[statusClass]
+      ? statusClass
+      : "unknown";
+  }
+
   function statusText(statusClass) {
-    if (statusClass === "success") {
+    var normalized = normalizeStatusClass(statusClass);
+    if (normalized === "success") {
       return "Operational";
     }
-    if (statusClass === "warning") {
+    if (normalized === "warning") {
       return "Degraded";
     }
-    if (statusClass === "danger" || statusClass === "error") {
+    if (normalized === "danger" || normalized === "error") {
       return "Down";
     }
-    if (statusClass === "muted") {
+    if (normalized === "muted") {
       return "Paused";
     }
-    return statusClass || "Unknown";
+    return "Unknown";
   }
 
   function statusRank(monitor) {
@@ -158,9 +174,10 @@
       addCell(row, monitor.type || "");
 
       var statusCell = document.createElement("td");
+      var normalizedStatus = normalizeStatusClass(monitor.statusClass);
       var badge = document.createElement("span");
-      badge.className = "uptime-metrics__badge uptime-metrics__badge--" + (monitor.statusClass || "unknown");
-      badge.textContent = statusText(monitor.statusClass);
+      badge.className = "uptime-metrics__badge uptime-metrics__badge--" + normalizedStatus;
+      badge.textContent = statusText(normalizedStatus);
       statusCell.append(badge);
       row.append(statusCell);
 

@@ -1,0 +1,5 @@
+Contact: https://github.com/scigetorg/scigetorg.github.io/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://sciget.org/.well-known/security.txt
+Policy: https://github.com/scigetorg/scigetorg.github.io/blob/main/SECURITY.md
+Preferred-Languages: en

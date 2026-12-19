@@ -145,14 +145,19 @@ class ScigetWebappMetricsTests(unittest.TestCase):
         }
     ]
 
-    def load_catalog(self, catalog=CATALOG):
+    def load_catalog(self, catalog=CATALOG, status_code=200):
         with (
             mock.patch.object(write_user_metrics, "WEBAPP_CATALOGS", self.SINGLE_CATALOG),
             mock.patch.object(write_user_metrics.requests, "get") as get,
         ):
+            get.return_value.status_code = status_code
             get.return_value.json.return_value = catalog
             segments = write_user_metrics.load_webapp_segments()
-        get.assert_called_once_with("https://mskapps.sciget.org/analytics.json", timeout=60)
+        get.assert_called_once_with(
+            "https://mskapps.sciget.org/analytics.json",
+            timeout=60,
+            allow_redirects=False,
+        )
         return segments
 
     def test_shared_catalogs_exclude_external_neurodesk_property(self) -> None:
@@ -215,10 +220,37 @@ class ScigetWebappMetricsTests(unittest.TestCase):
             {"apps": [{"title": "Tool", "path": "../tool"}]},
             {"apps": [{"title": "Tool", "path": "/tool"}]},
             {"apps": [{"title": "", "path": "tool"}]},
+            {"apps": [{"title": "Bad\nTitle", "path": "tool"}]},
+            {"apps": [{"title": "x" * 201, "path": "tool"}]},
             {"apps": [CATALOG["apps"][0], CATALOG["apps"][0]]},
         ]:
             with self.subTest(catalog=catalog), self.assertRaises(ValueError):
                 self.load_catalog(catalog)
+
+    def test_catalog_redirects_are_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            self.load_catalog(CATALOG, status_code=302)
+
+    def test_non_numeric_property_id_is_rejected(self) -> None:
+        args = SimpleNamespace(property_id="123/../../evil", output="unused", period_days=30, allow_missing_token=False)
+        with (
+            mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
+            mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+            mock.patch.object(write_user_metrics, "get_access_token") as get_token,
+        ):
+            self.assertEqual(write_user_metrics.main(), 1)
+        get_token.assert_not_called()
+
+    def test_run_report_rejects_redirects_and_redacts_error_body(self) -> None:
+        with mock.patch.object(write_user_metrics.requests, "post") as post:
+            post.return_value.status_code = 403
+            post.return_value.text = "sensitive-internal-error-body"
+            with self.assertRaises(RuntimeError) as ctx:
+                write_user_metrics.run_report("secret-token", "123", {})
+        self.assertIn("HTTP 403", str(ctx.exception))
+        self.assertNotIn("sensitive-internal-error-body", str(ctx.exception))
+        _, kwargs = post.call_args
+        self.assertIs(kwargs.get("allow_redirects"), False)
 
     def test_placeholder_does_not_fetch_catalog(self) -> None:
         args = SimpleNamespace(property_id="", output="unused", period_days=30, allow_missing_token=True)
