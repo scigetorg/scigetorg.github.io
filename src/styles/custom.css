@@ -1691,12 +1691,19 @@ a.add-tool-button:hover {
 	background: var(--um-landmass) !important;
 }
 
-/* Webapp catalogue selector */
+/* Scope & webapp catalogue selectors */
 
+.user-metrics__tabs,
 .webapp-metrics__tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.45rem;
+}
+
+.user-metrics__panel {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
 }
 
 .webapp-metrics__panel {

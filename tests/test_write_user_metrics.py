@@ -269,7 +269,13 @@ class ScigetWebappMetricsTests(unittest.TestCase):
     def test_main_accepts_adc_credentials_without_json_key(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "metrics.json"
-            args = SimpleNamespace(property_id="123", output=str(output), period_days=30, allow_missing_token=False)
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url="",
+                allow_missing_token=False,
+            )
             with (
                 mock.patch.dict(
                     os.environ,
@@ -287,7 +293,13 @@ class ScigetWebappMetricsTests(unittest.TestCase):
         get_token.assert_called_once_with(None)
 
     def test_placeholder_does_not_fetch_catalog(self) -> None:
-        args = SimpleNamespace(property_id="", output="unused", period_days=30, allow_missing_token=True)
+        args = SimpleNamespace(
+            property_id="",
+            output="unused",
+            period_days=30,
+            neurodesk_metrics_url=write_user_metrics.NEURODESK_METRICS_URL,
+            allow_missing_token=True,
+        )
         with (
             mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: ""}),
             mock.patch.object(write_user_metrics, "parse_args", return_value=args),
@@ -300,7 +312,13 @@ class ScigetWebappMetricsTests(unittest.TestCase):
     def test_period_countries_use_sciget_production_hosts(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "metrics.json"
-            args = SimpleNamespace(property_id="123", output=str(output), period_days=30, allow_missing_token=False)
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url="",
+                allow_missing_token=False,
+            )
             site_filter = write_user_metrics.production_hosts_filter()
 
             def report(token, property_id, body, start_date=write_user_metrics.EARLIEST_START_DATE, end_date="today"):
@@ -327,6 +345,236 @@ class ScigetWebappMetricsTests(unittest.TestCase):
             data = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(data["periodCountries"], [{"code": "AU", "name": "Australia", "users": 12}])
         self.assertEqual(data["countries"], [{"code": "AU", "name": "Australia", "users": 900}])
+
+
+class NeurodeskMetricsMergeTests(unittest.TestCase):
+    SAMPLE_NEURODESK = {
+        "generatedAt": "2026-12-22T04:55:20Z",
+        "source": "Google Analytics 4",
+        "periodDays": 30,
+        "totalUsers": 1000,
+        "periodUsers": 200,
+        "periodSessions": 300,
+        "periodPageViews": 500,
+        "months": [
+            {"month": "2025-03", "newUsers": 400, "cumulativeUsers": 400},
+            {"month": "2025-04", "newUsers": 600, "cumulativeUsers": 1000},
+        ],
+        "countries": [
+            {"code": "US", "name": "United States", "users": 500},
+            {"code": "AU", "name": "Australia", "users": 100},
+        ],
+        "periodCountries": [
+            {"code": "US", "name": "United States", "users": 120},
+            {"code": "SG", "name": "Singapore", "users": 80},
+        ],
+        "segments": [
+            {
+                "id": "play-australia",
+                "name": "Play Australia",
+                "url": "https://play.neurodesk.cloud.edu.au",
+                "description": "Neurodesk Play server in Australia.",
+                "trackingStartDate": "2026-07-08",
+                "totalUsers": 294,
+                "periodUsers": 65,
+                "periodSessions": 90,
+                "periodPageViews": 140,
+                "months": [{"month": "2026-07", "newUsers": 100, "cumulativeUsers": 100}],
+                "countries": [{"code": "AU", "name": "Australia", "users": 200}],
+            },
+            {
+                "id": "webapp-vesselboost",
+                "name": "VesselBoost",
+                "url": "https://webapps.neurodesk.org/vesselboost/",
+                "description": "VesselBoost hosted Neurodesk webapp.",
+                "trackingStartDate": "2026-07-12",
+                "totalUsers": 439,
+                "periodUsers": 185,
+                "periodSessions": 210,
+                "periodPageViews": 310,
+                "months": [],
+                "countries": [],
+            },
+        ],
+    }
+
+    def test_parse_and_merge_combines_totals_months_countries_and_namespaces_segments(self) -> None:
+        neurodesk = write_user_metrics.parse_neurodesk_metrics(self.SAMPLE_NEURODESK, 30)
+        sciget = {
+            "generatedAt": "2026-12-23T03:06:36Z",
+            "totalUsers": 150,
+            "periodUsers": 50,
+            "periodSessions": 70,
+            "periodPageViews": 90,
+            "months": [
+                {"month": "2025-04", "newUsers": 50, "cumulativeUsers": 50},
+                {"month": "2025-05", "newUsers": 100, "cumulativeUsers": 150},
+            ],
+            "countries": [
+                {"code": "AU", "name": "Australia", "users": 80},
+                {"code": "DE", "name": "Germany", "users": 70},
+            ],
+            "periodCountries": [
+                {"code": "US", "name": "United States", "users": 30},
+                {"code": "AU", "name": "Australia", "users": 20},
+            ],
+            "segments": [
+                {
+                    "id": "play-australia",
+                    "name": "SCIGET Play Australia",
+                    "url": "https://play-australia.sciget.org",
+                    "description": "SCIGET Play server in Australia.",
+                    "trackingStartDate": None,
+                    "totalUsers": 0,
+                    "periodUsers": 0,
+                    "periodSessions": 0,
+                    "periodPageViews": 0,
+                    "months": [],
+                    "countries": [],
+                }
+            ],
+        }
+
+        merged = write_user_metrics.merge_user_metrics(
+            sciget, neurodesk, "2026-12-23T03:06:36Z", 30
+        )
+
+        self.assertEqual(merged["includedProperties"], ["sciget.org", "neurodesk.org"])
+        self.assertEqual(merged["totalUsers"], 1150)
+        self.assertEqual(merged["periodUsers"], 250)
+        self.assertEqual(merged["periodSessions"], 370)
+        self.assertEqual(merged["periodPageViews"], 590)
+        self.assertEqual(
+            merged["months"],
+            [
+                {"month": "2025-03", "newUsers": 400, "cumulativeUsers": 400},
+                {"month": "2025-04", "newUsers": 650, "cumulativeUsers": 1050},
+                {"month": "2025-05", "newUsers": 100, "cumulativeUsers": 1150},
+            ],
+        )
+        self.assertEqual(
+            merged["countries"],
+            [
+                {"code": "US", "name": "United States", "users": 500},
+                {"code": "AU", "name": "Australia", "users": 180},
+                {"code": "DE", "name": "Germany", "users": 70},
+            ],
+        )
+        self.assertEqual(
+            merged["periodCountries"],
+            [
+                {"code": "US", "name": "United States", "users": 150},
+                {"code": "SG", "name": "Singapore", "users": 80},
+                {"code": "AU", "name": "Australia", "users": 20},
+            ],
+        )
+        self.assertEqual(merged["sources"]["sciget"]["totalUsers"], 150)
+        self.assertEqual(merged["sources"]["neurodesk"]["totalUsers"], 1000)
+        self.assertEqual(
+            [s["id"] for s in merged["segments"]],
+            ["play-australia", "neurodesk-play-australia", "neurodesk-webapp-vesselboost"],
+        )
+        self.assertEqual(merged["segments"][1]["name"], "Neurodesk Play Australia")
+        self.assertEqual(merged["segments"][2]["name"], "VesselBoost")
+        self.assertEqual(
+            merged["segments"][2]["url"],
+            "https://webapps.neurodesk.org/vesselboost/",
+        )
+
+    def test_fetch_neurodesk_metrics_rejects_unapproved_origin_and_redirects(self) -> None:
+        with self.assertRaises(ValueError):
+            write_user_metrics.fetch_neurodesk_metrics("https://evil.example/data.json", 30)
+
+        with mock.patch.object(write_user_metrics.requests, "get") as get:
+            get.return_value.status_code = 302
+            with self.assertRaises(ValueError):
+                write_user_metrics.fetch_neurodesk_metrics(
+                    write_user_metrics.NEURODESK_METRICS_URL, 30
+                )
+        get.assert_called_once_with(
+            write_user_metrics.NEURODESK_METRICS_URL,
+            timeout=60,
+            allow_redirects=False,
+        )
+
+    def test_parse_neurodesk_metrics_rejects_invalid_payloads(self) -> None:
+        cases = [
+            {**self.SAMPLE_NEURODESK, "unavailable": True},
+            {**self.SAMPLE_NEURODESK, "periodDays": 7},
+            {**self.SAMPLE_NEURODESK, "months": []},
+            {**self.SAMPLE_NEURODESK, "totalUsers": -5},
+            {**self.SAMPLE_NEURODESK, "totalUsers": True},
+            {
+                **self.SAMPLE_NEURODESK,
+                "segments": [
+                    {
+                        **self.SAMPLE_NEURODESK["segments"][0],
+                        "url": "https://evil.example/play",
+                    }
+                ],
+            },
+            {
+                **self.SAMPLE_NEURODESK,
+                "segments": [
+                    {
+                        **self.SAMPLE_NEURODESK["segments"][0],
+                        "id": "../bad",
+                    }
+                ],
+            },
+        ]
+        for payload in cases:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                write_user_metrics.parse_neurodesk_metrics(payload, 30)
+
+    def test_main_fails_closed_when_neurodesk_feed_is_unavailable(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "metrics.json"
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url=write_user_metrics.NEURODESK_METRICS_URL,
+                allow_missing_token=False,
+            )
+            with (
+                mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
+                mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+                mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
+                mock.patch.object(write_user_metrics, "fetch_neurodesk_metrics", side_effect=ValueError("offline")),
+                mock.patch.object(write_user_metrics, "get_access_token") as get_token,
+            ):
+                self.assertEqual(write_user_metrics.main(), 1)
+            self.assertFalse(output.exists())
+        get_token.assert_not_called()
+
+    def test_main_merges_neurodesk_metrics_into_output(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "metrics.json"
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url=write_user_metrics.NEURODESK_METRICS_URL,
+                allow_missing_token=False,
+            )
+            parsed_neurodesk = write_user_metrics.parse_neurodesk_metrics(self.SAMPLE_NEURODESK, 30)
+            with (
+                mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
+                mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+                mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
+                mock.patch.object(
+                    write_user_metrics, "fetch_neurodesk_metrics", return_value=parsed_neurodesk
+                ),
+                mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
+                mock.patch.object(write_user_metrics, "run_report", return_value=[]),
+            ):
+                self.assertEqual(write_user_metrics.main(), 0)
+            data = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(data["includedProperties"], ["sciget.org", "neurodesk.org"])
+        self.assertEqual(data["totalUsers"], 1000)
+        self.assertIn("neurodesk-play-australia", [s["id"] for s in data["segments"]])
+        self.assertIn("neurodesk-webapp-vesselboost", [s["id"] for s in data["segments"]])
 
 
 if __name__ == "__main__":

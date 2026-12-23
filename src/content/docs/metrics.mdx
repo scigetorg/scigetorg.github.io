@@ -3,10 +3,10 @@ title: Metrics
 description: User metrics, desktop app downloads, CVMFS container usage, webapp analytics, repository activity, and service uptime for SCIGET.
 ---
 
-SCIGET tracks usage across its web portals, browser-based webapp catalogues, desktop application releases, GitHub repositories, and the shared CVMFS and uptime infrastructure built with [Neurodesk](https://neurodesk.org/overview/metrics/).
+SCIGET tracks usage across its web portals, browser-based webapp catalogues, desktop application releases, GitHub repositories, and the shared CVMFS and uptime infrastructure built with [Neurodesk](https://neurodesk.org/overview/metrics/). User and Play server statistics combine `sciget.org` with `neurodesk.org`, with per-site tabs where available.
 
 :::note[Metrics scope and methodology]
-- **Separate portal analytics:** The charts immediately below track **`sciget.org` production hosts only** (active since **April 2025**). Longer-running web analytics for **Neurodesk-hosted production sites** (active since **May 2023**, recording over 78,500 distinct GA4 `totalUsers` across 177 countries as of December 2026) are reported separately on [neurodesk.org/overview/metrics/](https://neurodesk.org/overview/metrics/).
+- **Combined portal analytics (with per-site tabs):** The charts immediately below combine Google Analytics 4 (GA4) data from **`sciget.org` production hosts** (active since **April 2025**) and **Neurodesk-hosted production sites** (active since **May 2023**, also published on [neurodesk.org/overview/metrics/](https://neurodesk.org/overview/metrics/)). Because the two sites use separate GA4 properties, combined totals sum both properties (visitors active on both sites may be counted in each); use the **`sciget.org`** and **`neurodesk.org`** tabs to inspect either property individually.
 - **Web visitors vs. software runs:** Google Analytics 4 (GA4) measures website visitors, not direct local or HPC software executions. Monthly sums of `newUsers` can differ slightly from distinct `totalUsers`, and traffic from automated crawlers (including recent single-country spikes on `sciget.org`) is audited periodically.
 - **Deduplicated catalogue counts:** Across 8 containerised domain catalogues, SCIGET indexes **343 deduplicated containerised tools** (810 version-pinned builds; ~98% with Zenodo Container DOIs) plus **53 unique EESSI modules** (**394 combined unique tools**, accounting for overlap on `julia` and `napari`) and **265 unique browser Webapps** across 9 catalogues.
 - **Privacy:** CVMFS usage dashboards aggregate strictly k-anonymous mirror statistics—no IP addresses or cities are stored.
@@ -14,7 +14,7 @@ SCIGET tracks usage across its web portals, browser-based webapp catalogues, des
 
 ## User locations &mdash; past 30 days
 
-This map shows where web visitors were recorded during the past 30 days on `sciget.org` production hosts.
+This map shows where web visitors were recorded during the past 30 days across production `sciget.org` and `neurodesk.org` sites. Use the tabs below to switch between combined totals, `sciget.org`, and `neurodesk.org`.
 
 <div
   class="user-metrics not-content"
@@ -29,7 +29,7 @@ This map shows where web visitors were recorded during the past 30 days on `scig
 
 ## Cumulative user metrics &mdash; all time
 
-The chart and map show cumulative web visitors on `sciget.org` since tracking began in April 2025. The table below lists new and cumulative users by month.
+The chart and map show cumulative web visitors across production `sciget.org` (since April 2025) and `neurodesk.org` (since May 2023) sites. Use the tabs to inspect combined totals or either site individually; the table below lists new and cumulative users by month.
 
 <div
   class="user-metrics not-content"
@@ -188,8 +188,8 @@ Full dashboard: [neurodesk.github.io/cvmfs-infrastructure](https://neurodesk.git
 <div
   class="ga4-service-usage not-content"
   data-ga4-service-usage-url="/data/user-metrics.json"
-  data-ga4-service-usage-ids="play-australia"
-  data-ga4-service-usage-intro="These statistics are generated from Google Analytics 4 for the SCIGET Play server (play-australia.sciget.org)."
+  data-ga4-service-usage-ids="play-australia,neurodesk-play-australia,neurodesk-play-america,neurodesk-play-europe"
+  data-ga4-service-usage-intro="These statistics are generated from Google Analytics 4 and reported separately for each tracked SCIGET and Neurodesk Play server."
   data-ga4-service-usage-fallback-url="https://neurodesk.org/data/user-metrics.json"
   data-ga4-service-usage-fallback-ids="play-australia,play-america,play-europe"
   data-ga4-service-usage-fallback-intro="These statistics are generated from Google Analytics 4 and reported separately for each tracked Neurodesk Play server."

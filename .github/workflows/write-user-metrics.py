@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 
@@ -19,16 +20,23 @@ GA4_PROPERTY_ID_ENV = "GA4_PROPERTY_ID"
 GA4_SERVICE_ACCOUNT_KEY_ENV = "GA4_SERVICE_ACCOUNT_KEY"
 GOOGLE_APPLICATION_CREDENTIALS_ENV = "GOOGLE_APPLICATION_CREDENTIALS"
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
+NEURODESK_METRICS_URL = "https://neurodesk.org/data/user-metrics.json"
+NEURODESK_SEGMENT_PREFIX = "neurodesk-"
 # Earliest date the GA4 Data API accepts; months without data return no rows.
 EARLIEST_START_DATE = "2015-08-14"
 DEFAULT_PERIOD_DAYS = 30
 MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 MAX_APPS_PER_CATALOG = 500
+MAX_MONTHS = 600
+MAX_COUNTRIES = 300
+MAX_SEGMENTS = 1000
+MAX_DESCRIPTION_LENGTH = 500
+MAX_TIMESTAMP_LENGTH = 64
 
 GA4_SEGMENTS: list[dict[str, Any]] = [
     {
         "id": "play-australia",
-        "name": "Play Australia",
+        "name": "SCIGET Play Australia",
         "url": "https://play-australia.sciget.org",
         "description": "SCIGET Play server in Australia.",
         "hostNames": ["play-australia.sciget.org"],
@@ -50,15 +58,330 @@ EXTRA_PRODUCTION_HOSTS = ["scigetorg.github.io"]
 
 MAX_TITLE_LENGTH = 200
 CONTROL_CHAR_RE = re.compile(r"[\x00-\x1f\x7f]")
+MONTH_RE = re.compile(r"^\d{4}-(?:0[1-9]|1[0-2])$")
+DATE_RE = re.compile(r"^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-def sanitize_title(raw: Any) -> str | None:
+def sanitize_text(raw: Any, max_length: int = MAX_TITLE_LENGTH) -> str | None:
     if not isinstance(raw, str) or CONTROL_CHAR_RE.search(raw):
         return None
     normalized = " ".join(raw.split())
-    if not normalized or len(normalized) > MAX_TITLE_LENGTH:
+    if not normalized or len(normalized) > max_length:
         return None
     return normalized
+
+
+def sanitize_title(raw: Any) -> str | None:
+    return sanitize_text(raw, MAX_TITLE_LENGTH)
+
+
+def parse_non_negative_int(raw: Any, label: str) -> int:
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise ValueError(f"{label} must be a non-negative integer")
+    if isinstance(raw, float) and (raw != raw or raw in (float("inf"), float("-inf"))):
+        raise ValueError(f"{label} must be a finite integer")
+    value = int(round(raw))
+    if value < 0:
+        raise ValueError(f"{label} must be non-negative")
+    return value
+
+
+def is_allowed_neurodesk_host(hostname: str) -> bool:
+    host = hostname.lower()
+    return (
+        host == "neurodesk.org"
+        or host.endswith(".neurodesk.org")
+        or host == "play.neurodesk.cloud.edu.au"
+    )
+
+
+def validate_neurodesk_url(raw: Any, label: str, *, require_root_domain: bool = False) -> str:
+    if not isinstance(raw, str) or CONTROL_CHAR_RE.search(raw):
+        raise ValueError(f"{label} must be a valid HTTPS URL")
+    candidate = raw.strip()
+    parsed = urlsplit(candidate)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f"{label} must be an HTTPS URL without credentials: {candidate!r}")
+    host = parsed.hostname.lower()
+    if require_root_domain:
+        if host != "neurodesk.org":
+            raise ValueError(f"{label} must point to neurodesk.org: {candidate!r}")
+    elif not is_allowed_neurodesk_host(host):
+        raise ValueError(f"{label} points to an unapproved host: {candidate!r}")
+    return candidate
+
+
+def validate_months(raw: Any, label: str, *, allow_empty: bool = False) -> list[dict[str, Any]]:
+    if not isinstance(raw, list):
+        raise ValueError(f"{label} must be a list")
+    if not allow_empty and not raw:
+        raise ValueError(f"{label} must be non-empty")
+    if len(raw) > MAX_MONTHS:
+        raise ValueError(f"{label} exceeds maximum month count ({MAX_MONTHS})")
+    seen: set[str] = set()
+    by_month: list[tuple[str, int]] = []
+    for entry in raw:
+        if not isinstance(entry, dict):
+            raise ValueError(f"{label} entries must be objects")
+        month = entry.get("month")
+        if not isinstance(month, str) or not MONTH_RE.fullmatch(month):
+            raise ValueError(f"Invalid month in {label}: {month!r}")
+        if month in seen:
+            raise ValueError(f"Duplicate month in {label}: {month}")
+        seen.add(month)
+        new_users = parse_non_negative_int(entry.get("newUsers"), f"{label}[{month}].newUsers")
+        by_month.append((month, new_users))
+    by_month.sort(key=lambda item: item[0])
+    months: list[dict[str, Any]] = []
+    cumulative = 0
+    for month, new_users in by_month:
+        cumulative += new_users
+        months.append({
+            "month": month,
+            "newUsers": new_users,
+            "cumulativeUsers": cumulative,
+        })
+    return months
+
+
+def validate_countries(raw: Any, label: str) -> list[dict[str, Any]]:
+    if not isinstance(raw, list):
+        raise ValueError(f"{label} must be a list")
+    if len(raw) > MAX_COUNTRIES:
+        raise ValueError(f"{label} exceeds maximum country count ({MAX_COUNTRIES})")
+    merged: dict[str, dict[str, Any]] = {}
+    for entry in raw:
+        if not isinstance(entry, dict):
+            raise ValueError(f"{label} entries must be objects")
+        raw_code = entry.get("code")
+        if not isinstance(raw_code, str):
+            continue
+        code = raw_code.strip().upper()
+        if len(code) != 2 or not code.isascii() or not code.isalpha():
+            continue
+        users = parse_non_negative_int(entry.get("users"), f"{label}[{code}].users")
+        if users <= 0:
+            continue
+        raw_name = entry.get("name")
+        if raw_name is None or (isinstance(raw_name, str) and not raw_name.strip()):
+            name = code
+        else:
+            name = sanitize_title(raw_name)
+            if not name:
+                raise ValueError(f"Invalid country name in {label} for {code}")
+        existing = merged.get(code)
+        if existing:
+            existing["users"] += users
+        else:
+            merged[code] = {"code": code, "name": name, "users": users}
+    return sorted(merged.values(), key=lambda item: (-item["users"], item["name"], item["code"]))
+
+
+def parse_neurodesk_metrics(raw: Any, expected_period_days: int) -> dict[str, Any]:
+    if not isinstance(raw, dict):
+        raise ValueError("Neurodesk metrics payload must be an object")
+    if raw.get("unavailable") is True:
+        raise ValueError("Neurodesk metrics payload is marked unavailable")
+
+    raw_period_days = parse_non_negative_int(raw.get("periodDays"), "neurodesk.periodDays")
+    if raw_period_days != expected_period_days:
+        raise ValueError(
+            f"Neurodesk periodDays ({raw_period_days}) does not match expected period ({expected_period_days})"
+        )
+
+    raw_generated = raw.get("generatedAt")
+    generated_at: str | None = None
+    if raw_generated is not None:
+        generated_at = sanitize_text(raw_generated, MAX_TIMESTAMP_LENGTH)
+        if not generated_at:
+            raise ValueError("Invalid neurodesk.generatedAt timestamp")
+
+    total_users = parse_non_negative_int(raw.get("totalUsers"), "neurodesk.totalUsers")
+    period_users = parse_non_negative_int(raw.get("periodUsers"), "neurodesk.periodUsers")
+    period_sessions = parse_non_negative_int(raw.get("periodSessions"), "neurodesk.periodSessions")
+    period_page_views = parse_non_negative_int(raw.get("periodPageViews"), "neurodesk.periodPageViews")
+    months = validate_months(raw.get("months"), "neurodesk.months", allow_empty=False)
+    countries = validate_countries(raw.get("countries"), "neurodesk.countries")
+    period_countries = validate_countries(raw.get("periodCountries"), "neurodesk.periodCountries")
+
+    raw_segments = raw.get("segments")
+    if not isinstance(raw_segments, list):
+        raise ValueError("neurodesk.segments must be a list")
+    if len(raw_segments) > MAX_SEGMENTS:
+        raise ValueError(f"neurodesk.segments exceeds maximum count ({MAX_SEGMENTS})")
+
+    seen_ids: set[str] = set()
+    segments: list[dict[str, Any]] = []
+    for entry in raw_segments:
+        if not isinstance(entry, dict):
+            raise ValueError("neurodesk.segments entries must be objects")
+        raw_id = entry.get("id")
+        if not isinstance(raw_id, str) or not SLUG_RE.fullmatch(raw_id):
+            raise ValueError(f"Invalid neurodesk segment id: {raw_id!r}")
+        if raw_id in seen_ids:
+            raise ValueError(f"Duplicate neurodesk segment id: {raw_id}")
+        seen_ids.add(raw_id)
+
+        name = sanitize_title(entry.get("name"))
+        if not name:
+            raise ValueError(f"Invalid name for neurodesk segment {raw_id}")
+        if raw_id.startswith("play-") and not name.lower().startswith("neurodesk"):
+            name = f"Neurodesk {name}"
+
+        url = validate_neurodesk_url(entry.get("url"), f"neurodesk.segments[{raw_id}].url")
+
+        raw_desc = entry.get("description")
+        if raw_desc is None or (isinstance(raw_desc, str) and not raw_desc.strip()):
+            description = ""
+        else:
+            description = sanitize_text(raw_desc, MAX_DESCRIPTION_LENGTH)
+            if description is None:
+                raise ValueError(f"Invalid description for neurodesk segment {raw_id}")
+
+        raw_start = entry.get("trackingStartDate")
+        tracking_start: str | None = None
+        if raw_start is not None:
+            if not isinstance(raw_start, str) or not DATE_RE.fullmatch(raw_start):
+                raise ValueError(f"Invalid trackingStartDate for neurodesk segment {raw_id}: {raw_start!r}")
+            tracking_start = raw_start
+
+        segments.append({
+            "id": f"{NEURODESK_SEGMENT_PREFIX}{raw_id}",
+            "name": name,
+            "url": url,
+            "description": description,
+            "source": "neurodesk.org",
+            "trackingStartDate": tracking_start,
+            "totalUsers": parse_non_negative_int(entry.get("totalUsers"), f"neurodesk.segments[{raw_id}].totalUsers"),
+            "periodUsers": parse_non_negative_int(entry.get("periodUsers"), f"neurodesk.segments[{raw_id}].periodUsers"),
+            "periodSessions": parse_non_negative_int(
+                entry.get("periodSessions", 0), f"neurodesk.segments[{raw_id}].periodSessions"
+            ),
+            "periodPageViews": parse_non_negative_int(
+                entry.get("periodPageViews", 0), f"neurodesk.segments[{raw_id}].periodPageViews"
+            ),
+            "months": validate_months(entry.get("months", []), f"neurodesk.segments[{raw_id}].months", allow_empty=True),
+            "countries": validate_countries(entry.get("countries", []), f"neurodesk.segments[{raw_id}].countries"),
+        })
+
+    return {
+        "generatedAt": generated_at,
+        "periodDays": raw_period_days,
+        "totalUsers": total_users,
+        "periodUsers": period_users,
+        "periodSessions": period_sessions,
+        "periodPageViews": period_page_views,
+        "months": months,
+        "countries": countries,
+        "periodCountries": period_countries,
+        "segments": segments,
+    }
+
+
+def fetch_neurodesk_metrics(url: str, expected_period_days: int) -> dict[str, Any]:
+    validated_url = validate_neurodesk_url(url, "neurodesk_metrics_url", require_root_domain=True)
+    response = requests.get(
+        validated_url,
+        timeout=60,
+        allow_redirects=False,
+    )
+    if response.status_code != 200:
+        raise ValueError(
+            f"Neurodesk metrics feed {validated_url} returned HTTP {response.status_code}"
+        )
+    payload = read_bounded_json(
+        response, MAX_RESPONSE_BYTES, f"Neurodesk metrics feed {validated_url}"
+    )
+    return parse_neurodesk_metrics(payload, expected_period_days)
+
+
+def merge_months(
+    primary: list[dict[str, Any]],
+    secondary: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    totals: dict[str, int] = {}
+    for series in (primary, secondary):
+        for entry in series:
+            month = entry["month"]
+            totals[month] = totals.get(month, 0) + int(entry["newUsers"])
+    months: list[dict[str, Any]] = []
+    cumulative = 0
+    for month in sorted(totals):
+        new_users = totals[month]
+        cumulative += new_users
+        months.append({
+            "month": month,
+            "newUsers": new_users,
+            "cumulativeUsers": cumulative,
+        })
+    return months
+
+
+def merge_countries(
+    primary: list[dict[str, Any]],
+    secondary: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    for series in (primary, secondary):
+        for entry in series:
+            code = entry["code"].upper()
+            users = int(entry["users"])
+            if users <= 0:
+                continue
+            name = entry.get("name") or code
+            existing = merged.get(code)
+            if existing:
+                existing["users"] += users
+                if existing["name"] == code and name != code:
+                    existing["name"] = name
+            else:
+                merged[code] = {"code": code, "name": name, "users": users}
+    return sorted(merged.values(), key=lambda item: (-item["users"], item["name"], item["code"]))
+
+
+def source_summary(label: str, metrics: dict[str, Any], generated_at: str | None) -> dict[str, Any]:
+    return {
+        "label": label,
+        "generatedAt": generated_at,
+        "totalUsers": metrics["totalUsers"],
+        "periodUsers": metrics["periodUsers"],
+        "periodSessions": metrics["periodSessions"],
+        "periodPageViews": metrics["periodPageViews"],
+        "months": metrics["months"],
+        "countries": metrics["countries"],
+        "periodCountries": metrics["periodCountries"],
+    }
+
+
+def merge_user_metrics(
+    sciget_data: dict[str, Any],
+    neurodesk_data: dict[str, Any],
+    generated_at: str,
+    period_days: int,
+) -> dict[str, Any]:
+    sciget_generated = sciget_data.get("generatedAt") or generated_at
+    neurodesk_generated = neurodesk_data.get("generatedAt")
+    return {
+        "generatedAt": generated_at,
+        "source": "Google Analytics 4",
+        "periodDays": period_days,
+        "includedProperties": ["sciget.org", "neurodesk.org"],
+        "totalUsers": sciget_data["totalUsers"] + neurodesk_data["totalUsers"],
+        "periodUsers": sciget_data["periodUsers"] + neurodesk_data["periodUsers"],
+        "periodSessions": sciget_data["periodSessions"] + neurodesk_data["periodSessions"],
+        "periodPageViews": sciget_data["periodPageViews"] + neurodesk_data["periodPageViews"],
+        "months": merge_months(sciget_data["months"], neurodesk_data["months"]),
+        "countries": merge_countries(sciget_data["countries"], neurodesk_data["countries"]),
+        "periodCountries": merge_countries(
+            sciget_data["periodCountries"], neurodesk_data["periodCountries"]
+        ),
+        "sources": {
+            "sciget": source_summary("sciget.org", sciget_data, sciget_generated),
+            "neurodesk": source_summary("neurodesk.org", neurodesk_data, neurodesk_generated),
+        },
+        "segments": [*sciget_data["segments"], *neurodesk_data["segments"]],
+    }
 
 
 def read_bounded_json(response: Any, max_bytes: int, label: str) -> Any:
@@ -154,6 +477,11 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=DEFAULT_PERIOD_DAYS,
         help="Trailing days to include in service usage summaries.",
+    )
+    parser.add_argument(
+        "--neurodesk-metrics-url",
+        default=NEURODESK_METRICS_URL,
+        help="Published neurodesk.org user-metrics.json URL to merge (empty to disable).",
     )
     parser.add_argument(
         "--allow-missing-token",
@@ -568,6 +896,20 @@ def main() -> int:
         print(f"Could not load webapp catalog: {error}", file=sys.stderr)
         return 1
 
+    neurodesk_url = getattr(args, "neurodesk_metrics_url", NEURODESK_METRICS_URL).strip()
+    neurodesk_metrics: dict[str, Any] | None = None
+    if neurodesk_url:
+        try:
+            neurodesk_metrics = fetch_neurodesk_metrics(neurodesk_url, args.period_days)
+        except (requests.RequestException, ValueError) as error:
+            print(f"Could not load Neurodesk metrics: {error}", file=sys.stderr)
+            return 1
+        print(
+            f"Neurodesk metrics loaded: {len(neurodesk_metrics['months'])} months, "
+            f"{neurodesk_metrics['totalUsers']} users total, "
+            f"{len(neurodesk_metrics['segments'])} segments"
+        )
+
     token = get_access_token(service_account_info)
     site_filter = production_hosts_filter()
     aggregate = build_metrics(token, property_id, args.period_days, site_filter)
@@ -620,6 +962,8 @@ def main() -> int:
     data = empty_metrics(generated_at, args.period_days)
     data.update(aggregate)
     data["segments"] = segments
+    if neurodesk_metrics is not None:
+        data = merge_user_metrics(data, neurodesk_metrics, generated_at, args.period_days)
     write_json(args.output, data)
     return 0
 

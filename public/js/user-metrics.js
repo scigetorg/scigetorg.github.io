@@ -577,81 +577,266 @@
     return wrapper;
   }
 
-  function renderStatus(block, message) {
-    block.textContent = "";
+  function renderStatus(container, message) {
+    container.textContent = "";
     var status = document.createElement("span");
     status.className = "user-metrics__status";
     status.textContent = message;
-    block.append(status);
+    container.append(status);
   }
 
-  function renderPeriod(block, data, isFallback) {
+  function buildScopes(data, isPeriod, isFallback) {
+    if (isFallback || !data || !data.sources || !data.sources.sciget || !data.sources.neurodesk) {
+      return null;
+    }
+    var sciget = data.sources.sciget;
+    var neurodesk = data.sources.neurodesk;
+    var baseSource = data.source || "Google Analytics 4";
+    var basePeriodDays = data.periodDays || 30;
+    return [
+      {
+        id: "combined",
+        label: "Combined",
+        count: isPeriod ? data.periodUsers : data.totalUsers,
+        data: data,
+        platformLabel: "SCIGET and Neurodesk",
+        sourceSuffix: " (sciget.org + neurodesk.org)",
+        periodUnit: "combined users",
+        totalUnit: "combined users to date",
+        periodMapCaption: "Combined users by country",
+        allTimeMapCaption: "Cumulative combined users by country",
+        note: "Combined totals sum separate GA4 properties for sciget.org and neurodesk.org; visitors active on both sites may be counted in each."
+      },
+      {
+        id: "sciget",
+        label: sciget.label || "sciget.org",
+        count: isPeriod ? sciget.periodUsers : sciget.totalUsers,
+        data: {
+          source: baseSource,
+          periodDays: basePeriodDays,
+          generatedAt: sciget.generatedAt || data.generatedAt,
+          totalUsers: sciget.totalUsers,
+          periodUsers: sciget.periodUsers,
+          months: sciget.months,
+          countries: sciget.countries,
+          periodCountries: sciget.periodCountries
+        },
+        platformLabel: "SCIGET",
+        sourceSuffix: " (sciget.org)",
+        periodUnit: "sciget.org users",
+        totalUnit: "sciget.org users to date",
+        periodMapCaption: "sciget.org users by country",
+        allTimeMapCaption: "Cumulative sciget.org users by country"
+      },
+      {
+        id: "neurodesk",
+        label: neurodesk.label || "neurodesk.org",
+        count: isPeriod ? neurodesk.periodUsers : neurodesk.totalUsers,
+        data: {
+          source: baseSource,
+          periodDays: basePeriodDays,
+          generatedAt: neurodesk.generatedAt || data.generatedAt,
+          totalUsers: neurodesk.totalUsers,
+          periodUsers: neurodesk.periodUsers,
+          months: neurodesk.months,
+          countries: neurodesk.countries,
+          periodCountries: neurodesk.periodCountries
+        },
+        platformLabel: "Neurodesk",
+        sourceSuffix: " (neurodesk.org)",
+        periodUnit: "neurodesk.org users",
+        totalUnit: "neurodesk.org users to date",
+        periodMapCaption: "neurodesk.org users by country",
+        allTimeMapCaption: "Cumulative neurodesk.org users by country"
+      }
+    ];
+  }
+
+  function renderPeriodContent(container, mapUrl, scope) {
+    var data = scope.data;
     var countries = data.periodCountries;
-    if (data.unavailable || !Array.isArray(countries) || !countries.length || !block.dataset.userMetricsMap) {
-      renderStatus(block, "Recent user locations are not available in this build.");
+    if (data.unavailable || !Array.isArray(countries) || !countries.length || !mapUrl) {
+      renderStatus(container, "Recent user locations are not available for this view.");
       return;
     }
     var periodDays = data.periodDays || 30;
-    var platformLabel = isFallback ? "Neurodesk ecosystem" : "SCIGET";
-    var sourceSuffix = isFallback ? " (neurodesk.org)" : "";
-    block.textContent = "";
-    var notice = renderNotice(block, isFallback);
-    if (notice) {
-      block.append(notice);
-    }
-    block.append(
+    container.textContent = "";
+    container.append(
       renderSummary(
         data,
         data.periodUsers,
-        (isFallback ? "Neurodesk ecosystem users" : "users") + " in the last " + periodDays + " days",
-        sourceSuffix
-      ),
-      renderMap(countries, block.dataset.userMetricsMap, {
-        caption: (isFallback ? "Neurodesk ecosystem users" : "Users") +
-          " by country (last " + periodDays + " days)",
-        ariaLabel: "World map of " + platformLabel + " users by country during the last " + periodDays +
+        scope.periodUnit + " in the last " + periodDays + " days",
+        scope.sourceSuffix
+      )
+    );
+    if (scope.note) {
+      var note = document.createElement("p");
+      note.className = "user-metrics__details";
+      note.textContent = scope.note;
+      container.append(note);
+    }
+    container.append(
+      renderMap(countries, mapUrl, {
+        caption: scope.periodMapCaption + " (last " + periodDays + " days)",
+        ariaLabel: "World map of " + scope.platformLabel + " users by country during the last " + periodDays +
           " days. Values are listed in the table below the map.",
         tableSummary: "Users by country, last " + periodDays + " days (table)"
       })
     );
   }
 
-  function render(block, data, isFallback) {
-    if (block.dataset.userMetricsView === "period") {
-      renderPeriod(block, data, isFallback);
-      return;
-    }
+  function renderAllTimeContent(container, mapUrl, scope) {
+    var data = scope.data;
     if (data.unavailable || !Array.isArray(data.months) || !data.months.length) {
-      renderStatus(block, "User statistics are not available in this build.");
+      renderStatus(container, "User statistics are not available for this view.");
       return;
     }
     var currentMonthKey = String(data.generatedAt || "").slice(0, 7);
-    var platformLabel = isFallback ? "Neurodesk ecosystem" : "SCIGET";
-    var sourceSuffix = isFallback ? " (neurodesk.org)" : "";
-    block.textContent = "";
-    var notice = renderNotice(block, isFallback);
-    if (notice) {
-      block.append(notice);
-    }
-    block.append(
+    container.textContent = "";
+    container.append(
       renderSummary(
         data,
         data.totalUsers,
-        isFallback ? "Neurodesk ecosystem users to date" : "users to date",
-        sourceSuffix
-      ),
-      renderChart(data.months, platformLabel)
+        scope.totalUnit,
+        scope.sourceSuffix
+      )
     );
-    if (Array.isArray(data.countries) && data.countries.length && block.dataset.userMetricsMap) {
-      block.append(renderMap(data.countries, block.dataset.userMetricsMap, {
-        caption: (isFallback ? "Cumulative Neurodesk ecosystem users" : "Cumulative users") +
-          " by country (all time)",
-        ariaLabel: "World map of cumulative " + platformLabel + " users by country since tracking began. " +
+    if (scope.note) {
+      var note = document.createElement("p");
+      note.className = "user-metrics__details";
+      note.textContent = scope.note;
+      container.append(note);
+    }
+    container.append(renderChart(data.months, scope.platformLabel));
+    if (Array.isArray(data.countries) && data.countries.length && mapUrl) {
+      container.append(renderMap(data.countries, mapUrl, {
+        caption: scope.allTimeMapCaption + " (all time)",
+        ariaLabel: "World map of cumulative " + scope.platformLabel + " users by country since tracking began. " +
           "Values are listed in the table below the map.",
         tableSummary: "Cumulative users by country (table)"
       }));
     }
-    block.append(renderTable(data.months, currentMonthKey));
+    container.append(renderTable(data.months, currentMonthKey));
+  }
+
+  function renderWithTabs(block, scopes, isPeriod, blockIndex) {
+    block.textContent = "";
+
+    var panelId = "user-metrics-panel-" + blockIndex;
+    var tabs = document.createElement("div");
+    tabs.className = "user-metrics__tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Analytics properties");
+
+    var panel = document.createElement("div");
+    panel.id = panelId;
+    panel.className = "user-metrics__panel";
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("tabindex", "0");
+
+    var buttons = [];
+    var mapUrl = block.dataset.userMetricsMap || "";
+
+    function activateScope(index, focusTab) {
+      var scope = scopes[index];
+      if (!scope) {
+        return;
+      }
+      buttons.forEach(function (other, otherIndex) {
+        var isSelected = otherIndex === index;
+        other.classList.toggle("ab-domain-btn--active", isSelected);
+        other.setAttribute("aria-selected", isSelected ? "true" : "false");
+        other.setAttribute("tabindex", isSelected ? "0" : "-1");
+      });
+      panel.setAttribute("aria-labelledby", buttons[index].id);
+      if (isPeriod) {
+        renderPeriodContent(panel, mapUrl, scope);
+      } else {
+        renderAllTimeContent(panel, mapUrl, scope);
+      }
+      if (focusTab) {
+        buttons[index].focus();
+      }
+    }
+
+    scopes.forEach(function (scope, index) {
+      var isInitial = index === 0;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "user-metrics-tab-" + blockIndex + "-" + scope.id;
+      btn.className = "ab-domain-btn" + (isInitial ? " ab-domain-btn--active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", isInitial ? "true" : "false");
+      btn.setAttribute("aria-controls", panelId);
+      btn.setAttribute("tabindex", isInitial ? "0" : "-1");
+      btn.dataset.metricsScope = scope.id;
+
+      var label = document.createElement("span");
+      label.textContent = scope.label;
+      btn.append(label);
+
+      var count = document.createElement("span");
+      count.className = "ab-domain-count";
+      count.textContent = formatNumber(scope.count);
+      btn.append(count);
+
+      btn.addEventListener("click", function () {
+        activateScope(index, false);
+      });
+
+      btn.addEventListener("keydown", function (event) {
+        var nextIndex = null;
+        if (event.key === "ArrowRight") {
+          nextIndex = (index + 1) % scopes.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (index - 1 + scopes.length) % scopes.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = scopes.length - 1;
+        }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          activateScope(nextIndex, true);
+        }
+      });
+
+      buttons.push(btn);
+      tabs.append(btn);
+    });
+
+    block.append(tabs, panel);
+    activateScope(0, false);
+  }
+
+  function render(block, data, isFallback, blockIndex) {
+    var isPeriod = block.dataset.userMetricsView === "period";
+    var scopes = buildScopes(data, isPeriod, isFallback);
+    if (scopes) {
+      renderWithTabs(block, scopes, isPeriod, blockIndex);
+      return;
+    }
+
+    var singleScope = {
+      data: data,
+      platformLabel: isFallback ? "Neurodesk ecosystem" : "SCIGET",
+      sourceSuffix: isFallback ? " (neurodesk.org)" : "",
+      periodUnit: isFallback ? "Neurodesk ecosystem users" : "users",
+      totalUnit: isFallback ? "Neurodesk ecosystem users to date" : "users to date",
+      periodMapCaption: isFallback ? "Neurodesk ecosystem users by country" : "Users by country",
+      allTimeMapCaption: isFallback ? "Cumulative Neurodesk ecosystem users by country" : "Cumulative users by country"
+    };
+
+    var mapUrl = block.dataset.userMetricsMap || "";
+    var notice = renderNotice(block, isFallback);
+    if (isPeriod) {
+      renderPeriodContent(block, mapUrl, singleScope);
+    } else {
+      renderAllTimeContent(block, mapUrl, singleScope);
+    }
+    if (notice) {
+      block.prepend(notice);
+    }
   }
 
   function fetchJson(url, sameOrigin) {
@@ -664,7 +849,7 @@
       });
   }
 
-  var blocks = document.querySelectorAll("[data-user-metrics-url]");
+  var blocks = document.querySelectorAll("[data-user-metrics-url]:not([data-webapp-metrics-url])");
   if (!blocks.length) {
     return;
   }
@@ -675,20 +860,20 @@
   fetchJson(primaryUrl, true)
     .then(function (data) {
       if (data && !data.unavailable && Array.isArray(data.months) && data.months.length) {
-        blocks.forEach(function (block) {
-          render(block, data, false);
+        blocks.forEach(function (block, blockIndex) {
+          render(block, data, false, blockIndex);
         });
         return;
       }
       if (!fallbackUrl) {
-        blocks.forEach(function (block) {
-          render(block, data || { unavailable: true }, false);
+        blocks.forEach(function (block, blockIndex) {
+          render(block, data || { unavailable: true }, false, blockIndex);
         });
         return;
       }
       return fetchJson(fallbackUrl, false).then(function (fallbackData) {
-        blocks.forEach(function (block) {
-          render(block, fallbackData, true);
+        blocks.forEach(function (block, blockIndex) {
+          render(block, fallbackData, true, blockIndex);
         });
       });
     })
@@ -701,8 +886,8 @@
       }
       fetchJson(fallbackUrl, false)
         .then(function (fallbackData) {
-          blocks.forEach(function (block) {
-            render(block, fallbackData, true);
+          blocks.forEach(function (block, blockIndex) {
+            render(block, fallbackData, true, blockIndex);
           });
         })
         .catch(function () {
