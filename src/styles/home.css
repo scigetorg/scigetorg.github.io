@@ -445,6 +445,10 @@
 	line-height: 1.85;
 }
 
+.neurodesk .partner-links {
+	justify-content: flex-start;
+}
+
 .supporters {
 	text-align: center;
 }
