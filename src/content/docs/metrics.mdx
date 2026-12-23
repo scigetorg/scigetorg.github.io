@@ -5,15 +5,22 @@ description: User metrics, desktop app downloads, CVMFS container usage, webapp 
 
 SCIGET tracks usage across its web portals, browser-based webapp catalogues, desktop application releases, GitHub repositories, and the shared CVMFS and uptime infrastructure built with [Neurodesk](https://neurodesk.org/overview/metrics/).
 
+:::note[Metrics scope and methodology]
+- **Separate portal analytics:** The charts immediately below track **`sciget.org` production hosts only** (active since **April 2025**). Longer-running web analytics for **Neurodesk-hosted production sites** (active since **May 2023**, recording over 78,500 distinct GA4 `totalUsers` across 177 countries as of December 2026) are reported separately on [neurodesk.org/overview/metrics/](https://neurodesk.org/overview/metrics/).
+- **Web visitors vs. software runs:** Google Analytics 4 (GA4) measures website visitors, not direct local or HPC software executions. Monthly sums of `newUsers` can differ slightly from distinct `totalUsers`, and traffic from automated crawlers (including recent single-country spikes on `sciget.org`) is audited periodically.
+- **Deduplicated catalogue counts:** Across 8 containerised domain catalogues, SCIGET indexes **343 deduplicated containerised tools** (810 version-pinned builds; ~98% with Zenodo Container DOIs) plus **53 unique EESSI modules** (**394 combined unique tools**, accounting for overlap on `julia` and `napari`) and **265 unique browser Webapps** across 9 catalogues.
+- **Privacy:** CVMFS usage dashboards aggregate strictly k-anonymous mirror statistics—no IP addresses or cities are stored.
+:::
+
 ## User locations &mdash; past 30 days
 
-This map shows where users were recorded during the past 30 days on production sites.
+This map shows where web visitors were recorded during the past 30 days on `sciget.org` production hosts.
 
 <div
   class="user-metrics not-content"
   data-user-metrics-url="/data/user-metrics.json"
   data-user-metrics-fallback-url="https://neurodesk.org/data/user-metrics.json"
-  data-user-metrics-fallback-notice="SCIGET-specific GA4 export is not yet configured in this build. Showing shared Neurodesk ecosystem metrics (neurodesk.org) until sciget.org GA4 credentials are enabled."
+  data-user-metrics-fallback-notice="SCIGET-specific GA4 data was unavailable in this build. Showing Neurodesk-hosted web metrics (neurodesk.org) as fallback."
   data-user-metrics-map="/vendor/world.svg"
   data-user-metrics-view="period"
 >
@@ -22,13 +29,13 @@ This map shows where users were recorded during the past 30 days on production s
 
 ## Cumulative user metrics &mdash; all time
 
-The chart and map show cumulative users since tracking began. The table below lists new and cumulative users by month.
+The chart and map show cumulative web visitors on `sciget.org` since tracking began in April 2025. The table below lists new and cumulative users by month.
 
 <div
   class="user-metrics not-content"
   data-user-metrics-url="/data/user-metrics.json"
   data-user-metrics-fallback-url="https://neurodesk.org/data/user-metrics.json"
-  data-user-metrics-fallback-notice="SCIGET-specific GA4 export is not yet configured in this build. Showing shared Neurodesk ecosystem metrics (neurodesk.org) until sciget.org GA4 credentials are enabled."
+  data-user-metrics-fallback-notice="SCIGET-specific GA4 data was unavailable in this build. Showing Neurodesk-hosted web metrics (neurodesk.org) as fallback."
   data-user-metrics-map="/vendor/world.svg"
 >
   <span class="user-metrics__status">Loading user statistics...</span>

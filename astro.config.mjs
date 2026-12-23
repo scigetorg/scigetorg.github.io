@@ -14,6 +14,7 @@ export default defineConfig({
 		'/acknowledgment': '/acknowledgements/',
 		'/donate': '/sponsor/',
 		'/overview/metrics': '/metrics/',
+		'/history': '/about/#history-and-lineage',
 	},
 	integrations: [
 		starlight({
@@ -124,7 +125,9 @@ export default defineConfig({
 				{
 					label: 'About',
 					items: [
-						{ label: 'About SCIGET', link: '/about/' },
+						{ label: 'About & History', link: '/about/' },
+						{ label: 'Governance', link: '/governance/' },
+						{ label: 'POSI Self-Assessment', link: '/posi/' },
 						{ label: 'Metrics', link: '/metrics/' },
 						{ label: 'Acknowledgements', link: '/acknowledgements/' },
 					],

@@ -1,0 +1,65 @@
+---
+title: Governance
+description: Decision-making, legal hosting at The University of Queensland, core operational team, licensing clarity, and community governance transition for SCIGET (incorporating Neurodesk).
+---
+
+SCIGET (incorporating [Neurodesk](https://neurodesk.org)) is operated as a non-commercial, university-hosted open research infrastructure committed to open standards, transparent stewardship, and a transition toward broader international community governance.
+
+## Current decision-making and operational governance
+
+Today, day-to-day technical, release, security, and operational decisions are made by the **Co-Project Leads (Dr Steffen Bollmann and Aswin Narayanan)** and the **core operational team** at The University of Queensland (UQ) and partner Australian research facilities:
+
+- **Roadmap & technical changes:** Proposed openly via GitHub Issues, Pull Requests, and [GitHub Discussions](https://github.com/orgs/scigetorg/discussions) across the `scigetorg` and `neurodesk` GitHub organisations. Community members may propose new software containers, documentation improvements, or platform features at any time ([Contribute](/contribute/)).
+- **Releases & catalogue stewardship:** Reviewed and merged by core maintainers; automated CI tests and licence metadata checks run prior to publication.
+- **Expenditure & contracting:** Financial administration, grant compliance, and institutional agreements are governed under The University of Queensland's institutional policies and financial controls.
+- **Continuity & escalation:** Infrastructure operations are shared across a 9-person core team and backed institutionally by the **UQ Research Computing Centre (RCC)** so operational responsibility does not depend on a single individual.
+
+## Legal host and not-for-profit status
+
+SCIGET / Neurodesk is hosted and legally administered by **The University of Queensland (UQ)**, Australia:
+
+- **Legal status:** A public, not-for-profit university and body corporate governed by the *University of Queensland Act 1998 (Qld)*.
+- **Charity registration:** Registered charity with the Australian Charities and Not-for-profits Commission (ACNC), ABN `63 942 912 684`.
+- **US philanthropic support:** Supporters in the United States may also give through **The University of Queensland in America, Inc. (TUQIA)**, an independent US 501(c)(3) charity that accepts gifts in support of The University of Queensland, at the disposition of TUQIA's board of directors (see [Sponsor &amp; Donate](/sponsor/) for full tax-deductibility disclosures).
+- **Non-commercial, open-access principle:** Core software, container recipes, and public catalogue metadata remain free and openly accessible without paywalls. Hosted browser compute capacity depends on available funding and participating public e-infrastructure partners.
+- **Project non-lobbying commitment:** As a non-commercial academic infrastructure, the SCIGET / Neurodesk project does not lobby for regulatory change to cement narrow self-interest; its external engagement is restricted to open-science standards, FAIR software practices, and scholarly community advocacy.
+
+## Core operational team
+
+Our core team matches the public [Neurodesk / SCIGET Contributors directory](https://neurodesk.org/developers/contributors/):
+
+| Member | Focus Areas | Affiliation |
+| --- | --- | --- |
+| **Steffen Bollmann** | Co-Project Lead, system architecture, CVMFS deployment, partnerships | The University of Queensland |
+| **Aswin Narayanan** | Co-Project Lead, Core Infrastructure &amp; DevOps, Kubernetes/Play, build pipelines | National Imaging Facility / UQ |
+| **Thuy Dao** | Catalogue search, Sciget App GUI, interactive container tooling | The University of Queensland |
+| **Michèle Masson-Trottier** | Open science strategy, executable publishing (*Aperture Neuro*), documentation | The University of Queensland |
+| **Akshit Beniwal** | Cloud infrastructure, platform engineering, automated testing | The University of Queensland |
+| **Monika (Moni) Doerig** | Open education, interactive workflows (NeurodeskEDU), workshops | The University of Queensland |
+| **Kyle Mapue** | Cloud infrastructure and platform operations | The University of Queensland |
+| **Ashley Stewart** | Research software engineering, container recipes, scientific pipelines | The University of Queensland |
+| **Marshall Xu** | Application container development and scientific tooling | The University of Queensland |
+
+Institutional research-computing operations and hosting continuity are supported by the **UQ Research Computing Centre (RCC)** (with leadership from **Jake Carroll**). Broader community contributions from researchers and RSEs worldwide are credited on the [Contributors directory](https://neurodesk.org/developers/contributors/) and live repository activity graphs on [Metrics](/metrics/).
+
+## Transition to a Community Advisory Council (2027)
+
+Earlier phases of Neurodesk (including the ARDC AEDAPT platform project) were guided by a **Steering Committee**, **Scientific/Subject Expert Advisory Board**, and **Technical Advisory Board** listed on the [Contributors page](https://neurodesk.org/developers/contributors/). Those AEDAPT-era project governance bodies guided the initial neuroimaging and electrophysiology phases and are now transitioning into a broader, multi-domain **Community Advisory Council** planned to be seated in **2027** and facilitated through our [ARDC Phase 1 project](/acknowledgements/#current-project-funding-and-host-support):
+
+- **Intended composition:** Multi-disciplinary researchers, academic library and research-data-management (RDM) representatives, institutional supporters, federated compute/mirror partners (Europe, North America, Oceania), and dedicated **Global South / LMIC** community representation.
+- **Mandate & authority:** The Council will advise on multi-domain onboarding priorities, roadmap direction, equitable access, and annual POSI reviews. Legal, employment, and financial contracting authority remains with The University of Queensland as host institution.
+- **Transparency:** Once seated, the Council charter, membership roster, conflict-of-interest norms, and meeting summaries will be published openly on this site.
+
+## Open-source infrastructure and third-party licensing
+
+We distinguish clearly between **platform infrastructure code** and **third-party scientific software** catalogued for researchers:
+
+1. **Core infrastructure repositories:** Core execution, desktop, container-recipe, and cloud-orchestration repositories are released under permissive OSI-approved open-source licences—including **MIT** ([`sciget`](https://github.com/scigetorg/sciget), [`scidesktop`](https://github.com/scigetorg/scidesktop), [`neurodesktop`](https://github.com/neurodesk/neurodesktop), [`neurocontainers`](https://github.com/neurodesk/neurocontainers), [`neurocommand`](https://github.com/neurodesk/neurocommand), [`transparent-singularity`](https://github.com/neurodesk/transparent-singularity), [`webapps`](https://github.com/neurodesk/webapps)), **BSD-3-Clause** ([`neurodesk-app`](https://github.com/scigetorg/neurodesk-app), [`sciget-app-v2`](https://github.com/scigetorg/sciget-app-v2)), and **Apache-2.0** ([`sciget-cloud`](https://github.com/scigetorg/sciget-cloud)). Explicit licence coverage for supporting distribution-configuration, catalogue, packaging, and documentation repositories (`cvmfs-infrastructure`, `apps-catalog`, `homebrew-sciget`, and website repositories) is currently being audited and formalised.
+2. **Catalogued scientific tools:** Third-party scientific applications distributed through SCIGET retain their upstream authors' licences. While the majority carry OSI-approved open-source licences (such as Apache-2.0, MIT, BSD, GPL, LGPL, and MPL), some widely used scientific tools carry non-OSI academic, non-commercial, or vendor licences (for example, FSL, FreeSurfer, `CC-BY-NC-SA` tools, or Visual Studio Code), and a small subset have restricted or unresolved upstream metadata (`NOASSERTION`). Licences are recorded per build, periodically checked for metadata consistency in [`scigetorg/apps-catalog`](https://github.com/scigetorg/apps-catalog), and surfaced on the [Applications](/applications/) browser so researchers can verify and respect upstream terms.
+
+## Community standards, security, and privacy
+
+- **Code of Conduct:** SCIGET and Neurodesk share a [Community Code of Conduct](https://neurodesk.org/overview/code-of-conduct/) adapted from Contributor Covenant 2.0 and aligned with UQ Staff and Student Codes of Conduct, including confidential reporting channels.
+- **Security & vulnerability management:** Automated Python/Go dependency auditing is active across core build repositories, and automated container vulnerability scanning is being rolled out under ARDC Phase 1. Security issues on this site can be reported privately via [GitHub Security Advisories](https://github.com/scigetorg/scigetorg.github.io/security/advisories/new) (`/.well-known/security.txt`).
+- **Privacy practices:** CVMFS mirror usage statistics are strictly k-anonymous (no IP addresses or cities stored). On `sciget.org`, Google Analytics is intentionally excluded on `/sponsor/` so no third-party analytics scripts execute on that page (Donorbox is embedded in an isolated iframe for US gifts).
+- **POSI alignment:** See our candid principle-by-principle [POSI v2.0 Self-Assessment](/posi/).

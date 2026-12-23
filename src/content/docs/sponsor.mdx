@@ -1,19 +1,74 @@
 ---
 title: Sponsor & Donate
-description: Support SCIGET through donations, institutional sponsorships, or infrastructure contributions.
+description: Support SCIGET (incorporating Neurodesk) through individual donations, institutional memberships, or cloud and CI sponsorship.
 ---
 
-SCIGET is an open-source platform developed by the team behind [Neurodesk](https://neurodesk.org) at The University of Queensland. We rely on grants, sponsorships, and community donations to cover our cloud hosting, container build, and distribution infrastructure costs.
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
 
-Financial donations for SCIGET are currently processed through The University of Queensland's **Neurodesk** fund, which directly supports the shared team and open infrastructure powering both Neurodesk and SCIGET. Choose the option below that matches your location:
+**SCIGET (incorporating [Neurodesk](https://neurodesk.org))** is non-commercial, university-hosted open research infrastructure at **The University of Queensland (UQ)**. With our primary international maintenance grant (EOSS Cycle 6) concluded in September 2026 and current national project funding winding down in 2027, community and institutional support is essential to sustain core maintenance, security, and global software distribution.
 
-## For supporters outside the United States
+## Ways to support SCIGET
+
+<CardGrid>
+	<Card title="Donate (Outside the US)" icon="heart">
+		Make a one-off or recurring gift through **UQ Giving** (Neurodesk fund), supporting the shared open infrastructure powering Neurodesk and SCIGET.
+
+		<LinkButton href="https://donations.uq.edu.au/EAINNEUR" target="_blank" rel="noopener noreferrer" icon="external">Donate via UQ Giving</LinkButton>
+	</Card>
+
+	<Card title="Donate (US 501(c)(3))" icon="approve-check-circle">
+		Give in USD through **TUQIA**, an independent US 501(c)(3) charity accepting tax-deductible gifts in support of The University of Queensland.
+
+		<LinkButton href="#for-supporters-in-the-united-states" icon="down-caret">Use US donation form</LinkButton>
+	</Card>
+
+	<Card title="Universities, Libraries & Consortia" icon="open-book">
+		Support core software stewardship via annual institutional pledges arranged **directly with UQ** (separate from charitable donations).
+
+		<LinkButton href="#institutional-and-library-support" variant="secondary" icon="right-arrow">Institutional support</LinkButton>
+	</Card>
+
+	<Card title="Cloud, Mirror & CI Partners" icon="rocket">
+		Sponsor in-kind CVMFS Stratum 1 mirror hosting, federated public cloud allocations, or container CI build capacity.
+
+		<LinkButton href="mailto:s.bollmann@uq.edu.au?subject=SCIGET%20Infrastructure%20Sponsorship" variant="secondary" icon="email">Contact the team</LinkButton>
+	</Card>
+</CardGrid>
+
+:::note[Open access commitment]
+Core software, container recipes, and public catalogue metadata remain free and openly accessible without paywalls. Hosted browser compute capacity depends on available funding and participating public e-infrastructure partners.
+:::
+
+## Institutional and library support
+
+Universities, academic libraries, research-data-management (RDM) teams, consortia, and funders sustain the shared open execution layer that makes open data repositories and open-access publications reproducible.
+
+- **What pledges fund:** Core container maintenance, automated dependency auditing, rollout of container vulnerability scanning, international CVMFS/EESSI distribution reliability, persistent Zenodo DOI metadata, open training resources, and community governance.
+- **What pledges do NOT fund:** Open-ended researcher cloud compute bills—hosted compute remains federated and contributed in-kind by public research e-infrastructures (EGI Federation, NSF Jetstream2, ARDC Nectar) and institutional HPC centres.
+- **Arranging a pledge:** Institutional memberships, consortium partnerships, and in-kind infrastructure agreements are arranged **directly with The University of Queensland** (separately from UQ Giving or Donorbox gifts). Contact Co-Project Lead Dr Steffen Bollmann at [s.bollmann@uq.edu.au](mailto:s.bollmann@uq.edu.au) or start a thread on [GitHub Discussions](https://github.com/orgs/scigetorg/discussions).
+
+### Planned non-gated institutional benefits (2027–2029)
+
+To support collective stewardship without paywalled features, compute guarantees, or custom SLAs, our Institutional Supporter Programme includes planned library-aligned benefits:
+
+- **Library Workshop Kit on Reproducing Published Computational Research *(planned)*:** Reusable, open-licensed workshop curricula, Data Management Plan (DMP) / FAIR4RS boilerplate text, and browser-ready exercises using open datasets (such as OpenNeuro and DANDI).
+- **Privacy-preserving, ROR-aligned institutional impact summaries *(planned)*:** Annual aggregated institutional reporting aligned with [ROR](https://ror.org/) identifiers, built on an explicit opt-in and privacy-thresholded methodology (as CVMFS telemetry stores no IP addresses).
+- **Community Advisory Council participation *(planned)*:** Opportunity to nominate or participate in our international Community Advisory Council (seating in 2027, facilitated through our [ARDC Phase 1 project](/acknowledgements/#current-project-funding-and-host-support)) and annual roadmap consultations.
+- **Reduced or waived suggested contributions for LMIC / resource-constrained institutions *(planned)*:** Keeping institutional recognition and governance participation inclusive worldwide.
+
+Review our legal hosting, core team, and open-infrastructure commitments on [Governance](/governance/) and [POSI Self-Assessment](/posi/).
+
+## Individual charitable donations
+
+Individual philanthropic gifts are processed through The University of Queensland's **Neurodesk** charitable fund in support of the shared open infrastructure powering Neurodesk and SCIGET.
+
+### For supporters outside the United States
 
 Donate securely through UQ Giving: <a href="https://donations.uq.edu.au/EAINNEUR" target="_blank" rel="noopener noreferrer"><strong>Donate via UQ Giving</strong></a> (opens in a new tab).
 
-## For supporters in the United States
+### For supporters in the United States
 
-This option is tax-deductible in the United States. The form below pre-selects the **Neurodesk** UQ fund that supports SCIGET and Neurodesk infrastructure:
+Supporters in the United States can give through **The University of Queensland in America, Inc. ("TUQIA")**, an independent US 501(c)(3) charity that accepts gifts in support of The University of Queensland. The form below pre-selects the **Neurodesk** UQ fund designation:
 
 <iframe
 	src="https://donorbox.org/embed/tuqia-donations?designation=Neurodesk"
@@ -32,15 +87,13 @@ The University of Queensland in America, Inc. ("TUQIA"), E.I. Number 27-4495703,
 
 A receipt will be issued for all gifts. All gifts to TUQIA are processed in US dollars and are tax-deductible in the United States to the extent allowed by law.
 
-## Institutional and infrastructure sponsorship
+## Current funders and partners
 
-Organisations, research facilities, and cloud or CI providers can also sponsor SCIGET through compute credits, build infrastructure, hosting, or institutional partnerships. Start a conversation on [GitHub Discussions](https://github.com/orgs/scigetorg/discussions) to connect with the maintainers.
-
-See the grants, research clouds, and sponsors already supporting this work on our [Acknowledgements](/acknowledgements/) page.
+See active and historical grants, federated research clouds, and in-kind sponsors on our [Acknowledgements](/acknowledgements/) page.
 
 ## Thank you
 
-Thank you for supporting open scientific infrastructure. If you are using a Neurodesk / Neurodesktop session, you can run this command inside your environment to hide the donation reminder banner:
+Thank you for supporting open scientific infrastructure. If you are using a Neurodesk / Scidesktop session, you can run this command inside your environment to hide the donation reminder banner:
 
 ```bash
 touch ~/.config/neurodesk_supporter
