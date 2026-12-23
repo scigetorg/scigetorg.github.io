@@ -6,6 +6,7 @@ allowBuilds:
 # Astro/Starlight pull these in indirectly and lag the fixed releases.
 overrides:
   '@babel/core': ^8.0.0
+  domutils: '>=4.1.0'
   js-yaml: ^4.3.2
   postcss: ^8.5.25
   sharp: ^0.35.5
