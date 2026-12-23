@@ -400,7 +400,7 @@ export function summarizeReleases(rawReleases: unknown): ReleaseDownloadSummary[
 	const summarized: ReleaseDownloadSummary[] = [];
 	for (const release of rawReleases) {
 		if (!isRecord(release)) continue;
-		if (release.draft === true) continue;
+		if (release.draft === true || release.prerelease === true) continue;
 		const tag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
 		const publishedAt =
 			typeof release.published_at === 'string' ? release.published_at.trim() : '';

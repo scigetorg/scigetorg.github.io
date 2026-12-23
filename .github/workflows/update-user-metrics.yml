@@ -1,8 +1,9 @@
 name: Update User Metrics
 
-# Refreshes public/data/user-metrics.json from the GA4 Data API using either
-# GCP Workload Identity Federation (recommended: GCP_WORKLOAD_IDENTITY_PROVIDER
-# and GCP_SERVICE_ACCOUNT repository variables) or the legacy
+# Refreshes public/data/user-metrics.json from the SCIGET GA4 Data API (merged
+# with published neurodesk.org user metrics) using either GCP Workload Identity
+# Federation (recommended: GCP_WORKLOAD_IDENTITY_PROVIDER and
+# GCP_SERVICE_ACCOUNT repository variables) or the legacy
 # GA4_SERVICE_ACCOUNT_KEY secret alongside GA4_PROPERTY_ID.
 # Committing an updated snapshot to main triggers Cloudflare Pages to redeploy
 # sciget.org with fresh GA4, webapp, and app-download metrics.
