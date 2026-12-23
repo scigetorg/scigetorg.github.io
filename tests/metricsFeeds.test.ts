@@ -160,11 +160,12 @@ test('nextLinkUrl parses GitHub API pagination and rejects other origins', () =>
 	assert.equal(nextLinkUrl(null), null);
 });
 
-test('summarizeReleases skips drafts, aggregates OS counts, and sorts chronologically', () => {
+test('summarizeReleases skips drafts and prereleases, aggregates OS counts, and sorts chronologically', () => {
 	const releases = summarizeReleases([
 		{
 			tag_name: 'v2.2.0',
 			draft: false,
+			prerelease: false,
 			published_at: '2026-10-22T05:06:03Z',
 			assets: [
 				{ name: 'latest.yml', download_count: 500 },
@@ -178,12 +179,21 @@ test('summarizeReleases skips drafts, aggregates OS counts, and sorts chronologi
 		{
 			tag_name: 'v2.3.0-draft',
 			draft: true,
+			prerelease: false,
 			published_at: '2026-11-01T00:00:00Z',
 			assets: [{ name: 'ScigetApp-Setup-Windows.exe', download_count: 999 }],
 		},
 		{
+			tag_name: 'v2.3.0',
+			draft: false,
+			prerelease: true,
+			published_at: '2026-12-15T23:26:57Z',
+			assets: [{ name: 'ScigetApp-Setup-Windows.exe', download_count: 0 }],
+		},
+		{
 			tag_name: 'v2.1.0',
 			draft: false,
+			prerelease: false,
 			published_at: '2026-10-09T07:11:02Z',
 			assets: [{ name: 'NeurodeskApp-Setup-Windows.exe', download_count: 176 }],
 		},

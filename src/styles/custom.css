@@ -1543,6 +1543,16 @@ a.add-tool-button:hover {
 	color: var(--um-muted);
 }
 
+.app-downloads__bar--current {
+	fill-opacity: 0.7;
+}
+
+.app-downloads__bar-highlight {
+	fill: var(--sl-color-gray-6);
+	fill-opacity: 0.55;
+	pointer-events: none;
+}
+
 .app-downloads details > summary {
 	color: var(--um-muted);
 	font-size: 0.9rem;
