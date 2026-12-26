@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-25T03:06:34Z",
+  "generatedAt": "2026-12-26T03:06:08Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
   "includedProperties": [
     "sciget.org",
     "neurodesk.org"
   ],
-  "totalUsers": 80786,
-  "periodUsers": 5466,
-  "periodSessions": 7084,
-  "periodPageViews": 12794,
+  "totalUsers": 80809,
+  "periodUsers": 5459,
+  "periodSessions": 7091,
+  "periodPageViews": 12856,
   "months": [
     {
       "month": "2023-05",
@@ -228,35 +228,35 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 4111,
-      "cumulativeUsers": 81921
+      "newUsers": 4134,
+      "cumulativeUsers": 81944
     }
   ],
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "users": 18699
+      "users": 18702
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 12751
+      "users": 12753
     },
     {
       "code": "CN",
       "name": "China",
-      "users": 11952
+      "users": 11967
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 6615
+      "users": 6616
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 3998
+      "users": 3999
     },
     {
       "code": "GB",
@@ -281,7 +281,7 @@
     {
       "code": "IT",
       "name": "Italy",
-      "users": 1350
+      "users": 1351
     },
     {
       "code": "NL",
@@ -1123,22 +1123,22 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 1379
+      "users": 1381
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 1027
+      "users": 1021
     },
     {
       "code": "CN",
       "name": "China",
-      "users": 957
+      "users": 955
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 342
+      "users": 343
     },
     {
       "code": "DE",
@@ -1153,7 +1153,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 143
+      "users": 142
     },
     {
       "code": "FR",
@@ -1171,19 +1171,19 @@
       "users": 92
     },
     {
-      "code": "NL",
-      "name": "Netherlands",
-      "users": 73
-    },
-    {
       "code": "IT",
       "name": "Italy",
+      "users": 72
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
       "users": 71
     },
     {
       "code": "JP",
       "name": "Japan",
-      "users": 69
+      "users": 68
     },
     {
       "code": "MX",
@@ -1241,14 +1241,14 @@
       "users": 23
     },
     {
-      "code": "RU",
-      "name": "Russia",
-      "users": 23
-    },
-    {
       "code": "VN",
       "name": "Vietnam",
       "users": 23
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "users": 22
     },
     {
       "code": "CO",
@@ -1391,6 +1391,11 @@
       "users": 5
     },
     {
+      "code": "RO",
+      "name": "Romania",
+      "users": 5
+    },
+    {
       "code": "TH",
       "name": "Thailand",
       "users": 5
@@ -1398,6 +1403,11 @@
     {
       "code": "TN",
       "name": "Tunisia",
+      "users": 5
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
       "users": 5
     },
     {
@@ -1413,16 +1423,6 @@
     {
       "code": "QA",
       "name": "Qatar",
-      "users": 4
-    },
-    {
-      "code": "RO",
-      "name": "Romania",
-      "users": 4
-    },
-    {
-      "code": "UA",
-      "name": "Ukraine",
       "users": 4
     },
     {
@@ -1481,6 +1481,11 @@
       "users": 3
     },
     {
+      "code": "NO",
+      "name": "Norway",
+      "users": 3
+    },
+    {
       "code": "UZ",
       "name": "Uzbekistan",
       "users": 3
@@ -1513,11 +1518,6 @@
     {
       "code": "JO",
       "name": "Jordan",
-      "users": 2
-    },
-    {
-      "code": "NO",
-      "name": "Norway",
       "users": 2
     },
     {
@@ -1649,11 +1649,11 @@
   "sources": {
     "sciget": {
       "label": "sciget.org",
-      "generatedAt": "2026-12-25T03:06:34Z",
-      "totalUsers": 1990,
-      "periodUsers": 897,
-      "periodSessions": 1051,
-      "periodPageViews": 1359,
+      "generatedAt": "2026-12-26T03:06:08Z",
+      "totalUsers": 2013,
+      "periodUsers": 890,
+      "periodSessions": 1058,
+      "periodPageViews": 1421,
       "months": [
         {
           "month": "2025-04",
@@ -1732,35 +1732,35 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 700,
-          "cumulativeUsers": 1989
+          "newUsers": 723,
+          "cumulativeUsers": 2012
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 1076
+          "users": 1091
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 369
+          "users": 372
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 214
+          "users": 215
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "users": 50
+          "users": 52
         },
         {
           "code": "DE",
           "name": "Germany",
-          "users": 41
+          "users": 42
         },
         {
           "code": "NL",
@@ -1773,13 +1773,13 @@
           "users": 25
         },
         {
-          "code": "IE",
-          "name": "Ireland",
-          "users": 17
-        },
-        {
           "code": "IT",
           "name": "Italy",
+          "users": 18
+        },
+        {
+          "code": "IE",
+          "name": "Ireland",
           "users": 17
         },
         {
@@ -2042,46 +2042,46 @@
         {
           "code": "CN",
           "name": "China",
-          "users": 564
+          "users": 562
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 106
+          "users": 100
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 74
+          "users": 75
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "users": 25
+          "users": 27
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "users": 22
+          "users": 20
         },
         {
           "code": "IT",
           "name": "Italy",
-          "users": 15
+          "users": 16
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "users": 14
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "users": 10
+          "users": 13
         },
         {
           "code": "DE",
           "name": "Germany",
+          "users": 9
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "users": 9
         },
         {
@@ -2225,8 +2225,13 @@
           "users": 1
         },
         {
-          "code": "RU",
-          "name": "Russia",
+          "code": "NO",
+          "name": "Norway",
+          "users": 1
+        },
+        {
+          "code": "RO",
+          "name": "Romania",
           "users": 1
         },
         {
@@ -2242,6 +2247,11 @@
         {
           "code": "TW",
           "name": "Taiwan",
+          "users": 1
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
           "users": 1
         }
       ]
@@ -3878,22 +3888,22 @@
         ]
       },
       "trackingStartDate": "2026-12-24",
-      "totalUsers": 5,
-      "periodUsers": 3,
-      "periodSessions": 5,
-      "periodPageViews": 20,
+      "totalUsers": 6,
+      "periodUsers": 6,
+      "periodSessions": 20,
+      "periodPageViews": 92,
       "months": [
         {
           "month": "2026-12",
-          "newUsers": 3,
-          "cumulativeUsers": 3
+          "newUsers": 4,
+          "cumulativeUsers": 4
         }
       ],
       "countries": [
         {
           "code": "AU",
           "name": "Australia",
-          "users": 5
+          "users": 6
         }
       ]
     },
@@ -3945,10 +3955,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 1147,
-      "periodUsers": 619,
-      "periodSessions": 701,
-      "periodPageViews": 764,
+      "totalUsers": 1159,
+      "periodUsers": 613,
+      "periodSessions": 697,
+      "periodPageViews": 758,
       "months": [
         {
           "month": "2026-11",
@@ -3957,15 +3967,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 484,
-          "cumulativeUsers": 1146
+          "newUsers": 496,
+          "cumulativeUsers": 1158
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 986
+          "users": 996
         },
         {
           "code": "US",
@@ -3975,7 +3985,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "users": 16
+          "users": 17
         },
         {
           "code": "AU",
@@ -4005,7 +4015,7 @@
         {
           "code": "DE",
           "name": "Germany",
-          "users": 5
+          "users": 6
         },
         {
           "code": "ES",
@@ -4603,6 +4613,61 @@
       ]
     },
     {
+      "id": "webapp-msk-dce-mri",
+      "name": "DCE-MRI",
+      "url": "https://mskapps.sciget.org/dce-mri/",
+      "description": "DCE-MRI hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dce-mri",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dce-mri/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-msk-elastix",
       "name": "elastix",
       "url": "https://mskapps.sciget.org/elastix/",
@@ -4639,6 +4704,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/elastix/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-msk-table-profile",
+      "name": "Table Profile",
+      "url": "https://mskapps.sciget.org/table-profile/",
+      "description": "Table Profile hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/table-profile",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/table-profile/",
                         "caseSensitive": false
                       }
                     }
@@ -4723,116 +4843,6 @@
           "users": 1
         }
       ]
-    },
-    {
-      "id": "webapp-msk-table-profile",
-      "name": "Table Profile",
-      "url": "https://mskapps.sciget.org/table-profile/",
-      "description": "Table Profile hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/table-profile",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/table-profile/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-msk-dce-mri",
-      "name": "DCE-MRI",
-      "url": "https://mskapps.sciget.org/dce-mri/",
-      "description": "DCE-MRI hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dce-mri",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dce-mri/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
     },
     {
       "id": "webapp-msk-ivim-dki",
@@ -5469,6 +5479,67 @@
       "countries": []
     },
     {
+      "id": "webapp-msk-pc-flow",
+      "name": "PC-MRI Flow Quantification",
+      "url": "https://mskapps.sciget.org/pc-flow/",
+      "description": "PC-MRI Flow Quantification hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/pc-flow",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/pc-flow/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-25",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [],
+      "countries": [
+        {
+          "code": "IT",
+          "name": "Italy",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-msk-radiomics",
       "name": "Radiomics",
       "url": "https://mskapps.sciget.org/radiomics/",
@@ -5909,61 +5980,6 @@
       "countries": []
     },
     {
-      "id": "webapp-msk-pc-flow",
-      "name": "PC-MRI Flow Quantification",
-      "url": "https://mskapps.sciget.org/pc-flow/",
-      "description": "PC-MRI Flow Quantification hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/pc-flow",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/pc-flow/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-msk-r2star-iron",
       "name": "R2* & Iron",
       "url": "https://mskapps.sciget.org/r2star-iron/",
@@ -6330,7 +6346,7 @@
         }
       },
       "trackingStartDate": "2026-11-12",
-      "totalUsers": 6,
+      "totalUsers": 7,
       "periodUsers": 6,
       "periodSessions": 10,
       "periodPageViews": 11,
@@ -6350,7 +6366,7 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 3
+          "users": 4
         },
         {
           "code": "AT",
@@ -6417,18 +6433,23 @@
         }
       },
       "trackingStartDate": "2026-12-04",
-      "totalUsers": 9,
-      "periodUsers": 8,
-      "periodSessions": 10,
-      "periodPageViews": 11,
+      "totalUsers": 10,
+      "periodUsers": 10,
+      "periodSessions": 12,
+      "periodPageViews": 14,
       "months": [
         {
           "month": "2026-12",
-          "newUsers": 8,
-          "cumulativeUsers": 8
+          "newUsers": 9,
+          "cumulativeUsers": 9
         }
       ],
       "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 2
+        },
         {
           "code": "CL",
           "name": "Chile",
@@ -6467,11 +6488,6 @@
         {
           "code": "NO",
           "name": "Norway",
-          "users": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
           "users": 1
         }
       ]
@@ -6723,9 +6739,9 @@
       },
       "trackingStartDate": "2026-12-09",
       "totalUsers": 3,
-      "periodUsers": 2,
-      "periodSessions": 2,
-      "periodPageViews": 2,
+      "periodUsers": 3,
+      "periodSessions": 3,
+      "periodPageViews": 3,
       "months": [
         {
           "month": "2026-12",
@@ -7288,73 +7304,6 @@
       ]
     },
     {
-      "id": "webapp-microscopy-omezarr-convert",
-      "name": "OME-Zarr Converter",
-      "url": "https://microscopyapps.sciget.org/omezarr-convert/",
-      "description": "OME-Zarr Converter hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/omezarr-convert",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/omezarr-convert/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "JP",
-          "name": "Japan",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-microscopy-cell-tracker",
       "name": "Cell Tracker",
       "url": "https://microscopyapps.sciget.org/cell-tracker/",
@@ -7744,6 +7693,73 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-microscopy-omezarr-convert",
+      "name": "OME-Zarr Converter",
+      "url": "https://microscopyapps.sciget.org/omezarr-convert/",
+      "description": "OME-Zarr Converter hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/omezarr-convert",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/omezarr-convert/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-microscopy-spot-detection",
@@ -8325,9 +8341,9 @@
       },
       "trackingStartDate": "2026-11-25",
       "totalUsers": 7,
-      "periodUsers": 7,
-      "periodSessions": 8,
-      "periodPageViews": 9,
+      "periodUsers": 5,
+      "periodSessions": 6,
+      "periodPageViews": 7,
       "months": [
         {
           "month": "2026-11",
@@ -8349,6 +8365,73 @@
         {
           "code": "NL",
           "name": "Netherlands",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-preclinical-dce-mri",
+      "name": "DCE-MRI",
+      "url": "https://preclinicalapps.sciget.org/dce-mri/",
+      "description": "DCE-MRI hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dce-mri",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dce-mri/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-20",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 2,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "BR",
+          "name": "Brazil",
           "users": 1
         }
       ]
@@ -8407,122 +8490,6 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
-    },
-    {
-      "id": "webapp-preclinical-dicomview",
-      "name": "DICOM View",
-      "url": "https://preclinicalapps.sciget.org/dicomview/",
-      "description": "DICOM View hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dicomview",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dicomview/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-dwidenoise",
-      "name": "Dwidenoise",
-      "url": "https://preclinicalapps.sciget.org/dwidenoise/",
-      "description": "Dwidenoise hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dwidenoise",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dwidenoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 1
-        }
-      ]
     },
     {
       "id": "webapp-preclinical-table-profile",
@@ -8647,73 +8614,6 @@
       ]
     },
     {
-      "id": "webapp-preclinical-dce-mri",
-      "name": "DCE-MRI",
-      "url": "https://preclinicalapps.sciget.org/dce-mri/",
-      "description": "DCE-MRI hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dce-mri",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dce-mri/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-12-20",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 2,
-      "months": [
-        {
-          "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "BR",
-          "name": "Brazil",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-preclinical-degibbs",
       "name": "Degibbs",
       "url": "https://preclinicalapps.sciget.org/degibbs/",
@@ -8767,6 +8667,122 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-preclinical-dicomview",
+      "name": "DICOM View",
+      "url": "https://preclinicalapps.sciget.org/dicomview/",
+      "description": "DICOM View hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dicomview",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dicomview/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-dwidenoise",
+      "name": "Dwidenoise",
+      "url": "https://preclinicalapps.sciget.org/dwidenoise/",
+      "description": "Dwidenoise hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dwidenoise",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dwidenoise/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-preclinical-ivim-dki",
@@ -9496,6 +9512,61 @@
       "countries": []
     },
     {
+      "id": "webapp-preclinical-dsc-mri",
+      "name": "DSC-MRI Brain Perfusion",
+      "url": "https://preclinicalapps.sciget.org/dsc-mri/",
+      "description": "DSC-MRI Brain Perfusion hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dsc-mri",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dsc-mri/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-preclinical-histogram",
       "name": "Histogram",
       "url": "https://preclinicalapps.sciget.org/histogram/",
@@ -9642,6 +9713,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/neuromorph/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-pc-flow",
+      "name": "PC-MRI Flow Quantification",
+      "url": "https://preclinicalapps.sciget.org/pc-flow/",
+      "description": "PC-MRI Flow Quantification hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/pc-flow",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/pc-flow/",
                         "caseSensitive": false
                       }
                     }
@@ -10101,61 +10227,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-dsc-mri",
-      "name": "DSC-MRI Brain Perfusion",
-      "url": "https://preclinicalapps.sciget.org/dsc-mri/",
-      "description": "DSC-MRI Brain Perfusion hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dsc-mri",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dsc-mri/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-flim-phasor",
       "name": "FLIM Phasor",
       "url": "https://preclinicalapps.sciget.org/flim-phasor/",
@@ -10412,61 +10483,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/myelin-water/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-pc-flow",
-      "name": "PC-MRI Flow Quantification",
-      "url": "https://preclinicalapps.sciget.org/pc-flow/",
-      "description": "PC-MRI Flow Quantification hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/pc-flow",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/pc-flow/",
                         "caseSensitive": false
                       }
                     }
@@ -10871,73 +10887,6 @@
       "countries": []
     },
     {
-      "id": "webapp-dermatology-derm-compare",
-      "name": "DermCompare",
-      "url": "https://dermatologyapps.sciget.org/derm-compare/",
-      "description": "DermCompare hosted SCIGET Dermatology webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dermatologyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/derm-compare",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/derm-compare/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 1,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 2,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-dermatology-dermvit",
       "name": "DermViT",
       "url": "https://dermatologyapps.sciget.org/dermvit/",
@@ -11122,6 +11071,73 @@
         {
           "code": "CN",
           "name": "China",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-dermatology-derm-compare",
+      "name": "DermCompare",
+      "url": "https://dermatologyapps.sciget.org/derm-compare/",
+      "description": "DermCompare hosted SCIGET Dermatology webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dermatologyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/derm-compare",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/derm-compare/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
           "users": 1
         }
       ]
@@ -11512,61 +11528,6 @@
       "countries": []
     },
     {
-      "id": "webapp-dental-dicomview",
-      "name": "DICOM View",
-      "url": "https://dentalapps.sciget.org/dicomview/",
-      "description": "DICOM View hosted SCIGET Dental webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dentalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dicomview",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dicomview/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-dental-table-profile",
       "name": "Table Profile",
       "url": "https://dentalapps.sciget.org/table-profile/",
@@ -11603,6 +11564,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/table-profile/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dental-dicomview",
+      "name": "DICOM View",
+      "url": "https://dentalapps.sciget.org/dicomview/",
+      "description": "DICOM View hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dicomview",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dicomview/",
                         "caseSensitive": false
                       }
                     }
@@ -11797,9 +11813,9 @@
       },
       "trackingStartDate": "2026-12-25",
       "totalUsers": 2,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
       "months": [
         {
           "month": "2026-12",
