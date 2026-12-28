@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-27T03:06:42Z",
+  "generatedAt": "2026-12-28T03:07:17Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
   "includedProperties": [
     "sciget.org",
     "neurodesk.org"
   ],
-  "totalUsers": 80831,
-  "periodUsers": 5443,
-  "periodSessions": 7065,
-  "periodPageViews": 12808,
+  "totalUsers": 80849,
+  "periodUsers": 5422,
+  "periodSessions": 7053,
+  "periodPageViews": 12830,
   "months": [
     {
       "month": "2023-05",
@@ -228,15 +228,15 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 4155,
-      "cumulativeUsers": 81965
+      "newUsers": 4173,
+      "cumulativeUsers": 81983
     }
   ],
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "users": 18705
+      "users": 18708
     },
     {
       "code": "SG",
@@ -246,17 +246,17 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 11978
+      "users": 11991
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 6618
+      "users": 6619
     },
     {
       "code": "DE",
       "name": "Germany",
-      "users": 4000
+      "users": 4001
     },
     {
       "code": "GB",
@@ -1123,22 +1123,22 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 1378
+      "users": 1377
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 1022
+      "users": 1020
     },
     {
       "code": "CN",
       "name": "China",
-      "users": 948
+      "users": 939
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 339
+      "users": 333
     },
     {
       "code": "DE",
@@ -1178,7 +1178,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 70
+      "users": 69
     },
     {
       "code": "JP",
@@ -1296,13 +1296,13 @@
       "users": 12
     },
     {
-      "code": "FI",
-      "name": "Finland",
-      "users": 11
-    },
-    {
       "code": "SA",
       "name": "Saudi Arabia",
+      "users": 12
+    },
+    {
+      "code": "FI",
+      "name": "Finland",
       "users": 11
     },
     {
@@ -1486,11 +1486,6 @@
       "users": 3
     },
     {
-      "code": "AL",
-      "name": "Albania",
-      "users": 2
-    },
-    {
       "code": "CR",
       "name": "Costa Rica",
       "users": 2
@@ -1536,13 +1531,13 @@
       "users": 2
     },
     {
-      "code": "AO",
-      "name": "Angola",
+      "code": "AL",
+      "name": "Albania",
       "users": 1
     },
     {
-      "code": "AM",
-      "name": "Armenia",
+      "code": "AO",
+      "name": "Angola",
       "users": 1
     },
     {
@@ -1649,11 +1644,11 @@
   "sources": {
     "sciget": {
       "label": "sciget.org",
-      "generatedAt": "2026-12-27T03:06:42Z",
-      "totalUsers": 2035,
-      "periodUsers": 874,
-      "periodSessions": 1032,
-      "periodPageViews": 1373,
+      "generatedAt": "2026-12-28T03:07:17Z",
+      "totalUsers": 2053,
+      "periodUsers": 853,
+      "periodSessions": 1020,
+      "periodPageViews": 1395,
       "months": [
         {
           "month": "2025-04",
@@ -1732,25 +1727,25 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 744,
-          "cumulativeUsers": 2033
+          "newUsers": 762,
+          "cumulativeUsers": 2051
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 1102
+          "users": 1115
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 375
+          "users": 378
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 217
+          "users": 218
         },
         {
           "code": "SG",
@@ -1760,7 +1755,7 @@
         {
           "code": "DE",
           "name": "Germany",
-          "users": 43
+          "users": 44
         },
         {
           "code": "NL",
@@ -2042,27 +2037,27 @@
         {
           "code": "CN",
           "name": "China",
-          "users": 555
+          "users": 546
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 101
+          "users": 99
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 71
+          "users": 65
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "users": 24
+          "users": 23
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "users": 19
+          "users": 18
         },
         {
           "code": "GB",
@@ -2170,16 +2165,6 @@
           "users": 1
         },
         {
-          "code": "AL",
-          "name": "Albania",
-          "users": 1
-        },
-        {
-          "code": "AM",
-          "name": "Armenia",
-          "users": 1
-        },
-        {
           "code": "BD",
           "name": "Bangladesh",
           "users": 1
@@ -2232,6 +2217,11 @@
         {
           "code": "RO",
           "name": "Romania",
+          "users": 1
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabia",
           "users": 1
         },
         {
@@ -3888,10 +3878,10 @@
         ]
       },
       "trackingStartDate": "2026-12-24",
-      "totalUsers": 8,
-      "periodUsers": 8,
-      "periodSessions": 22,
-      "periodPageViews": 98,
+      "totalUsers": 9,
+      "periodUsers": 9,
+      "periodSessions": 28,
+      "periodPageViews": 143,
       "months": [
         {
           "month": "2026-12",
@@ -3903,7 +3893,7 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 8
+          "users": 9
         }
       ]
     },
@@ -3955,10 +3945,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 1172,
-      "periodUsers": 603,
-      "periodSessions": 685,
-      "periodPageViews": 746,
+      "totalUsers": 1186,
+      "periodUsers": 591,
+      "periodSessions": 676,
+      "periodPageViews": 736,
       "months": [
         {
           "month": "2026-11",
@@ -3967,15 +3957,15 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 508,
-          "cumulativeUsers": 1170
+          "newUsers": 522,
+          "cumulativeUsers": 1184
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 1007
+          "users": 1020
         },
         {
           "code": "US",
@@ -4008,14 +3998,14 @@
           "users": 9
         },
         {
-          "code": "JP",
-          "name": "Japan",
+          "code": "DE",
+          "name": "Germany",
           "users": 7
         },
         {
-          "code": "DE",
-          "name": "Germany",
-          "users": 6
+          "code": "JP",
+          "name": "Japan",
+          "users": 7
         },
         {
           "code": "ES",
@@ -4327,9 +4317,9 @@
       },
       "trackingStartDate": "2026-12-27",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [],
       "countries": [
         {
@@ -4574,7 +4564,7 @@
         }
       },
       "trackingStartDate": "2026-11-18",
-      "totalUsers": 9,
+      "totalUsers": 10,
       "periodUsers": 8,
       "periodSessions": 8,
       "periodPageViews": 8,
@@ -4594,7 +4584,7 @@
         {
           "code": "AU",
           "name": "Australia",
-          "users": 3
+          "users": 4
         },
         {
           "code": "BY",
@@ -4677,9 +4667,9 @@
       },
       "trackingStartDate": "2026-12-27",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [],
       "countries": [
         {
@@ -5367,9 +5357,9 @@
       },
       "trackingStartDate": "2026-12-27",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 2,
+      "periodPageViews": 2,
       "months": [],
       "countries": [
         {
@@ -5665,9 +5655,9 @@
       },
       "trackingStartDate": "2026-12-27",
       "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
       "months": [],
       "countries": [
         {
@@ -6226,26 +6216,26 @@
         }
       },
       "trackingStartDate": "2026-11-16",
-      "totalUsers": 2,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
+      "totalUsers": 3,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
       "months": [
         {
           "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 1
+          "newUsers": 2,
+          "cumulativeUsers": 2
         }
       ],
       "countries": [
         {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        },
-        {
           "code": "US",
           "name": "United States",
+          "users": 2
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
           "users": 1
         }
       ]
@@ -6381,9 +6371,9 @@
       },
       "trackingStartDate": "2026-12-04",
       "totalUsers": 11,
-      "periodUsers": 10,
-      "periodSessions": 12,
-      "periodPageViews": 14,
+      "periodUsers": 11,
+      "periodSessions": 13,
+      "periodPageViews": 15,
       "months": [
         {
           "month": "2026-12",
@@ -6850,9 +6840,9 @@
       },
       "trackingStartDate": "2026-11-11",
       "totalUsers": 7,
-      "periodUsers": 2,
-      "periodSessions": 2,
-      "periodPageViews": 2,
+      "periodUsers": 3,
+      "periodSessions": 3,
+      "periodPageViews": 3,
       "months": [
         {
           "month": "2026-12",
@@ -8337,83 +8327,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-brainchomp",
-      "name": "Brainchomp",
-      "url": "https://preclinicalapps.sciget.org/brainchomp/",
-      "description": "Brainchomp hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/brainchomp",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/brainchomp/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-25",
-      "totalUsers": 7,
-      "periodUsers": 5,
-      "periodSessions": 6,
-      "periodPageViews": 7,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 7,
-          "cumulativeUsers": 7
-        }
-      ],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 4
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "users": 1
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-preclinical-t2-mapping",
       "name": "T2 Mapping",
       "url": "https://preclinicalapps.sciget.org/t2-mapping/",
@@ -8713,6 +8626,93 @@
       ]
     },
     {
+      "id": "webapp-preclinical-brainchomp",
+      "name": "Brainchomp",
+      "url": "https://preclinicalapps.sciget.org/brainchomp/",
+      "description": "Brainchomp hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/brainchomp",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/brainchomp/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-25",
+      "totalUsers": 8,
+      "periodUsers": 3,
+      "periodSessions": 4,
+      "periodPageViews": 6,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 7,
+          "cumulativeUsers": 7
+        },
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 8
+        }
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 4
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "users": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-preclinical-ants-denoise",
       "name": "ANTs DenoiseImage",
       "url": "https://preclinicalapps.sciget.org/ants-denoise/",
@@ -8749,61 +8749,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/ants-denoise/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-degibbs",
-      "name": "Degibbs",
-      "url": "https://preclinicalapps.sciget.org/degibbs/",
-      "description": "Degibbs hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/degibbs",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/degibbs/",
                         "caseSensitive": false
                       }
                     }
@@ -9263,6 +9208,116 @@
       "countries": []
     },
     {
+      "id": "webapp-preclinical-degibbs",
+      "name": "Degibbs",
+      "url": "https://preclinicalapps.sciget.org/degibbs/",
+      "description": "Degibbs hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/degibbs",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/degibbs/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-preclinical-dsc-mri",
+      "name": "DSC-MRI Brain Perfusion",
+      "url": "https://preclinicalapps.sciget.org/dsc-mri/",
+      "description": "DSC-MRI Brain Perfusion hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/dsc-mri",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/dsc-mri/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
       "id": "webapp-preclinical-dwidenoise",
       "name": "Dwidenoise",
       "url": "https://preclinicalapps.sciget.org/dwidenoise/",
@@ -9611,61 +9666,6 @@
       "countries": []
     },
     {
-      "id": "webapp-preclinical-dsc-mri",
-      "name": "DSC-MRI Brain Perfusion",
-      "url": "https://preclinicalapps.sciget.org/dsc-mri/",
-      "description": "DSC-MRI Brain Perfusion hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/dsc-mri",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/dsc-mri/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-preclinical-histogram",
       "name": "Histogram",
       "url": "https://preclinicalapps.sciget.org/histogram/",
@@ -9884,6 +9884,67 @@
       "periodPageViews": 0,
       "months": [],
       "countries": []
+    },
+    {
+      "id": "webapp-preclinical-rodent-atlas",
+      "name": "Rodent Atlas",
+      "url": "https://preclinicalapps.sciget.org/rodent-atlas/",
+      "description": "Rodent Atlas hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/rodent-atlas",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/rodent-atlas/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-27",
+      "totalUsers": 1,
+      "periodUsers": 1,
+      "periodSessions": 1,
+      "periodPageViews": 1,
+      "months": [],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-preclinical-t1-mapping",
@@ -10637,61 +10698,6 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/r2star-iron/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
-      "id": "webapp-preclinical-rodent-atlas",
-      "name": "Rodent Atlas",
-      "url": "https://preclinicalapps.sciget.org/rodent-atlas/",
-      "description": "Rodent Atlas hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/rodent-atlas",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/rodent-atlas/",
                         "caseSensitive": false
                       }
                     }
