@@ -1,0 +1,30 @@
+---
+title: Privacy Policy
+description: How SCIGET and the Sciget App handle user data, local storage, CVMFS usage statistics, and website analytics.
+---
+
+This privacy policy explains what data is—and is not—collected when you use the **Sciget App** (`scigetorg/neurodesk-app`), the **SCIGET** container distribution infrastructure, and the **sciget.org** website.
+
+## Sciget App (desktop application)
+
+- **No telemetry or tracking:** The Sciget App does not collect, track, or transmit personal data or usage telemetry to SCIGET or third parties.
+- **Local storage only:** Application settings and, when **Persist session data** is enabled, remote session connection details are stored locally on your machine. You can delete stored session data at any time via **Settings → Privacy → Clear History** or by removing the local application data directory when uninstalling (see the [Sciget App guide](/get-started/scigetapp/#privacy-settings)).
+- **Remote servers and downloads:** If you use **Launch Remote** to connect to an external server, authentication (such as GitHub login or a server token) is exchanged directly with that server over HTTPS. App downloads are served via GitHub Releases (`scigetorg/neurodesk-app`), and container images are pulled from their respective registries or CVMFS mirrors, each governed by its own privacy policy.
+- **Code signing:** Free code signing for Sciget App is provided by [SignPath.io](https://signpath.io/), using a certificate by the [SignPath Foundation](https://signpath.org/).
+
+## CVMFS container distribution
+
+Container usage statistics across SCIGET's shared CVMFS Stratum 1 mirrors (`neurodesk.ardc.edu.au`) are strictly **k-anonymous**. No IP addresses, user identifiers, or city-level locations are stored.
+
+## Website (`sciget.org`)
+
+- **Aggregate analytics:** Public pages on `sciget.org` use Google Analytics 4 (GA4) to understand aggregate site traffic and report open usage metrics on the [Metrics](/metrics/) page. Advertising storage, user data, and ad personalisation signals are explicitly disabled (`ad_storage`, `ad_user_data`, and `ad_personalization` are denied, and Google Signals are disabled).
+- **Sponsor page:** Google Analytics is excluded from [/sponsor/](/sponsor/) so no third-party analytics scripts execute on that page. US tax-deductible donations use an isolated Donorbox iframe subject to Donorbox's privacy policy.
+
+## Hosted services (Sciget Play)
+
+Browser-hosted sessions on [Sciget Play](/get-started/play/) run on federated public research clouds (such as EGI/CESNET, Jetstream2, and ARDC Nectar). Authenticating to a hosted server and running remote notebooks is subject to the privacy and acceptable-use policies of the respective hosting provider.
+
+## Contact
+
+If you have questions about this privacy policy or how data is handled across SCIGET, please contact us at [scigetorg@gmail.com](mailto:scigetorg@gmail.com) or [mail.neurodesk@gmail.com](mailto:mail.neurodesk@gmail.com).
