@@ -119,3 +119,29 @@ test('checkDist handles comment/script interactions and numeric/unknown entities
 		rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+test('checkDist flags broken redirect targets, missing redirect fragments, path traversal, and malformed encoding', () => {
+	const dir = makeFixture({
+		'index.html': `<!doctype html>
+			<a href="/..%2foutside.html">Traversal</a>
+			<a href="/%E0%A4%A">Bad encoding</a>
+			<a href="/guide/#%E0%A4%A">Bad fragment encoding</a>`,
+		'guide/index.html': `<!doctype html><h2 id="intro">Intro</h2>`,
+		'bad-redirect/index.html': `<!doctype html><meta http-equiv="refresh" content="0;url=/does-not-exist/">`,
+		'bad-anchor-redirect/index.html': `<!doctype html><meta http-equiv="refresh" content="0;url=/guide/#missing">`,
+	});
+
+	try {
+		const report = checkDist(dir);
+		const reasons = report.problems.map((p) => `${p.link}: ${p.reason}`);
+		assert.deepEqual(reasons.sort(), [
+			'/%E0%A4%A: malformed URL encoding',
+			'/..%2foutside.html: escapes dist',
+			'/does-not-exist/: redirect target does not exist',
+			'/guide/#%E0%A4%A: malformed fragment encoding',
+			'/guide/#missing: redirect fragment does not exist',
+		]);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});

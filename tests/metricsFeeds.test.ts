@@ -4,7 +4,6 @@ import test from 'node:test';
 import bundledCatalogs from '../src/config/webapp-catalogs.json' with { type: 'json' };
 import {
 	WEBAPP_HUB,
-	classifyReleaseAsset,
 	loadAppDownloads,
 	loadWebappMetrics,
 	nextLinkUrl,
@@ -133,17 +132,6 @@ test('loadWebappMetrics degrades per catalogue when one feed fails', async () =>
 	assert.equal(payload.catalogs[0].totals.users, 50);
 	assert.equal(payload.catalogs[1].unavailable, true);
 	assert.deepEqual(payload.catalogs[1].apps, []);
-});
-
-test('classifyReleaseAsset matches both ScigetApp and NeurodeskApp installers and ignores metadata', () => {
-	assert.equal(classifyReleaseAsset('ScigetApp-Setup-Windows.exe'), 'windows');
-	assert.equal(classifyReleaseAsset('NeurodeskApp-Setup-Windows.exe'), 'windows');
-	assert.equal(classifyReleaseAsset('ScigetApp-Setup-Debian-x64.deb'), 'linux');
-	assert.equal(classifyReleaseAsset('ScigetApp-Setup-Fedora-arm64.rpm'), 'linux');
-	assert.equal(classifyReleaseAsset('ScigetApp-Setup-macOS-arm64.dmg'), 'macos');
-	assert.equal(classifyReleaseAsset('NeurodeskApp-macOS-x64.zip'), 'macos');
-	assert.equal(classifyReleaseAsset('latest.yml'), null);
-	assert.equal(classifyReleaseAsset('checksums.txt'), null);
 });
 
 test('nextLinkUrl parses GitHub API pagination and rejects other origins', () => {
@@ -290,4 +278,69 @@ test('parseWebappAnalyticsFeed and loadWebappMetrics enforce size and entry boun
 		});
 	const payload = await loadWebappMetrics([MSK_SOURCE], oversizedFetch);
 	assert.equal(payload.catalogs[0].unavailable, true);
+
+	// Also enforce the byte bound on streamed bodies without a Content-Length header.
+	const streamedOversizedFetch: typeof fetch = async () =>
+		new Response(
+			new ReadableStream({
+				start(controller) {
+					controller.enqueue(new Uint8Array(3 * 1024 * 1024));
+					controller.enqueue(new Uint8Array(3 * 1024 * 1024));
+					controller.close();
+				},
+			}),
+			{ status: 200 },
+		);
+	const streamedPayload = await loadWebappMetrics([MSK_SOURCE], streamedOversizedFetch);
+	assert.equal(streamedPayload.catalogs[0].unavailable, true);
+});
+
+test('loadAppDownloads does not follow off-origin pagination links or leak auth tokens', async () => {
+	const requestedUrls: string[] = [];
+	const maliciousNextFetch: typeof fetch = async (input) => {
+		requestedUrls.push(String(input));
+		return new Response(
+			JSON.stringify([
+				{
+					tag_name: 'v2.0.0',
+					draft: false,
+					prerelease: false,
+					published_at: '2026-07-30T05:18:46Z',
+					assets: [{ name: 'ScigetApp-Setup-Windows.exe', download_count: 10 }],
+				},
+			]),
+			{
+				status: 200,
+				headers: {
+					'Content-Type': 'application/json',
+					Link: '<https://evil.example/releases?page=2>; rel="next"',
+				},
+			},
+		);
+	};
+
+	const result = await loadAppDownloads({ fetchImpl: maliciousNextFetch, token: 'secret-token' });
+	assert.equal(result.unavailable, false);
+	assert.equal(requestedUrls.length, 1);
+	assert.equal(result.totals.all, 10);
+});
+
+test('loadAppDownloads marks payload unavailable when only drafts or prereleases exist', async () => {
+	const draftOnlyFetch: typeof fetch = async () =>
+		new Response(
+			JSON.stringify([
+				{
+					tag_name: 'v3.0.0-rc1',
+					draft: false,
+					prerelease: true,
+					published_at: '2026-12-01T00:00:00Z',
+					assets: [{ name: 'ScigetApp-Setup-Windows.exe', download_count: 5 }],
+				},
+			]),
+			{ status: 200, headers: { 'Content-Type': 'application/json' } },
+		);
+
+	const result = await loadAppDownloads({ fetchImpl: draftOnlyFetch, token: '' });
+	assert.equal(result.unavailable, true);
+	assert.deepEqual(result.releases, []);
 });

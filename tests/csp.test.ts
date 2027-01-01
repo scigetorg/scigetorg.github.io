@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import {
+	applyCspToDist,
 	buildCspForPage,
 	extractInlineHashes,
 	injectCspMeta,
@@ -56,13 +60,18 @@ test('buildCspForPage scopes third-party origins per route and never allows scri
 	assert.ok(!sponsorCsp.includes('https://donorbox.org/widget.js'));
 });
 
-test('buildCspForPage emits minimal default-src none for meta-refresh redirect stubs', () => {
+test('buildCspForPage emits minimal default-src none only for bare meta-refresh redirect stubs', () => {
 	const redirectHtml = '<!doctype html><head><meta http-equiv="refresh" content="0;url=/sponsor/"></head>';
 	const csp = buildCspForPage('/donate/', redirectHtml);
 	assert.equal(csp, "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'");
+
+	const scriptedRefreshHtml = '<!doctype html><head><meta http-equiv="refresh" content="5;url=/"><script>window.x=1;</script></head>';
+	const scriptedCsp = buildCspForPage('/donate/', scriptedRefreshHtml);
+	assert.ok(scriptedCsp.includes("default-src 'self'"));
+	assert.ok(scriptedCsp.includes(sha256Hash('window.x=1;')));
 });
 
-test('injectCspMeta inserts CSP meta immediately after <head> and replaces existing CSP meta idempotently', () => {
+test('injectCspMeta inserts CSP meta immediately after <head>, replaces idempotently, and rejects headless fragments', () => {
 	const html = '<!doctype html><html><head><title>Test</title></head><body></body></html>';
 	const once = injectCspMeta(html, "default-src 'self'");
 	assert.equal(
@@ -79,4 +88,41 @@ test('injectCspMeta inserts CSP meta immediately after <head> and replaces exist
 		injectCspMeta(headless, "default-src 'none'"),
 		'<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'"><title>Redirect</title><meta http-equiv="refresh" content="0;url=/">',
 	);
+	assert.throws(() => injectCspMeta('<div>fragment</div>', "default-src 'none'"), /no <head> or <!doctype html>/);
+});
+
+test('applyCspToDist injects route-scoped CSP meta tags across a built dist directory', () => {
+	const dir = mkdtempSync(join(tmpdir(), 'sciget-csp-dist-'));
+	try {
+		mkdirSync(join(dir, 'sponsor'), { recursive: true });
+		mkdirSync(join(dir, 'donate'), { recursive: true });
+		writeFileSync(
+			join(dir, 'index.html'),
+			'<!doctype html><html><head><script>initHome();</script></head><body></body></html>',
+		);
+		writeFileSync(
+			join(dir, 'sponsor/index.html'),
+			'<!doctype html><html><head><style>.donate{}</style></head><body></body></html>',
+		);
+		writeFileSync(
+			join(dir, 'donate/index.html'),
+			'<!doctype html><head><meta http-equiv="refresh" content="0;url=/sponsor/"></head>',
+		);
+
+		const count = applyCspToDist(dir);
+		assert.equal(count, 3);
+
+		const homeHtml = readFileSync(join(dir, 'index.html'), 'utf8');
+		assert.ok(homeHtml.includes(sha256Hash('initHome();')));
+		assert.ok(homeHtml.includes('https://www.googletagmanager.com'));
+
+		const sponsorHtml = readFileSync(join(dir, 'sponsor/index.html'), 'utf8');
+		assert.ok(sponsorHtml.includes('frame-src https://donorbox.org'));
+		assert.ok(!sponsorHtml.includes('https://www.googletagmanager.com'));
+
+		const donateHtml = readFileSync(join(dir, 'donate/index.html'), 'utf8');
+		assert.ok(donateHtml.includes("content=\"default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'\""));
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
 });

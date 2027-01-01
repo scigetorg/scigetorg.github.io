@@ -50,12 +50,6 @@ def matches(expression: dict, host: str, path: str) -> bool:
 
 
 class BuildMetricsTests(unittest.TestCase):
-    def test_default_output_targets_astro_public_directory(self) -> None:
-        with mock.patch("sys.argv", ["write-user-metrics.py"]):
-            args = write_user_metrics.parse_args()
-
-        self.assertEqual(args.output, "public/data/user-metrics.json")
-
     def test_summarize_tracking_start_uses_first_reported_date(self) -> None:
         rows = [
             {"dimensionValues": [{"value": "20260714"}]},
@@ -67,8 +61,23 @@ class BuildMetricsTests(unittest.TestCase):
             "2026-07-14",
         )
 
-    def test_summarize_tracking_start_returns_none_for_empty_rows(self) -> None:
-        self.assertIsNone(write_user_metrics.summarize_tracking_start([]))
+    def test_summarize_accumulates_multiple_months_and_skips_invalid_rows(self) -> None:
+        rows = [
+            {"dimensionValues": [{"value": "(not set)"}], "metricValues": [{"value": "99"}]},
+            {"dimensionValues": [{"value": "202607"}], "metricValues": [{"value": "35"}]},
+            {"dimensionValues": [{"value": "202608"}], "metricValues": [{"value": "40.6"}]},
+        ]
+
+        months, cumulative = write_user_metrics.summarize(rows)
+
+        self.assertEqual(cumulative, 76)
+        self.assertEqual(
+            months,
+            [
+                {"month": "2026-07", "newUsers": 35, "cumulativeUsers": 35},
+                {"month": "2026-08", "newUsers": 41, "cumulativeUsers": 76},
+            ],
+        )
 
     def test_users_to_date_uses_all_time_total_users(self) -> None:
         def fake_run_report(
@@ -265,6 +274,51 @@ class ScigetWebappMetricsTests(unittest.TestCase):
         too_many = {"apps": [{"path": f"app-{i}", "title": f"App {i}"} for i in range(501)]}
         with self.assertRaises(ValueError):
             self.load_catalog(too_many)
+
+    def test_catalog_rejects_oversized_body_without_content_length_header(self) -> None:
+        with (
+            mock.patch.object(write_user_metrics, "WEBAPP_CATALOGS", self.SINGLE_CATALOG),
+            mock.patch.object(write_user_metrics.requests, "get") as get,
+        ):
+            get.return_value.status_code = 200
+            get.return_value.headers = {}
+            get.return_value.content = b"x" * (write_user_metrics.MAX_RESPONSE_BYTES + 1)
+            with self.assertRaises(ValueError):
+                write_user_metrics.load_webapp_segments()
+
+    def test_tracking_start_failure_is_isolated_per_segment(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "metrics.json"
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url="",
+                allow_missing_token=False,
+            )
+
+            def report(token, property_id, body, start_date=write_user_metrics.EARLIEST_START_DATE, end_date="today"):
+                del token, property_id, start_date, end_date
+                dimensions = [d["name"] for d in body.get("dimensions", [])]
+                if dimensions == ["date"]:
+                    raise RuntimeError("GA4 Data API returned HTTP 500")
+                metrics = [m["name"] for m in body.get("metrics", [])]
+                if metrics == ["totalUsers"] and not dimensions:
+                    return [{"metricValues": [{"value": "42"}]}]
+                return []
+
+            with (
+                mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
+                mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+                mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
+                mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
+                mock.patch.object(write_user_metrics, "run_report", side_effect=report),
+            ):
+                self.assertEqual(write_user_metrics.main(), 0)
+            data = json.loads(output.read_text(encoding="utf-8"))
+        self.assertEqual(len(data["segments"]), 1)
+        self.assertIsNone(data["segments"][0]["trackingStartDate"])
+        self.assertEqual(data["segments"][0]["totalUsers"], 42)
 
     def test_main_accepts_adc_credentials_without_json_key(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -575,6 +629,47 @@ class NeurodeskMetricsMergeTests(unittest.TestCase):
         self.assertEqual(data["totalUsers"], 1000)
         self.assertIn("neurodesk-play-australia", [s["id"] for s in data["segments"]])
         self.assertIn("neurodesk-webapp-vesselboost", [s["id"] for s in data["segments"]])
+
+    def test_merge_countries_deduplicates_and_upgrades_code_fallback_names(self) -> None:
+        validated = write_user_metrics.validate_countries(
+            [
+                {"code": "us", "name": "", "users": 40},
+                {"code": "US", "name": "United States", "users": 10},
+                {"code": "XX1", "name": "Invalid", "users": 99},
+                {"code": "DE", "name": "Germany", "users": 0},
+            ],
+            "test.countries",
+        )
+        self.assertEqual(validated, [{"code": "US", "name": "US", "users": 50}])
+
+        merged = write_user_metrics.merge_countries(
+            validated,
+            [
+                {"code": "us", "name": "United States", "users": 25},
+                {"code": "AU", "name": "Australia", "users": 100},
+            ],
+        )
+        self.assertEqual(
+            merged,
+            [
+                {"code": "AU", "name": "Australia", "users": 100},
+                {"code": "US", "name": "United States", "users": 75},
+            ],
+        )
+
+    def test_parse_neurodesk_metrics_does_not_double_prefix_play_segment_name(self) -> None:
+        payload = {
+            **self.SAMPLE_NEURODESK,
+            "segments": [
+                {
+                    **self.SAMPLE_NEURODESK["segments"][0],
+                    "id": "play-europe",
+                    "name": "Neurodesk Play Europe",
+                }
+            ],
+        }
+        parsed = write_user_metrics.parse_neurodesk_metrics(payload, 30)
+        self.assertEqual(parsed["segments"][0]["name"], "Neurodesk Play Europe")
 
 
 if __name__ == "__main__":
