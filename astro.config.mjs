@@ -127,6 +127,7 @@ export default defineConfig({
 					items: [
 						{ label: 'About & History', link: '/about/' },
 						{ label: 'Governance', link: '/governance/' },
+						{ label: 'Privacy Policy', link: '/privacy/' },
 						{ label: 'POSI Self-Assessment', link: '/posi/' },
 						{ label: 'Metrics', link: '/metrics/' },
 						{ label: 'Acknowledgements', link: '/acknowledgements/' },

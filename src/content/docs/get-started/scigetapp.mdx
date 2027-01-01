@@ -36,7 +36,7 @@ Double-click the downloaded `.dmg` file and drag ScigetApp into your Application
 - [Windows Installer](https://github.com/scigetorg/neurodesk-app/releases/latest/download/ScigetApp-Setup-Windows.exe)
 
 **Install:**
-Double-click the downloaded `.exe` file. Windows may show an "Unknown publisher" warning because the installer is not yet code-signed. Download the installer only from the official [`scigetorg/neurodesk-app` releases](https://github.com/scigetorg/neurodesk-app/releases) and compare its SHA-256 digest (`Get-FileHash ScigetApp-Setup-Windows.exe -Algorithm SHA256` in PowerShell) against the digest listed on the release page before proceeding. Then accept the licence agreement and click "Finish".
+Double-click the downloaded `.exe` file, accept the licence agreement, and click "Finish". Download the installer only from the official [`scigetorg/neurodesk-app` releases](https://github.com/scigetorg/neurodesk-app/releases); you can verify its SHA-256 digest (`Get-FileHash ScigetApp-Setup-Windows.exe -Algorithm SHA256` in PowerShell) against the digest listed on the release page.
 
 </TabItem>
 <TabItem label="Linux">
@@ -61,6 +61,10 @@ sudo rpm -i ScigetApp-Setup-Fedora-<arch>.rpm
 
 </TabItem>
 </Tabs>
+
+### Code signing
+
+This project uses the [SignPath Foundation](https://signpath.org/) for code signing. Free code signing is provided by [SignPath.io](https://signpath.io/), using a certificate by the [SignPath Foundation](https://signpath.org/). See our [Privacy Policy](/privacy/) for details on how the app handles data.
 
 ### Minimum system requirements
 
@@ -203,7 +207,7 @@ On Windows, it is currently not possible to mount external hard drives. We recom
 
 ## Privacy settings
 
-You can delete stored session data manually at any time using the **Clear History** option in the Privacy tab of the Settings dialog.
+The Sciget App does not collect or transmit usage telemetry; see our [Privacy Policy](/privacy/) for details. You can delete locally stored session data manually at any time using the **Clear History** option in the Privacy tab of the Settings dialog.
 
 ![Settings privacy](/docs/getting-started/scigetapp/settings-privacy.png)
 
