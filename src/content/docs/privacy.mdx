@@ -7,8 +7,15 @@ This privacy policy explains what data is—and is not—collected when you use 
 
 ## Sciget App (desktop application)
 
-- **No telemetry or tracking:** The Sciget App does not collect, track, or transmit personal data or usage telemetry to SCIGET or third parties.
-- **Local storage only:** Application settings and, when **Persist session data** is enabled, remote session connection details are stored locally on your machine. You can delete stored session data at any time via **Settings → Privacy → Clear History** or by removing the local application data directory when uninstalling (see the [Sciget App guide](/get-started/scigetapp/#privacy-settings)).
+- **Optional, opt-in diagnostics (PostHog):** The Sciget App asks whether you want to send optional crash reports and usage diagnostics to [PostHog](https://posthog.com/). Telemetry is **off by default** until you explicitly opt in, and consent is enforced at the network layer so no events are transmitted if you decline or later opt out in **Settings → Privacy**.
+- **Pseudonymous identifier:** Reports use a pseudonymous device ID (a truncated SHA-256 hash of hostname, OS, and architecture) and are not linked to your name or account.
+- **What is collected when opted in:**
+  - Categorised errors, sanitised stack traces, and recent diagnostic steps (breadcrumbs)
+  - Operating system, numeric OS release prefix, architecture, Electron version, and app version
+  - Container engine type (`Docker`, `Podman`, or `TinyRange`) and CernVM-FS mode
+  - Selected mini app and whether sessions, views, or updates succeed or fail
+- **What is excluded:** Your files, notebooks, research data, and raw application logs are never collected. Usernames, hostnames, personal file/folder paths, server URLs, passwords, tokens, and configured environment variable values are scrubbed (fail-closed) before any event is sent.
+- **Local storage:** Application settings and, when **Persist session data** is enabled, remote session connection details are stored locally on your machine. You can delete stored session data at any time via **Settings → Privacy → Clear History** or by removing the local application data directory when uninstalling (see the [Sciget App guide](/get-started/scigetapp/#privacy-settings)).
 - **Remote servers and downloads:** If you use **Launch Remote** to connect to an external server, authentication (such as GitHub login or a server token) is exchanged directly with that server over HTTPS. App downloads are served via GitHub Releases (`scigetorg/neurodesk-app`), and container images are pulled from their respective registries or CVMFS mirrors, each governed by its own privacy policy.
 - **Code signing:** Free code signing for Sciget App is provided by [SignPath.io](https://signpath.io/), using a certificate by the [SignPath Foundation](https://signpath.org/).
 
