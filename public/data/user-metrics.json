@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-31T03:06:19Z",
+  "generatedAt": "2027-01-01T03:06:39Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
   "includedProperties": [
     "sciget.org",
     "neurodesk.org"
   ],
-  "totalUsers": 81553,
-  "periodUsers": 5561,
-  "periodSessions": 6978,
-  "periodPageViews": 11781,
+  "totalUsers": 81611,
+  "periodUsers": 5571,
+  "periodSessions": 6986,
+  "periodPageViews": 11785,
   "months": [
     {
       "month": "2023-05",
@@ -228,15 +228,20 @@
     },
     {
       "month": "2026-12",
-      "newUsers": 5082,
-      "cumulativeUsers": 82892
+      "newUsers": 5107,
+      "cumulativeUsers": 82917
+    },
+    {
+      "month": "2027-01",
+      "newUsers": 33,
+      "cumulativeUsers": 82950
     }
   ],
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "users": 18841
+      "users": 18846
     },
     {
       "code": "SG",
@@ -246,12 +251,12 @@
     {
       "code": "CN",
       "name": "China",
-      "users": 12203
+      "users": 12245
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 6628
+      "users": 6635
     },
     {
       "code": "DE",
@@ -311,7 +316,7 @@
     {
       "code": "BR",
       "name": "Brazil",
-      "users": 997
+      "users": 998
     },
     {
       "code": "BE",
@@ -346,7 +351,7 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "users": 536
+      "users": 537
     },
     {
       "code": "RU",
@@ -531,7 +536,7 @@
     {
       "code": "KE",
       "name": "Kenya",
-      "users": 60
+      "users": 61
     },
     {
       "code": "EC",
@@ -1123,22 +1128,22 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "users": 1515
+      "users": 1516
     },
     {
       "code": "US",
       "name": "United States",
-      "users": 1078
+      "users": 1081
     },
     {
       "code": "CN",
       "name": "China",
-      "users": 1030
+      "users": 1040
     },
     {
       "code": "AU",
       "name": "Australia",
-      "users": 261
+      "users": 260
     },
     {
       "code": "IN",
@@ -1153,7 +1158,7 @@
     {
       "code": "GB",
       "name": "United Kingdom",
-      "users": 130
+      "users": 128
     },
     {
       "code": "BR",
@@ -1168,7 +1173,7 @@
     {
       "code": "CA",
       "name": "Canada",
-      "users": 70
+      "users": 71
     },
     {
       "code": "IT",
@@ -1178,12 +1183,12 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "users": 64
+      "users": 63
     },
     {
       "code": "JP",
       "name": "Japan",
-      "users": 63
+      "users": 62
     },
     {
       "code": "HK",
@@ -1221,13 +1226,13 @@
       "users": 30
     },
     {
-      "code": "VN",
-      "name": "Vietnam",
-      "users": 26
-    },
-    {
       "code": "PK",
       "name": "Pakistan",
+      "users": 25
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
       "users": 25
     },
     {
@@ -1241,13 +1246,13 @@
       "users": 22
     },
     {
-      "code": "NZ",
-      "name": "New Zealand",
-      "users": 22
-    },
-    {
       "code": "MA",
       "name": "Morocco",
+      "users": 21
+    },
+    {
+      "code": "NZ",
+      "name": "New Zealand",
       "users": 21
     },
     {
@@ -1323,7 +1328,7 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "users": 10
+      "users": 11
     },
     {
       "code": "UA",
@@ -1451,6 +1456,11 @@
       "users": 3
     },
     {
+      "code": "KE",
+      "name": "Kenya",
+      "users": 3
+    },
+    {
       "code": "KW",
       "name": "Kuwait",
       "users": 3
@@ -1498,11 +1508,6 @@
     {
       "code": "ET",
       "name": "Ethiopia",
-      "users": 2
-    },
-    {
-      "code": "KE",
-      "name": "Kenya",
       "users": 2
     },
     {
@@ -1654,11 +1659,11 @@
   "sources": {
     "sciget": {
       "label": "sciget.org",
-      "generatedAt": "2026-12-31T03:06:19Z",
-      "totalUsers": 2195,
-      "periodUsers": 899,
-      "periodSessions": 1096,
-      "periodPageViews": 1549,
+      "generatedAt": "2027-01-01T03:06:39Z",
+      "totalUsers": 2253,
+      "periodUsers": 909,
+      "periodSessions": 1104,
+      "periodPageViews": 1553,
       "months": [
         {
           "month": "2025-04",
@@ -1737,25 +1742,30 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 904,
-          "cumulativeUsers": 2193
+          "newUsers": 929,
+          "cumulativeUsers": 2218
+        },
+        {
+          "month": "2027-01",
+          "newUsers": 33,
+          "cumulativeUsers": 2251
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 1230
+          "users": 1272
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 387
+          "users": 392
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 224
+          "users": 231
         },
         {
           "code": "SG",
@@ -1810,7 +1820,7 @@
         {
           "code": "BR",
           "name": "Brazil",
-          "users": 7
+          "users": 8
         },
         {
           "code": "ES",
@@ -1840,6 +1850,11 @@
         {
           "code": "NZ",
           "name": "New Zealand",
+          "users": 4
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "users": 4
         },
         {
@@ -1875,11 +1890,6 @@
         {
           "code": "TR",
           "name": "T\u00fcrkiye",
-          "users": 3
-        },
-        {
-          "code": "TW",
-          "name": "Taiwan",
           "users": 3
         },
         {
@@ -1998,6 +2008,11 @@
           "users": 1
         },
         {
+          "code": "KE",
+          "name": "Kenya",
+          "users": 1
+        },
+        {
           "code": "KR",
           "name": "South Korea",
           "users": 1
@@ -2047,27 +2062,27 @@
         {
           "code": "CN",
           "name": "China",
-          "users": 587
+          "users": 597
         },
         {
           "code": "US",
           "name": "United States",
-          "users": 104
+          "users": 107
         },
         {
           "code": "AU",
           "name": "Australia",
-          "users": 64
+          "users": 63
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "users": 26
+          "users": 27
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "users": 18
+          "users": 17
         },
         {
           "code": "IT",
@@ -2075,13 +2090,13 @@
           "users": 15
         },
         {
-          "code": "GB",
-          "name": "United Kingdom",
-          "users": 11
-        },
-        {
           "code": "DE",
           "name": "Germany",
+          "users": 9
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
           "users": 9
         },
         {
@@ -2090,23 +2105,18 @@
           "users": 6
         },
         {
-          "code": "JP",
-          "name": "Japan",
-          "users": 6
-        },
-        {
           "code": "IN",
           "name": "India",
           "users": 5
         },
         {
-          "code": "IE",
-          "name": "Ireland",
-          "users": 4
+          "code": "JP",
+          "name": "Japan",
+          "users": 5
         },
         {
-          "code": "VN",
-          "name": "Vietnam",
+          "code": "IE",
+          "name": "Ireland",
           "users": 4
         },
         {
@@ -2120,19 +2130,19 @@
           "users": 3
         },
         {
+          "code": "CA",
+          "name": "Canada",
+          "users": 3
+        },
+        {
           "code": "ID",
           "name": "Indonesia",
           "users": 3
         },
         {
-          "code": "NZ",
-          "name": "New Zealand",
+          "code": "VN",
+          "name": "Vietnam",
           "users": 3
-        },
-        {
-          "code": "CA",
-          "name": "Canada",
-          "users": 2
         },
         {
           "code": "CL",
@@ -2155,8 +2165,18 @@
           "users": 2
         },
         {
+          "code": "NZ",
+          "name": "New Zealand",
+          "users": 2
+        },
+        {
           "code": "QA",
           "name": "Qatar",
+          "users": 2
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "users": 2
         },
         {
@@ -2215,6 +2235,11 @@
           "users": 1
         },
         {
+          "code": "KE",
+          "name": "Kenya",
+          "users": 1
+        },
+        {
           "code": "LB",
           "name": "Lebanon",
           "users": 1
@@ -2252,11 +2277,6 @@
         {
           "code": "TR",
           "name": "T\u00fcrkiye",
-          "users": 1
-        },
-        {
-          "code": "TW",
-          "name": "Taiwan",
           "users": 1
         }
       ]
@@ -3898,22 +3918,27 @@
         ]
       },
       "trackingStartDate": "2026-12-24",
-      "totalUsers": 12,
+      "totalUsers": 19,
       "periodUsers": 12,
-      "periodSessions": 45,
-      "periodPageViews": 211,
+      "periodSessions": 48,
+      "periodPageViews": 218,
       "months": [
         {
           "month": "2026-12",
           "newUsers": 9,
           "cumulativeUsers": 9
+        },
+        {
+          "month": "2027-01",
+          "newUsers": 7,
+          "cumulativeUsers": 16
         }
       ],
       "countries": [
         {
           "code": "AU",
           "name": "Australia",
-          "users": 12
+          "users": 19
         }
       ]
     },
@@ -3965,10 +3990,10 @@
         }
       },
       "trackingStartDate": "2026-11-06",
-      "totalUsers": 1305,
-      "periodUsers": 630,
-      "periodSessions": 726,
-      "periodPageViews": 785,
+      "totalUsers": 1348,
+      "periodUsers": 643,
+      "periodSessions": 736,
+      "periodPageViews": 791,
       "months": [
         {
           "month": "2026-11",
@@ -3977,15 +4002,20 @@
         },
         {
           "month": "2026-12",
-          "newUsers": 639,
-          "cumulativeUsers": 1301
+          "newUsers": 659,
+          "cumulativeUsers": 1321
+        },
+        {
+          "month": "2027-01",
+          "newUsers": 23,
+          "cumulativeUsers": 1344
         }
       ],
       "countries": [
         {
           "code": "CN",
           "name": "China",
-          "users": 1131
+          "users": 1173
         },
         {
           "code": "US",
@@ -4237,6 +4267,78 @@
       ]
     },
     {
+      "id": "webapp-msk-medsam2",
+      "name": "MedSAM2",
+      "url": "https://mskapps.sciget.org/medsam2/",
+      "description": "MedSAM2 hosted SCIGET Musculoskeletal webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "mskapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/medsam2",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/medsam2/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-27",
+      "totalUsers": 2,
+      "periodUsers": 2,
+      "periodSessions": 2,
+      "periodPageViews": 2,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-msk-mri2vid",
       "name": "MRI2VID",
       "url": "https://mskapps.sciget.org/mri2vid/",
@@ -4299,78 +4401,6 @@
         {
           "code": "CN",
           "name": "China",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-msk-medsam2",
-      "name": "MedSAM2",
-      "url": "https://mskapps.sciget.org/medsam2/",
-      "description": "MedSAM2 hosted SCIGET Musculoskeletal webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "mskapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/medsam2",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/medsam2/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-12-27",
-      "totalUsers": 2,
-      "periodUsers": 1,
-      "periodSessions": 1,
-      "periodPageViews": 1,
-      "months": [
-        {
-          "month": "2026-12",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
           "users": 1
         }
       ]
@@ -4617,9 +4647,9 @@
       },
       "trackingStartDate": "2026-11-18",
       "totalUsers": 11,
-      "periodUsers": 9,
-      "periodSessions": 9,
-      "periodPageViews": 10,
+      "periodUsers": 8,
+      "periodSessions": 8,
+      "periodPageViews": 9,
       "months": [
         {
           "month": "2026-11",
@@ -6136,13 +6166,19 @@
           ]
         }
       },
-      "trackingStartDate": null,
-      "totalUsers": 0,
+      "trackingStartDate": "2027-01-01",
+      "totalUsers": 1,
       "periodUsers": 0,
       "periodSessions": 0,
       "periodPageViews": 0,
       "months": [],
-      "countries": []
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
     },
     {
       "id": "webapp-msk-r2star-iron",
@@ -6302,7 +6338,7 @@
         }
       },
       "trackingStartDate": "2026-11-16",
-      "totalUsers": 3,
+      "totalUsers": 4,
       "periodUsers": 2,
       "periodSessions": 2,
       "periodPageViews": 2,
@@ -6311,13 +6347,18 @@
           "month": "2026-12",
           "newUsers": 2,
           "cumulativeUsers": 2
+        },
+        {
+          "month": "2027-01",
+          "newUsers": 1,
+          "cumulativeUsers": 3
         }
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "users": 2
+          "users": 3
         },
         {
           "code": "AU",
@@ -6374,15 +6415,15 @@
         }
       },
       "trackingStartDate": "2026-12-04",
-      "totalUsers": 12,
-      "periodUsers": 12,
-      "periodSessions": 15,
-      "periodPageViews": 17,
+      "totalUsers": 13,
+      "periodUsers": 13,
+      "periodSessions": 16,
+      "periodPageViews": 19,
       "months": [
         {
           "month": "2026-12",
-          "newUsers": 11,
-          "cumulativeUsers": 11
+          "newUsers": 12,
+          "cumulativeUsers": 12
         }
       ],
       "countries": [
@@ -6434,6 +6475,11 @@
         {
           "code": "SA",
           "name": "Saudi Arabia",
+          "users": 1
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "users": 1
         },
         {
@@ -6756,6 +6802,88 @@
       ]
     },
     {
+      "id": "webapp-microscopy-microscope-qc",
+      "name": "Microscope QC",
+      "url": "https://microscopyapps.sciget.org/microscope-qc/",
+      "description": "Microscope QC hosted SCIGET Microscopy webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "microscopyapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/microscope-qc",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/microscope-qc/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-12-07",
+      "totalUsers": 4,
+      "periodUsers": 4,
+      "periodSessions": 4,
+      "periodPageViews": 4,
+      "months": [
+        {
+          "month": "2026-12",
+          "newUsers": 4,
+          "cumulativeUsers": 4
+        }
+      ],
+      "countries": [
+        {
+          "code": "AR",
+          "name": "Argentina",
+          "users": 1
+        },
+        {
+          "code": "KE",
+          "name": "Kenya",
+          "users": 1
+        },
+        {
+          "code": "MY",
+          "name": "Malaysia",
+          "users": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "users": 1
+        }
+      ]
+    },
+    {
       "id": "webapp-microscopy-table-profile",
       "name": "Table Profile",
       "url": "https://microscopyapps.sciget.org/table-profile/",
@@ -6970,83 +7098,6 @@
         {
           "code": "IL",
           "name": "Israel",
-          "users": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "users": 1
-        }
-      ]
-    },
-    {
-      "id": "webapp-microscopy-microscope-qc",
-      "name": "Microscope QC",
-      "url": "https://microscopyapps.sciget.org/microscope-qc/",
-      "description": "Microscope QC hosted SCIGET Microscopy webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "microscopyapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/microscope-qc",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/microscope-qc/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-12-07",
-      "totalUsers": 3,
-      "periodUsers": 3,
-      "periodSessions": 3,
-      "periodPageViews": 3,
-      "months": [
-        {
-          "month": "2026-12",
-          "newUsers": 3,
-          "cumulativeUsers": 3
-        }
-      ],
-      "countries": [
-        {
-          "code": "AR",
-          "name": "Argentina",
-          "users": 1
-        },
-        {
-          "code": "MY",
-          "name": "Malaysia",
           "users": 1
         },
         {
@@ -8206,73 +8257,6 @@
       ]
     },
     {
-      "id": "webapp-preclinical-mri2vid",
-      "name": "MRI2VID",
-      "url": "https://preclinicalapps.sciget.org/mri2vid/",
-      "description": "MRI2VID hosted SCIGET Preclinical webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "preclinicalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/mri2vid",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/mri2vid/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": "2026-11-19",
-      "totalUsers": 1,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [
-        {
-          "month": "2026-11",
-          "newUsers": 1,
-          "cumulativeUsers": 1
-        }
-      ],
-      "countries": [
-        {
-          "code": "AU",
-          "name": "Australia",
-          "users": 1
-        }
-      ]
-    },
-    {
       "id": "webapp-preclinical-medsam2",
       "name": "MedSAM2",
       "url": "https://preclinicalapps.sciget.org/medsam2/",
@@ -8335,6 +8319,73 @@
         {
           "code": "TW",
           "name": "Taiwan",
+          "users": 1
+        }
+      ]
+    },
+    {
+      "id": "webapp-preclinical-mri2vid",
+      "name": "MRI2VID",
+      "url": "https://preclinicalapps.sciget.org/mri2vid/",
+      "description": "MRI2VID hosted SCIGET Preclinical webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "preclinicalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/mri2vid",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/mri2vid/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": "2026-11-19",
+      "totalUsers": 1,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [
+        {
+          "month": "2026-11",
+          "newUsers": 1,
+          "cumulativeUsers": 1
+        }
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
           "users": 1
         }
       ]
@@ -11481,61 +11532,6 @@
       "countries": []
     },
     {
-      "id": "webapp-dental-mri2vid",
-      "name": "MRI2VID",
-      "url": "https://dentalapps.sciget.org/mri2vid/",
-      "description": "MRI2VID hosted SCIGET Dental webapp.",
-      "filters": {
-        "andGroup": {
-          "expressions": [
-            {
-              "filter": {
-                "fieldName": "hostName",
-                "stringFilter": {
-                  "matchType": "EXACT",
-                  "value": "dentalapps.sciget.org",
-                  "caseSensitive": false
-                }
-              }
-            },
-            {
-              "orGroup": {
-                "expressions": [
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "EXACT",
-                        "value": "/mri2vid",
-                        "caseSensitive": false
-                      }
-                    }
-                  },
-                  {
-                    "filter": {
-                      "fieldName": "pagePath",
-                      "stringFilter": {
-                        "matchType": "BEGINS_WITH",
-                        "value": "/mri2vid/",
-                        "caseSensitive": false
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "trackingStartDate": null,
-      "totalUsers": 0,
-      "periodUsers": 0,
-      "periodSessions": 0,
-      "periodPageViews": 0,
-      "months": [],
-      "countries": []
-    },
-    {
       "id": "webapp-dental-medsam2",
       "name": "MedSAM2",
       "url": "https://dentalapps.sciget.org/medsam2/",
@@ -11572,6 +11568,61 @@
                       "stringFilter": {
                         "matchType": "BEGINS_WITH",
                         "value": "/medsam2/",
+                        "caseSensitive": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "trackingStartDate": null,
+      "totalUsers": 0,
+      "periodUsers": 0,
+      "periodSessions": 0,
+      "periodPageViews": 0,
+      "months": [],
+      "countries": []
+    },
+    {
+      "id": "webapp-dental-mri2vid",
+      "name": "MRI2VID",
+      "url": "https://dentalapps.sciget.org/mri2vid/",
+      "description": "MRI2VID hosted SCIGET Dental webapp.",
+      "filters": {
+        "andGroup": {
+          "expressions": [
+            {
+              "filter": {
+                "fieldName": "hostName",
+                "stringFilter": {
+                  "matchType": "EXACT",
+                  "value": "dentalapps.sciget.org",
+                  "caseSensitive": false
+                }
+              }
+            },
+            {
+              "orGroup": {
+                "expressions": [
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "EXACT",
+                        "value": "/mri2vid",
+                        "caseSensitive": false
+                      }
+                    }
+                  },
+                  {
+                    "filter": {
+                      "fieldName": "pagePath",
+                      "stringFilter": {
+                        "matchType": "BEGINS_WITH",
+                        "value": "/mri2vid/",
                         "caseSensitive": false
                       }
                     }
