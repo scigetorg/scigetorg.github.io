@@ -112,24 +112,24 @@ test('applyCspToDist injects route-scoped CSP meta tags across a built dist dire
 		const count = applyCspToDist(dir);
 		assert.equal(count, 3);
 
-		const extractDirectives = (html: string): Map<string, string[]> => {
+		const extractDirectives = (html: string): Map<string, Set<string>> => {
 			const match = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
 			assert.ok(match, 'expected injected CSP meta tag');
 			return new Map(
 				match[1].split(';').map((part) => {
 					const [name, ...sources] = part.trim().split(/\s+/);
-					return [name, sources];
+					return [name, new Set(sources)];
 				}),
 			);
 		};
 
 		const homeDirectives = extractDirectives(readFileSync(join(dir, 'index.html'), 'utf8'));
-		assert.ok(homeDirectives.get('script-src')?.includes(sha256Hash('initHome();')));
-		assert.ok(homeDirectives.get('script-src')?.includes('https://www.googletagmanager.com'));
+		assert.ok(homeDirectives.get('script-src')?.has(sha256Hash('initHome();')));
+		assert.ok(homeDirectives.get('script-src')?.has('https://www.googletagmanager.com'));
 
 		const sponsorDirectives = extractDirectives(readFileSync(join(dir, 'sponsor/index.html'), 'utf8'));
-		assert.deepEqual(sponsorDirectives.get('frame-src'), ['https://donorbox.org']);
-		assert.ok(!sponsorDirectives.get('script-src')?.includes('https://www.googletagmanager.com'));
+		assert.deepEqual([...(sponsorDirectives.get('frame-src') ?? [])], ['https://donorbox.org']);
+		assert.ok(!sponsorDirectives.get('script-src')?.has('https://www.googletagmanager.com'));
 
 		const donateHtml = readFileSync(join(dir, 'donate/index.html'), 'utf8');
 		assert.ok(donateHtml.includes("content=\"default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'\""));
