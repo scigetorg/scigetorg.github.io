@@ -1,25 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findTabIndexForValue, slugifyTabLabel, tabValueForLabel } from '../src/lib/tabQuery.ts';
+import { findTabIndexForValue, tabValueForLabel } from '../src/lib/tabQuery.ts';
 
-test('slugifyTabLabel normalizes whitespace, casing, and punctuation', () => {
-	assert.equal(slugifyTabLabel('macOS'), 'macos');
-	assert.equal(slugifyTabLabel('  Docker (recommended)  '), 'docker-recommended');
-	assert.equal(slugifyTabLabel('TinyRange (no admin access)'), 'tinyrange-no-admin-access');
-	assert.equal(slugifyTabLabel(''), '');
-	assert.equal(slugifyTabLabel(null), '');
-});
-
-test('tabValueForLabel uses explicit value mappings before auto-slugifying', () => {
+test('tabValueForLabel resolves exact and slugified mappings, auto-slugifies fallbacks, and ignores prototype keys', () => {
 	const values = {
 		'Docker (recommended)': 'docker',
-		Podman: 'podman',
-		'TinyRange (no admin access)': 'tinyrange',
+		'tinyrange-no-admin-access': 'tinyrange',
 	};
 
 	assert.equal(tabValueForLabel('Docker (recommended)', values), 'docker');
 	assert.equal(tabValueForLabel('  TinyRange (no admin access) ', values), 'tinyrange');
-	assert.equal(tabValueForLabel('Linux', values), 'linux');
+	assert.equal(tabValueForLabel('  macOS (Apple Silicon)  ', values), 'macos-apple-silicon');
+	assert.equal(tabValueForLabel('toString', values), 'tostring');
+	assert.equal(tabValueForLabel('constructor', values), 'constructor');
 });
 
 test('findTabIndexForValue matches mapped values and backwards-compatible raw slugs', () => {

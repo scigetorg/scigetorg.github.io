@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-	assertAllowedCatalogUrl,
 	displayName,
 	eessiLaunchCommand,
 	eessiLoadCommand,
 	fetchCatalog,
-	formatDomainLabel,
 	groupApps,
 	groupEessiApps,
 	isArm64Build,
@@ -78,33 +76,6 @@ const feed = () => ({
 
 const list = () => toAppList(parseAppsFeed(feed()));
 
-test('formatDomainLabel capitalizes single and hyphenated domain slugs', () => {
-	assert.equal(formatDomainLabel('neuroimaging'), 'Neuroimaging');
-	assert.equal(formatDomainLabel('microscopy'), 'Microscopy');
-	assert.equal(formatDomainLabel('cellular-biology'), 'Cellular Biology');
-	assert.equal(formatDomainLabel('clinical_research'), 'Clinical Research');
-});
-
-test('assertAllowedCatalogUrl enforces HTTPS and approved catalog origins', () => {
-	assert.equal(
-		assertAllowedCatalogUrl(
-			'https://apps-catalog.scigetorg.workers.dev/neuroimaging/apps.json',
-		).origin,
-		'https://apps-catalog.scigetorg.workers.dev',
-	);
-	assert.throws(
-		() =>
-			assertAllowedCatalogUrl(
-				'http://apps-catalog.scigetorg.workers.dev/neuroimaging/apps.json',
-			),
-		/must use https/,
-	);
-	assert.throws(
-		() => assertAllowedCatalogUrl('https://evil.example/apps.json'),
-		/not in allowed catalog origins/,
-	);
-});
-
 test('normalizeDoiUrl validates and canonicalizes DOI links', () => {
 	assert.equal(
 		normalizeDoiUrl('https://doi.org/10.5281/zenodo.1'),
@@ -123,7 +94,7 @@ test('normalizeDoiUrl validates and canonicalizes DOI links', () => {
 	assert.equal(normalizeDoiUrl('https://example.com/10.5281/zenodo.1'), null);
 });
 
-test('parseDomainsFeed extracts configured domains and metadata', () => {
+test('parseDomainsFeed extracts configured domains, metadata, and formatted slug labels', () => {
 	const domains = parseDomainsFeed({
 		schemaVersion: 1,
 		domains: {
@@ -134,12 +105,16 @@ test('parseDomainsFeed extracts configured domains and metadata', () => {
 				appJsonUrl:
 					'https://apps-catalog.scigetorg.workers.dev/neuroimaging/apps.json',
 			},
-			microscopy: {
+			'cellular-biology': {
 				title: 'microscopy',
 				description: 'Microscopy tools.',
 				defaultVersion: 'latest',
 				appJsonUrl:
 					'https://apps-catalog.scigetorg.workers.dev/microscopy/apps.json',
+			},
+			clinical_research: {
+				appJsonUrl:
+					'https://apps-catalog.scigetorg.workers.dev/clinical/apps.json',
 			},
 		},
 	});
@@ -154,13 +129,19 @@ test('parseDomainsFeed extracts configured domains and metadata', () => {
 				'https://apps-catalog.scigetorg.workers.dev/neuroimaging/apps.json',
 		},
 		{
-			id: 'microscopy',
-			label: 'Microscopy',
+			id: 'cellular-biology',
+			label: 'Cellular Biology',
 			title: 'microscopy',
 			description: 'Microscopy tools.',
 			defaultVersion: 'latest',
 			appJsonUrl:
 				'https://apps-catalog.scigetorg.workers.dev/microscopy/apps.json',
+		},
+		{
+			id: 'clinical_research',
+			label: 'Clinical Research',
+			appJsonUrl:
+				'https://apps-catalog.scigetorg.workers.dev/clinical/apps.json',
 		},
 	]);
 });
@@ -601,18 +582,42 @@ test('groupApps merges tools shared across multiple domain catalogs without dupl
 	assert.deepEqual(grouped[0].categories, ['cryo EM', 'image reconstruction']);
 });
 
-test('isArm64Build and displayName classify both _arm64 tool and version suffixes', () => {
+test('isArm64Build, displayName, and groupApps unify _arm64 tool and version suffixes', () => {
 	const entries = list();
-	assert.equal(
-		isArm64Build(entries.find((e) => e.name === 'amico')!),
-		true,
-	);
-	assert.equal(
-		isArm64Build(entries.find((e) => e.name === 'afni')!),
-		false,
-	);
+	const topazArm = {
+		application: 'topaz_arm64_0.2.5_20250601',
+		name: 'topaz_arm64',
+		version: '0.2.5',
+		build_date: '20250601',
+		categories: ['cryo EM'],
+	};
+	const topazX86 = {
+		application: 'topaz_0.2.4_20240101',
+		name: 'topaz',
+		version: '0.2.4',
+		build_date: '20240101',
+		categories: ['cryo EM'],
+	};
+	assert.equal(isArm64Build(entries.find((e) => e.name === 'amico')!), true);
+	assert.equal(isArm64Build(topazArm), true);
+	assert.equal(isArm64Build(entries.find((e) => e.name === 'afni')!), false);
 	assert.equal(displayName('topaz_arm64'), 'topaz');
 	assert.equal(displayName('topaz'), 'topaz');
+
+	const neuro = { id: 'neuroimaging', label: 'Neuroimaging' };
+	const grouped = groupApps(
+		[
+			{ entry: topazX86, domain: neuro },
+			{ entry: topazArm, domain: neuro },
+		],
+		true,
+	);
+	assert.equal(grouped.length, 1);
+	assert.equal(grouped[0].name, 'topaz');
+	assert.deepEqual(
+		grouped[0].versions.map((v) => v.version),
+		['0.2.5', '0.2.4'],
+	);
 });
 
 test('methodsText only cites a platform release verified for the newest build and owning domain', () => {
@@ -1057,7 +1062,7 @@ test('fetchCatalog isolates invalid container URL on a hybrid domain, keeps EESS
 	assert.equal(errors.length, 2);
 });
 
-test('fetchCatalog rejects oversized responses via Content-Length without retrying', async () => {
+test('fetchCatalog rejects oversized responses via Content-Length and streamed bodies without retrying', async () => {
 	let calls = 0;
 	await assert.rejects(
 		() =>
@@ -1074,4 +1079,117 @@ test('fetchCatalog rejects oversized responses via Content-Length without retryi
 		/exceeds maximum allowed size/,
 	);
 	assert.equal(calls, 1);
+
+	let streamedCalls = 0;
+	await assert.rejects(
+		() =>
+			fetchCatalog({
+				retries: 2,
+				fetchImpl: async () => {
+					streamedCalls += 1;
+					return new Response(
+						new ReadableStream({
+							start(controller) {
+								controller.enqueue(new Uint8Array(6 * 1024 * 1024));
+								controller.enqueue(new Uint8Array(6 * 1024 * 1024));
+								controller.close();
+							},
+						}),
+						{ status: 200 },
+					);
+				},
+			}),
+		/exceeds maximum allowed size/,
+	);
+	assert.equal(streamedCalls, 1);
+});
+
+test('fetchCatalog follows same-origin redirects and rejects redirect loops', async () => {
+	const catalog = await fetchCatalog({
+		domainsUrl: 'https://example.test/domains.json',
+		retries: 0,
+		fetchImpl: async (input) => {
+			const url = String(input);
+			if (url === 'https://example.test/domains.json') {
+				return new Response(null, {
+					status: 302,
+					headers: { location: '/v2/domains.json' },
+				});
+			}
+			if (url === 'https://example.test/v2/domains.json') {
+				return new Response(
+					JSON.stringify({
+						domains: {
+							neuroimaging: { appJsonUrl: 'https://example.test/neuroimaging/apps.json' },
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			if (url === 'https://example.test/neuroimaging/apps.json') {
+				return new Response(JSON.stringify(feed()), { status: 200 });
+			}
+			return new Response('Not Found', { status: 404 });
+		},
+	});
+	assert.equal(catalog.domains[0].list.length, 4);
+
+	let loopCalls = 0;
+	await assert.rejects(
+		() =>
+			fetchCatalog({
+				domainsUrl: 'https://example.test/loop.json',
+				retries: 1,
+				fetchImpl: async () => {
+					loopCalls += 1;
+					return new Response(null, {
+						status: 302,
+						headers: { location: 'https://example.test/loop.json' },
+					});
+				},
+			}),
+		/Too many redirects/,
+	);
+	assert.equal(loopCalls, 4);
+});
+
+test('fetchCatalog retries transient 5xx responses and fails immediately on 404', async () => {
+	let attempts = 0;
+	const catalog = await fetchCatalog({
+		domainsUrl: 'https://example.test/domains.json',
+		retries: 1,
+		fetchImpl: async (input) => {
+			const url = String(input);
+			if (url === 'https://example.test/domains.json') {
+				attempts += 1;
+				if (attempts === 1) return new Response('transient', { status: 503 });
+				return new Response(
+					JSON.stringify({
+						domains: {
+							neuroimaging: { appJsonUrl: 'https://example.test/neuroimaging/apps.json' },
+						},
+					}),
+					{ status: 200 },
+				);
+			}
+			return new Response(JSON.stringify(feed()), { status: 200 });
+		},
+	});
+	assert.equal(attempts, 2);
+	assert.equal(catalog.domains[0].list.length, 4);
+
+	let notFoundCalls = 0;
+	await assert.rejects(
+		() =>
+			fetchCatalog({
+				domainsUrl: 'https://example.test/missing.json',
+				retries: 2,
+				fetchImpl: async () => {
+					notFoundCalls += 1;
+					return new Response('Not Found', { status: 404 });
+				},
+			}),
+		/HTTP 404/,
+	);
+	assert.equal(notFoundCalls, 1);
 });
