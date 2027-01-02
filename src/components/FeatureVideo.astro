@@ -26,8 +26,8 @@ const { poster, webm, mp4, label } = Astro.props;
 		poster={poster}
 		aria-label={label}
 	>
-		<source src={webm} type="video/webm" />
 		<source src={mp4} type="video/mp4" />
+		<source src={webm} type="video/webm" />
 	</video>
 	<button
 		type="button"
