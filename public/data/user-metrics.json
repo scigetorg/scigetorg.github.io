@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2027-01-02T03:06:16Z",
+  "generatedAt": "2027-01-02T05:42:14Z",
   "source": "Google Analytics 4",
   "periodDays": 30,
   "includedProperties": [
     "sciget.org",
     "neurodesk.org"
   ],
-  "totalUsers": 81670,
+  "totalUsers": 81671,
   "periodUsers": 5602,
   "periodSessions": 7025,
   "periodPageViews": 11899,
@@ -233,15 +233,15 @@
     },
     {
       "month": "2027-01",
-      "newUsers": 92,
-      "cumulativeUsers": 83009
+      "newUsers": 93,
+      "cumulativeUsers": 83010
     }
   ],
   "countries": [
     {
       "code": "US",
       "name": "United States",
-      "users": 18851
+      "users": 18852
     },
     {
       "code": "SG",
@@ -1659,8 +1659,8 @@
   "sources": {
     "sciget": {
       "label": "sciget.org",
-      "generatedAt": "2027-01-02T03:06:16Z",
-      "totalUsers": 2312,
+      "generatedAt": "2027-01-02T05:42:14Z",
+      "totalUsers": 2313,
       "periodUsers": 940,
       "periodSessions": 1143,
       "periodPageViews": 1667,
@@ -1747,8 +1747,8 @@
         },
         {
           "month": "2027-01",
-          "newUsers": 92,
-          "cumulativeUsers": 2310
+          "newUsers": 93,
+          "cumulativeUsers": 2311
         }
       ],
       "countries": [
@@ -1760,7 +1760,7 @@
         {
           "code": "US",
           "name": "United States",
-          "users": 397
+          "users": 398
         },
         {
           "code": "AU",
