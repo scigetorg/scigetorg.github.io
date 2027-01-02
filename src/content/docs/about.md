@@ -29,7 +29,9 @@ At the core is a community-engaged build pipeline where scientific applications 
 - **Institutional HPC and cloud:** Apptainer/Singularity, Lmod environment modules, CVMFS/EESSI on HPC clusters, and Kubernetes on research or commercial clouds.
 
 <div class="diagram-card">
-	<img src="/docs/about/submission-flow.svg" alt="Submission flow" />
+
+![Submission flow](../../assets/submission-flow.webp)
+
 </div>
 
 In collaboration with the Australian National Imaging Facility (NIF) and data-repository partners, SCIGET is integrated into the Australian Imaging Service (AIS) and operates alongside federated public clouds across Australia, Europe, and North America.

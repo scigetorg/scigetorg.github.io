@@ -80,64 +80,68 @@ class BuildMetricsTests(unittest.TestCase):
         )
 
     def test_users_to_date_uses_all_time_total_users(self) -> None:
-        def fake_run_report(
+        def fake_batch_run_reports(
             token: str,
             property_id: str,
-            body: dict,
-            start_date: str = write_user_metrics.EARLIEST_START_DATE,
-            end_date: str = "today",
-        ) -> list[dict]:
-            del token, property_id
-            metric_names = [metric["name"] for metric in body.get("metrics", [])]
-            dimension_names = [
-                dimension["name"] for dimension in body.get("dimensions", [])
-            ]
-
-            if metric_names == ["newUsers"] and dimension_names == ["yearMonth"]:
-                return [
-                    {
-                        "dimensionValues": [{"value": "202607"}],
-                        "metricValues": [{"value": "35"}],
-                    }
+            report_requests: list[dict],
+            *,
+            session=None,
+        ) -> list[list[dict]]:
+            del token, property_id, session
+            results = []
+            for body in report_requests:
+                metric_names = [metric["name"] for metric in body.get("metrics", [])]
+                dimension_names = [
+                    dimension["name"] for dimension in body.get("dimensions", [])
                 ]
+                date_range = (body.get("dateRanges") or [{}])[0]
+                start_date = date_range.get("startDate")
+                end_date = date_range.get("endDate")
 
-            if metric_names == ["totalUsers"] and dimension_names == [
-                "countryId",
-                "country",
-            ]:
-                return []
-
-            if (
-                metric_names == ["totalUsers"]
-                and start_date == write_user_metrics.EARLIEST_START_DATE
-            ):
-                return [{"metricValues": [{"value": "75"}]}]
-
-            if (
-                metric_names == ["totalUsers", "sessions", "screenPageViews"]
-                and start_date == "30daysAgo"
-                and end_date == "yesterday"
-            ):
-                return [
-                    {
-                        "metricValues": [
-                            {"value": "60"},
-                            {"value": "103"},
-                            {"value": "250"},
-                        ]
-                    }
-                ]
-
-            self.fail(
-                f"Unexpected report: metrics={metric_names}, "
-                f"dimensions={dimension_names}, start_date={start_date}, end_date={end_date}"
-            )
+                if metric_names == ["newUsers"] and dimension_names == ["yearMonth"]:
+                    results.append([
+                        {
+                            "dimensionValues": [{"value": "202607"}],
+                            "metricValues": [{"value": "35"}],
+                        }
+                    ])
+                elif metric_names == ["totalUsers"] and dimension_names == [
+                    "countryId",
+                    "country",
+                ]:
+                    results.append([])
+                elif (
+                    metric_names == ["totalUsers"]
+                    and start_date == write_user_metrics.EARLIEST_START_DATE
+                ):
+                    results.append([{"metricValues": [{"value": "75"}]}])
+                elif (
+                    metric_names == ["totalUsers", "sessions", "screenPageViews"]
+                    and start_date == "30daysAgo"
+                    and end_date == "yesterday"
+                ):
+                    results.append([
+                        {
+                            "metricValues": [
+                                {"value": "60"},
+                                {"value": "103"},
+                                {"value": "250"},
+                            ]
+                        }
+                    ])
+                else:
+                    self.fail(
+                        f"Unexpected report: metrics={metric_names}, "
+                        f"dimensions={dimension_names}, start_date={start_date}, end_date={end_date}"
+                    )
+            return results
 
         with mock.patch.object(
-            write_user_metrics, "run_report", side_effect=fake_run_report
-        ):
+            write_user_metrics, "batch_run_reports", side_effect=fake_batch_run_reports
+        ) as batch_mock:
             metrics = write_user_metrics.build_metrics("token", "property", 30)
 
+        batch_mock.assert_called_once()
         self.assertEqual(metrics["totalUsers"], 75)
         self.assertEqual(metrics["periodUsers"], 60)
         self.assertEqual(metrics["months"][0]["newUsers"], 35)
@@ -297,22 +301,26 @@ class ScigetWebappMetricsTests(unittest.TestCase):
                 allow_missing_token=False,
             )
 
-            def report(token, property_id, body, start_date=write_user_metrics.EARLIEST_START_DATE, end_date="today"):
-                del token, property_id, start_date, end_date
-                dimensions = [d["name"] for d in body.get("dimensions", [])]
-                if dimensions == ["date"]:
-                    raise RuntimeError("GA4 Data API returned HTTP 500")
-                metrics = [m["name"] for m in body.get("metrics", [])]
-                if metrics == ["totalUsers"] and not dimensions:
-                    return [{"metricValues": [{"value": "42"}]}]
-                return []
+            def batch_reports(token, property_id, report_requests, *, session=None):
+                del token, property_id, session
+                results = []
+                for body in report_requests:
+                    dimensions = [d["name"] for d in body.get("dimensions", [])]
+                    if dimensions == ["date"]:
+                        raise RuntimeError("GA4 Data API returned HTTP 500")
+                    metrics = [m["name"] for m in body.get("metrics", [])]
+                    if metrics == ["totalUsers"] and not dimensions:
+                        results.append([{"metricValues": [{"value": "42"}]}])
+                    else:
+                        results.append([])
+                return results
 
             with (
                 mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
                 mock.patch.object(write_user_metrics, "parse_args", return_value=args),
                 mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
                 mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
-                mock.patch.object(write_user_metrics, "run_report", side_effect=report),
+                mock.patch.object(write_user_metrics, "batch_run_reports", side_effect=batch_reports),
             ):
                 self.assertEqual(write_user_metrics.main(), 0)
             data = json.loads(output.read_text(encoding="utf-8"))
@@ -341,7 +349,11 @@ class ScigetWebappMetricsTests(unittest.TestCase):
                 mock.patch.object(write_user_metrics, "parse_args", return_value=args),
                 mock.patch.object(write_user_metrics, "get_access_token", return_value="token") as get_token,
                 mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
-                mock.patch.object(write_user_metrics, "run_report", return_value=[]),
+                mock.patch.object(
+                    write_user_metrics,
+                    "batch_run_reports",
+                    side_effect=lambda _t, _p, reqs, **kw: [[] for _ in reqs],
+                ),
             ):
                 self.assertEqual(write_user_metrics.main(), 0)
         get_token.assert_called_once_with(None)
@@ -375,25 +387,32 @@ class ScigetWebappMetricsTests(unittest.TestCase):
             )
             site_filter = write_user_metrics.production_hosts_filter()
 
-            def report(token, property_id, body, start_date=write_user_metrics.EARLIEST_START_DATE, end_date="today"):
-                del token, property_id
-                dimensions = [dimension["name"] for dimension in body.get("dimensions", [])]
-                if dimensions != ["countryId", "country"] or body.get("dimensionFilter") != site_filter:
-                    return []
-                if start_date == "30daysAgo":
-                    self.assertEqual(end_date, "yesterday")
-                    users = "12"
-                else:
-                    self.assertEqual(end_date, "today")
-                    users = "900"
-                return [{"dimensionValues": [{"value": "AU"}, {"value": "Australia"}], "metricValues": [{"value": users}]}]
+            def batch_reports(token, property_id, report_requests, *, session=None):
+                del token, property_id, session
+                results = []
+                for body in report_requests:
+                    dimensions = [dimension["name"] for dimension in body.get("dimensions", [])]
+                    if dimensions != ["countryId", "country"] or body.get("dimensionFilter") != site_filter:
+                        results.append([])
+                        continue
+                    date_range = (body.get("dateRanges") or [{}])[0]
+                    start_date = date_range.get("startDate")
+                    end_date = date_range.get("endDate")
+                    if start_date == "30daysAgo":
+                        self.assertEqual(end_date, "yesterday")
+                        users = "12"
+                    else:
+                        self.assertEqual(end_date, "today")
+                        users = "900"
+                    results.append([{"dimensionValues": [{"value": "AU"}, {"value": "Australia"}], "metricValues": [{"value": users}]}])
+                return results
 
             with (
                 mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
                 mock.patch.object(write_user_metrics, "parse_args", return_value=args),
                 mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
                 mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
-                mock.patch.object(write_user_metrics, "run_report", side_effect=report),
+                mock.patch.object(write_user_metrics, "batch_run_reports", side_effect=batch_reports),
             ):
                 self.assertEqual(write_user_metrics.main(), 0)
             data = json.loads(output.read_text(encoding="utf-8"))
@@ -621,7 +640,11 @@ class NeurodeskMetricsMergeTests(unittest.TestCase):
                     write_user_metrics, "fetch_neurodesk_metrics", return_value=parsed_neurodesk
                 ),
                 mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
-                mock.patch.object(write_user_metrics, "run_report", return_value=[]),
+                mock.patch.object(
+                    write_user_metrics,
+                    "batch_run_reports",
+                    side_effect=lambda _t, _p, reqs, **kw: [[] for _ in reqs],
+                ),
             ):
                 self.assertEqual(write_user_metrics.main(), 0)
             data = json.loads(output.read_text(encoding="utf-8"))
@@ -671,6 +694,161 @@ class NeurodeskMetricsMergeTests(unittest.TestCase):
         parsed = write_user_metrics.parse_neurodesk_metrics(payload, 30)
         self.assertEqual(parsed["segments"][0]["name"], "Neurodesk Play Europe")
 
+
+
+class Ga4BatchAndRetryTests(unittest.TestCase):
+    def test_batch_run_reports_chunks_requests_into_batches_of_five(self) -> None:
+        session = mock.MagicMock()
+        responses = []
+        for batch_sizes in (5, 2):
+            resp = mock.MagicMock()
+            resp.status_code = 200
+            resp.headers = {}
+            resp.content = json.dumps(
+                {"reports": [{"rows": [{"id": idx}]} for idx in range(batch_sizes)]}
+            ).encode("utf-8")
+            responses.append(resp)
+        session.post.side_effect = responses
+
+        report_requests = [{"metrics": [{"name": f"m{i}"}]} for i in range(7)]
+        results = write_user_metrics.batch_run_reports(
+            "secret-token", "12345", report_requests, session=session
+        )
+
+        self.assertEqual(len(results), 7)
+        self.assertEqual(session.post.call_count, 2)
+        first_url, first_kwargs = session.post.call_args_list[0].args[0], session.post.call_args_list[0].kwargs
+        second_kwargs = session.post.call_args_list[1].kwargs
+        self.assertEqual(
+            first_url,
+            "https://analyticsdata.googleapis.com/v1beta/properties/12345:batchRunReports",
+        )
+        self.assertIs(first_kwargs["allow_redirects"], False)
+        self.assertEqual(len(first_kwargs["json"]["requests"]), 5)
+        self.assertEqual(len(second_kwargs["json"]["requests"]), 2)
+
+    def test_batch_run_reports_rejects_mismatched_report_count(self) -> None:
+        session = mock.MagicMock()
+        resp = mock.MagicMock()
+        resp.status_code = 200
+        resp.headers = {}
+        resp.content = json.dumps({"reports": [{"rows": []}]}).encode("utf-8")
+        session.post.return_value = resp
+
+        with self.assertRaises(RuntimeError):
+            write_user_metrics.batch_run_reports(
+                "token", "123", [{"metrics": []}, {"metrics": []}], session=session
+            )
+
+    def test_post_ga4_json_retries_429_and_5xx_with_bounded_backoff(self) -> None:
+        session = mock.MagicMock()
+        resp_429 = mock.MagicMock(status_code=429, headers={"Retry-After": "3"})
+        resp_503 = mock.MagicMock(status_code=503, headers={})
+        resp_200 = mock.MagicMock(
+            status_code=200,
+            headers={},
+            content=json.dumps({"reports": [{"rows": [{"ok": True}]}]}).encode("utf-8"),
+        )
+        session.post.side_effect = [resp_429, resp_503, resp_200]
+
+        with mock.patch.object(write_user_metrics.time, "sleep") as sleep_mock:
+            rows = write_user_metrics.batch_run_reports(
+                "token", "123", [{"metrics": []}], session=session
+            )
+
+        self.assertEqual(rows, [[{"ok": True}]])
+        self.assertEqual(session.post.call_count, 3)
+        # Attempt 0: backoff=1.0, Retry-After=3 -> 3.0; Attempt 1: backoff=2.0 -> 2.0
+        self.assertEqual(
+            [call.args[0] for call in sleep_mock.call_args_list],
+            [3.0, 2.0],
+        )
+
+    def test_post_ga4_json_caps_retry_after_and_fails_after_max_retries(self) -> None:
+        session = mock.MagicMock()
+        session.post.return_value = mock.MagicMock(
+            status_code=429,
+            headers={"Retry-After": "9999"},
+            text="rate-limit-secret-body",
+        )
+
+        with (
+            mock.patch.object(write_user_metrics.time, "sleep") as sleep_mock,
+            self.assertRaises(RuntimeError) as ctx,
+        ):
+            write_user_metrics.post_ga4_json(
+                "token",
+                "https://analyticsdata.googleapis.com/v1beta/properties/123:batchRunReports",
+                {"requests": []},
+                session=session,
+                max_retries=2,
+            )
+
+        self.assertIn("HTTP 429", str(ctx.exception))
+        self.assertNotIn("rate-limit-secret-body", str(ctx.exception))
+        self.assertEqual(session.post.call_count, 3)
+        self.assertEqual(
+            [call.args[0] for call in sleep_mock.call_args_list],
+            [write_user_metrics.GA4_MAX_BACKOFF_SECONDS, write_user_metrics.GA4_MAX_BACKOFF_SECONDS],
+        )
+
+    def test_post_ga4_json_does_not_retry_non_retryable_4xx(self) -> None:
+        session = mock.MagicMock()
+        session.post.return_value = mock.MagicMock(status_code=400, headers={}, text="bad-request-body")
+
+        with (
+            mock.patch.object(write_user_metrics.time, "sleep") as sleep_mock,
+            self.assertRaises(RuntimeError) as ctx,
+        ):
+            write_user_metrics.post_ga4_json(
+                "token",
+                "https://analyticsdata.googleapis.com/v1beta/properties/123:batchRunReports",
+                {"requests": []},
+                session=session,
+            )
+
+        self.assertIn("HTTP 400", str(ctx.exception))
+        self.assertNotIn("bad-request-body", str(ctx.exception))
+        self.assertEqual(session.post.call_count, 1)
+        sleep_mock.assert_not_called()
+
+    def test_main_uses_single_session_and_batches_five_reports_per_call(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "metrics.json"
+            args = SimpleNamespace(
+                property_id="123",
+                output=str(output),
+                period_days=30,
+                neurodesk_metrics_url="",
+                allow_missing_token=False,
+            )
+            fake_session = mock.MagicMock()
+            fake_session.__enter__.return_value = fake_session
+            fake_session.__exit__.return_value = False
+
+            def fake_post(url, **kwargs):
+                reqs = kwargs["json"]["requests"]
+                resp = mock.MagicMock(status_code=200, headers={})
+                resp.content = json.dumps({"reports": [{"rows": []} for _ in reqs]}).encode("utf-8")
+                return resp
+
+            fake_session.post.side_effect = fake_post
+
+            with (
+                mock.patch.dict(os.environ, {write_user_metrics.GA4_SERVICE_ACCOUNT_KEY_ENV: "{}"}),
+                mock.patch.object(write_user_metrics, "parse_args", return_value=args),
+                mock.patch.object(write_user_metrics, "get_access_token", return_value="token"),
+                mock.patch.object(write_user_metrics, "load_webapp_segments", return_value=[]),
+                mock.patch.object(write_user_metrics.requests, "Session", return_value=fake_session) as session_cls,
+            ):
+                self.assertEqual(write_user_metrics.main(), 0)
+
+        session_cls.assert_called_once_with()
+        # 1 aggregate batch (5 reports) + 1 GA4_SEGMENTS batch (5 reports) = 2 POST calls total
+        self.assertEqual(fake_session.post.call_count, 2)
+        for call in fake_session.post.call_args_list:
+            self.assertTrue(call.args[0].endswith(":batchRunReports"))
+            self.assertEqual(len(call.kwargs["json"]["requests"]), 5)
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+from email.utils import parsedate_to_datetime
 import json
 import os
 import re
 import sys
+import time
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -32,6 +35,11 @@ MAX_COUNTRIES = 300
 MAX_SEGMENTS = 1000
 MAX_DESCRIPTION_LENGTH = 500
 MAX_TIMESTAMP_LENGTH = 64
+GA4_BATCH_SIZE = 5
+GA4_RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
+GA4_MAX_RETRIES = 5
+GA4_INITIAL_BACKOFF_SECONDS = 1.0
+GA4_MAX_BACKOFF_SECONDS = 32.0
 
 GA4_SEGMENTS: list[dict[str, Any]] = [
     {
@@ -279,9 +287,15 @@ def parse_neurodesk_metrics(raw: Any, expected_period_days: int) -> dict[str, An
     }
 
 
-def fetch_neurodesk_metrics(url: str, expected_period_days: int) -> dict[str, Any]:
+def fetch_neurodesk_metrics(
+    url: str,
+    expected_period_days: int,
+    *,
+    session: requests.Session | None = None,
+) -> dict[str, Any]:
     validated_url = validate_neurodesk_url(url, "neurodesk_metrics_url", require_root_domain=True)
-    response = requests.get(
+    http = session if session is not None else requests
+    response = http.get(
         validated_url,
         timeout=60,
         allow_redirects=False,
@@ -399,10 +413,14 @@ def read_bounded_json(response: Any, max_bytes: int, label: str) -> Any:
     return response.json()
 
 
-def load_webapp_segments() -> list[dict[str, Any]]:
+def load_webapp_segments(
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
     segments: list[dict[str, Any]] = []
+    http = session if session is not None else requests
     for catalog_info in WEBAPP_CATALOGS:
-        response = requests.get(
+        response = http.get(
             catalog_info["url"],
             timeout=60,
             allow_redirects=False,
@@ -564,33 +582,144 @@ def get_access_token(service_account_info: dict[str, Any] | None = None) -> str:
     return credentials.token
 
 
+def parse_retry_after(value: Any) -> float | None:
+    if not isinstance(value, str):
+        return None
+    stripped = value.strip()
+    if not stripped:
+        return None
+    try:
+        seconds = float(stripped)
+    except ValueError:
+        try:
+            target = parsedate_to_datetime(stripped)
+        except (TypeError, ValueError):
+            return None
+        if target.tzinfo is None:
+            target = target.replace(tzinfo=dt.timezone.utc)
+        seconds = (target - utc_now()).total_seconds()
+    if seconds != seconds or seconds in (float("inf"), float("-inf")):
+        return None
+    return max(0.0, seconds)
+
+
+def retry_delay_seconds(attempt: int, retry_after: Any = None) -> float:
+    backoff = min(GA4_MAX_BACKOFF_SECONDS, GA4_INITIAL_BACKOFF_SECONDS * (2**attempt))
+    parsed_retry_after = parse_retry_after(retry_after)
+    if parsed_retry_after is not None:
+        return min(GA4_MAX_BACKOFF_SECONDS, max(backoff, parsed_retry_after))
+    return backoff
+
+
+def post_ga4_json(
+    token: str,
+    url: str,
+    payload: dict[str, Any],
+    *,
+    session: requests.Session | None = None,
+    max_retries: int = GA4_MAX_RETRIES,
+) -> dict[str, Any]:
+    http = session if session is not None else requests
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    }
+    for attempt in range(max_retries + 1):
+        try:
+            response = http.post(
+                url,
+                headers=headers,
+                json=payload,
+                timeout=60,
+                allow_redirects=False,
+            )
+        except requests.RequestException:
+            if attempt < max_retries:
+                time.sleep(retry_delay_seconds(attempt))
+                continue
+            raise
+
+        if response.status_code == 200:
+            data = read_bounded_json(response, MAX_RESPONSE_BYTES, "GA4 Data API response")
+            if not isinstance(data, dict):
+                raise RuntimeError("GA4 Data API returned a non-object JSON payload")
+            return data
+
+        if response.status_code in GA4_RETRYABLE_STATUS_CODES and attempt < max_retries:
+            resp_headers = getattr(response, "headers", None)
+            retry_after = (
+                resp_headers.get("Retry-After")
+                if resp_headers is not None and hasattr(resp_headers, "get")
+                else None
+            )
+            time.sleep(retry_delay_seconds(attempt, retry_after))
+            continue
+
+        raise RuntimeError(f"GA4 Data API returned HTTP {response.status_code}")
+
+    raise RuntimeError("GA4 Data API request failed after retries")
+
+
+def build_report_request(
+    body: dict[str, Any],
+    start_date: str = EARLIEST_START_DATE,
+    end_date: str = "today",
+) -> dict[str, Any]:
+    return {
+        "dateRanges": [{"startDate": start_date, "endDate": end_date}],
+        "limit": 10000,
+        **body,
+    }
+
+
 def run_report(
     token: str,
     property_id: str,
     body: dict[str, Any],
     start_date: str = EARLIEST_START_DATE,
     end_date: str = "today",
+    *,
+    session: requests.Session | None = None,
 ) -> list[dict[str, Any]]:
-    response = requests.post(
+    payload = post_ga4_json(
+        token,
         f"https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runReport",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-        },
-        json={
-            "dateRanges": [{"startDate": start_date, "endDate": end_date}],
-            "limit": 10000,
-            **body,
-        },
-        timeout=60,
-        allow_redirects=False,
+        build_report_request(body, start_date=start_date, end_date=end_date),
+        session=session,
     )
-    if response.status_code != 200:
-        raise RuntimeError(
-            f"GA4 Data API returned HTTP {response.status_code}"
-        )
-    payload = read_bounded_json(response, MAX_RESPONSE_BYTES, "GA4 Data API response")
     return payload.get("rows") or []
+
+
+def batch_run_reports(
+    token: str,
+    property_id: str,
+    report_requests: Sequence[dict[str, Any]],
+    *,
+    session: requests.Session | None = None,
+) -> list[list[dict[str, Any]]]:
+    if not report_requests:
+        return []
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:batchRunReports"
+    results: list[list[dict[str, Any]]] = []
+    for start in range(0, len(report_requests), GA4_BATCH_SIZE):
+        chunk = list(report_requests[start : start + GA4_BATCH_SIZE])
+        payload = post_ga4_json(
+            token,
+            url,
+            {"requests": chunk},
+            session=session,
+        )
+        reports = payload.get("reports")
+        if not isinstance(reports, list) or len(reports) != len(chunk):
+            actual = len(reports) if isinstance(reports, list) else "invalid"
+            raise RuntimeError(
+                f"GA4 Data API returned {actual} reports for batch of {len(chunk)}"
+            )
+        for report in reports:
+            if not isinstance(report, dict):
+                raise RuntimeError("GA4 Data API batch report entry must be an object")
+            results.append(report.get("rows") or [])
+    return results
 
 
 def string_filter(field_name: str, value: str, match_type: str = "EXACT") -> dict[str, Any]:
@@ -667,14 +796,8 @@ def with_dimension_filter(
     return body
 
 
-def monthly_report(
-    token: str,
-    property_id: str,
-    dimension_filter: dict[str, Any] | None = None,
-) -> list[dict[str, Any]]:
-    return run_report(
-        token,
-        property_id,
+def monthly_report_request(dimension_filter: dict[str, Any] | None = None) -> dict[str, Any]:
+    return build_report_request(
         with_dimension_filter(
             {
                 "dimensions": [{"name": "yearMonth"}],
@@ -682,35 +805,23 @@ def monthly_report(
                 "orderBys": [{"dimension": {"dimensionName": "yearMonth"}}],
             },
             dimension_filter,
-        ),
+        )
     )
 
 
-def all_time_users_report(
-    token: str,
-    property_id: str,
-    dimension_filter: dict[str, Any] | None = None,
-) -> list[dict[str, Any]]:
-    return run_report(
-        token,
-        property_id,
+def all_time_users_report_request(dimension_filter: dict[str, Any] | None = None) -> dict[str, Any]:
+    return build_report_request(
         with_dimension_filter(
             {
                 "metrics": [{"name": "totalUsers"}],
             },
             dimension_filter,
-        ),
+        )
     )
 
 
-def tracking_start_report(
-    token: str,
-    property_id: str,
-    dimension_filter: dict[str, Any] | None = None,
-) -> list[dict[str, Any]]:
-    return run_report(
-        token,
-        property_id,
+def tracking_start_report_request(dimension_filter: dict[str, Any] | None = None) -> dict[str, Any]:
+    return build_report_request(
         with_dimension_filter(
             {
                 "dimensions": [{"name": "date"}],
@@ -728,20 +839,16 @@ def tracking_start_report(
                 "limit": "1",
             },
             dimension_filter,
-        ),
+        )
     )
 
 
-def country_report(
-    token: str,
-    property_id: str,
+def country_report_request(
     dimension_filter: dict[str, Any] | None = None,
     start_date: str = EARLIEST_START_DATE,
     end_date: str = "today",
-) -> list[dict[str, Any]]:
-    return run_report(
-        token,
-        property_id,
+) -> dict[str, Any]:
+    return build_report_request(
         with_dimension_filter(
             {
                 "dimensions": [{"name": "countryId"}, {"name": "country"}],
@@ -755,17 +862,13 @@ def country_report(
     )
 
 
-def period_report(
-    token: str,
-    property_id: str,
+def period_report_request(
     period_days: int,
     dimension_filter: dict[str, Any] | None = None,
-) -> list[dict[str, Any]]:
+) -> dict[str, Any]:
     # GA4 date ranges are inclusive on both endpoints, so "<N>daysAgo" through
     # "yesterday" spans exactly N completed calendar days.
-    return run_report(
-        token,
-        property_id,
+    return build_report_request(
         with_dimension_filter(
             {
                 "metrics": [
@@ -779,6 +882,72 @@ def period_report(
         start_date=f"{period_days}daysAgo",
         end_date="yesterday",
     )
+
+
+def monthly_report(
+    token: str,
+    property_id: str,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
+    return batch_run_reports(
+        token, property_id, [monthly_report_request(dimension_filter)], session=session
+    )[0]
+
+
+def all_time_users_report(
+    token: str,
+    property_id: str,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
+    return batch_run_reports(
+        token, property_id, [all_time_users_report_request(dimension_filter)], session=session
+    )[0]
+
+
+def tracking_start_report(
+    token: str,
+    property_id: str,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
+    return batch_run_reports(
+        token, property_id, [tracking_start_report_request(dimension_filter)], session=session
+    )[0]
+
+
+def country_report(
+    token: str,
+    property_id: str,
+    dimension_filter: dict[str, Any] | None = None,
+    start_date: str = EARLIEST_START_DATE,
+    end_date: str = "today",
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
+    return batch_run_reports(
+        token,
+        property_id,
+        [country_report_request(dimension_filter, start_date=start_date, end_date=end_date)],
+        session=session,
+    )[0]
+
+
+def period_report(
+    token: str,
+    property_id: str,
+    period_days: int,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    session: requests.Session | None = None,
+) -> list[dict[str, Any]]:
+    return batch_run_reports(
+        token, property_id, [period_report_request(period_days, dimension_filter)], session=session
+    )[0]
 
 
 def summarize_countries(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -838,23 +1007,94 @@ def summarize_period(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-def build_metrics(
-    token: str,
-    property_id: str,
-    period_days: int,
-    dimension_filter: dict[str, Any] | None = None,
+def summarize_metrics_reports(
+    monthly_rows: list[dict[str, Any]],
+    all_time_rows: list[dict[str, Any]],
+    country_rows: list[dict[str, Any]],
+    period_rows: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    months, _ = summarize(monthly_report(token, property_id, dimension_filter))
-    all_time_rows = all_time_users_report(token, property_id, dimension_filter)
+    months, _ = summarize(monthly_rows)
     total_users = metric_value(all_time_rows[0] if all_time_rows else {}, 0)
-    countries = summarize_countries(country_report(token, property_id, dimension_filter))
-    period = summarize_period(period_report(token, property_id, period_days, dimension_filter))
+    countries = summarize_countries(country_rows)
+    period = summarize_period(period_rows)
     return {
         "totalUsers": total_users,
         **period,
         "months": months,
         "countries": countries,
     }
+
+
+def core_metrics_requests(
+    period_days: int,
+    dimension_filter: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    return [
+        monthly_report_request(dimension_filter),
+        all_time_users_report_request(dimension_filter),
+        country_report_request(dimension_filter),
+        period_report_request(period_days, dimension_filter),
+    ]
+
+
+def build_metrics(
+    token: str,
+    property_id: str,
+    period_days: int,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    session: requests.Session | None = None,
+) -> dict[str, Any]:
+    monthly_rows, all_time_rows, country_rows, period_rows = batch_run_reports(
+        token,
+        property_id,
+        core_metrics_requests(period_days, dimension_filter),
+        session=session,
+    )
+    return summarize_metrics_reports(monthly_rows, all_time_rows, country_rows, period_rows)
+
+
+def build_segment_metrics(
+    token: str,
+    property_id: str,
+    period_days: int,
+    dimension_filter: dict[str, Any] | None = None,
+    *,
+    segment_id: str = "",
+    session: requests.Session | None = None,
+) -> tuple[str | None, dict[str, Any]]:
+    core_requests = core_metrics_requests(period_days, dimension_filter)
+    try:
+        (
+            monthly_rows,
+            all_time_rows,
+            country_rows,
+            period_rows,
+            tracking_rows,
+        ) = batch_run_reports(
+            token,
+            property_id,
+            [*core_requests, tracking_start_report_request(dimension_filter)],
+            session=session,
+        )
+    except (requests.RequestException, RuntimeError) as error:
+        if segment_id:
+            print(
+                f"  {segment_id}: could not determine tracking start date: {error}",
+                file=sys.stderr,
+            )
+        monthly_rows, all_time_rows, country_rows, period_rows = batch_run_reports(
+            token,
+            property_id,
+            core_requests,
+            session=session,
+        )
+        return None, summarize_metrics_reports(
+            monthly_rows, all_time_rows, country_rows, period_rows
+        )
+    return summarize_tracking_start(tracking_rows), summarize_metrics_reports(
+        monthly_rows, all_time_rows, country_rows, period_rows
+    )
 
 
 def main() -> int:
@@ -890,74 +1130,82 @@ def main() -> int:
             print(f"{GA4_SERVICE_ACCOUNT_KEY_ENV} is not valid JSON: {error}", file=sys.stderr)
             return 1
 
-    try:
-        segment_configs = [*GA4_SEGMENTS, *load_webapp_segments()]
-    except (requests.RequestException, ValueError) as error:
-        print(f"Could not load webapp catalog: {error}", file=sys.stderr)
-        return 1
-
-    neurodesk_url = getattr(args, "neurodesk_metrics_url", NEURODESK_METRICS_URL).strip()
-    neurodesk_metrics: dict[str, Any] | None = None
-    if neurodesk_url:
+    with requests.Session() as session:
         try:
-            neurodesk_metrics = fetch_neurodesk_metrics(neurodesk_url, args.period_days)
+            segment_configs = [*GA4_SEGMENTS, *load_webapp_segments(session=session)]
         except (requests.RequestException, ValueError) as error:
-            print(f"Could not load Neurodesk metrics: {error}", file=sys.stderr)
+            print(f"Could not load webapp catalog: {error}", file=sys.stderr)
             return 1
-        print(
-            f"Neurodesk metrics loaded: {len(neurodesk_metrics['months'])} months, "
-            f"{neurodesk_metrics['totalUsers']} users total, "
-            f"{len(neurodesk_metrics['segments'])} segments"
-        )
 
-    token = get_access_token(service_account_info)
-    site_filter = production_hosts_filter()
-    aggregate = build_metrics(token, property_id, args.period_days, site_filter)
-    aggregate["periodCountries"] = summarize_countries(
-        country_report(
-            token,
-            property_id,
-            site_filter,
-            start_date=f"{args.period_days}daysAgo",
-            end_date="yesterday",
-        )
-    )
-    print(
-        f"GA4 metrics export: {len(aggregate['months'])} months, "
-        f"{aggregate['totalUsers']} users total, {len(aggregate['countries'])} countries"
-    )
-
-    segments = []
-    for segment in segment_configs:
-        dimension_filter = dimension_filter_for_segment(segment)
-        try:
-            tracking_start_date = summarize_tracking_start(
-                tracking_start_report(token, property_id, dimension_filter)
-            )
-        except (requests.RequestException, RuntimeError) as error:
+        neurodesk_url = getattr(args, "neurodesk_metrics_url", NEURODESK_METRICS_URL).strip()
+        neurodesk_metrics: dict[str, Any] | None = None
+        if neurodesk_url:
+            try:
+                neurodesk_metrics = fetch_neurodesk_metrics(
+                    neurodesk_url, args.period_days, session=session
+                )
+            except (requests.RequestException, ValueError) as error:
+                print(f"Could not load Neurodesk metrics: {error}", file=sys.stderr)
+                return 1
             print(
-                f"  {segment['id']}: could not determine tracking start date: {error}",
-                file=sys.stderr,
+                f"Neurodesk metrics loaded: {len(neurodesk_metrics['months'])} months, "
+                f"{neurodesk_metrics['totalUsers']} users total, "
+                f"{len(neurodesk_metrics['segments'])} segments"
             )
-            tracking_start_date = None
-        segment_metrics = build_metrics(
+
+        token = get_access_token(service_account_info)
+        site_filter = production_hosts_filter()
+        (
+            monthly_rows,
+            all_time_rows,
+            country_rows,
+            period_rows,
+            period_country_rows,
+        ) = batch_run_reports(
             token,
             property_id,
-            args.period_days,
-            dimension_filter,
+            [
+                *core_metrics_requests(args.period_days, site_filter),
+                country_report_request(
+                    site_filter,
+                    start_date=f"{args.period_days}daysAgo",
+                    end_date="yesterday",
+                ),
+            ],
+            session=session,
         )
+        aggregate = summarize_metrics_reports(
+            monthly_rows, all_time_rows, country_rows, period_rows
+        )
+        aggregate["periodCountries"] = summarize_countries(period_country_rows)
         print(
-            f"  {segment['id']}: {segment_metrics['periodUsers']} users, "
-            f"{segment_metrics['periodSessions']} sessions, "
-            f"{segment_metrics['periodPageViews']} views in last {args.period_days} days"
+            f"GA4 metrics export: {len(aggregate['months'])} months, "
+            f"{aggregate['totalUsers']} users total, {len(aggregate['countries'])} countries"
         )
-        segments.append(
-            {
-                **public_segment_config(segment),
-                "trackingStartDate": tracking_start_date,
-                **segment_metrics,
-            }
-        )
+
+        segments = []
+        for segment in segment_configs:
+            dimension_filter = dimension_filter_for_segment(segment)
+            tracking_start_date, segment_metrics = build_segment_metrics(
+                token,
+                property_id,
+                args.period_days,
+                dimension_filter,
+                segment_id=segment["id"],
+                session=session,
+            )
+            print(
+                f"  {segment['id']}: {segment_metrics['periodUsers']} users, "
+                f"{segment_metrics['periodSessions']} sessions, "
+                f"{segment_metrics['periodPageViews']} views in last {args.period_days} days"
+            )
+            segments.append(
+                {
+                    **public_segment_config(segment),
+                    "trackingStartDate": tracking_start_date,
+                    **segment_metrics,
+                }
+            )
 
     data = empty_metrics(generated_at, args.period_days)
     data.update(aggregate)
@@ -966,7 +1214,6 @@ def main() -> int:
         data = merge_user_metrics(data, neurodesk_metrics, generated_at, args.period_days)
     write_json(args.output, data)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
